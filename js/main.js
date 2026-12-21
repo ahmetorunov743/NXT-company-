@@ -295,6 +295,34 @@
     io.observe(sec);
   }
 
+
+  /* ---------- Название уходит в угол блока услуг при скролле ---------- */
+  function bindTitleMove() {
+    const title = document.querySelector(".hero__title");
+    const tag = document.querySelector(".hero__tag");
+    const hdr = document.querySelector(".header");
+    if (!title) return;
+    const update = () => {
+      const vh = window.innerHeight || 1;
+      const p = Math.min(1, Math.max(0, window.scrollY / vh));
+      // исходное положение (по центру экрана) и конечное — в углу блока услуг
+      title.style.transform = "";
+      const r = title.getBoundingClientRect();
+      const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 76;
+      const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pad")) || 24;
+      const k = p * p * (3 - 2 * p);             // плавный шаг
+      const scale = 1 - 0.7 * k;
+      const dx = (pad - r.left) * k;
+      const dy = (hh * 0.22 - r.top) * k;
+      title.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+      if (tag) tag.style.opacity = String(1 - k);
+      if (hdr) hdr.classList.toggle("is-title-away", p >= 1);
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   /* ---------- Прокрутка: любое движение колеса — сразу целый блок ---------- */
   function bindSnapWheel() {
     const sections = [...document.querySelectorAll(".snap")];
@@ -411,6 +439,7 @@
   renderBeforeAfter();
   bindLightbox();
   bindTruck();
+  bindTitleMove();
   try { runIntro(); }
   catch (e) {  // что бы ни случилось — показываем сайт
     root.classList.remove("is-loading"); root.classList.add("is-loaded", "bg-on");

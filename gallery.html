@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>All works — NXT Fitout</title>
+  <meta name="description" content="All finished projects of NXT Fitout Technical Services LLC: marble, parquet, tiles, fit-out.">
+  <meta name="theme-color" content="#1d1a18">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="assets/img/logo-loader.png">
+  <link rel="stylesheet" href="css/style.css?v=0.0.12">
+</head>
+<body class="gallery-page">
+  <header class="header on-light-page">
+    <div class="header__in">
+      <a class="header__logo" href="index.html" aria-label="NXT Fitout"><img src="assets/img/logo-light.png" alt="NXT" width="112" height="43"></a>
+      <nav class="header__nav"><a href="index.html#works" data-t="nav.works"></a><a href="index.html" data-t="nav.home"></a></nav>
+    </div>
+  </header>
+
+  <main class="gal">
+    <div class="gal__head">
+      <p class="eyebrow" data-t="works.eyebrow"></p>
+      <h1 class="services__title" data-t="works.all"></h1>
+      <div class="gal__bar">
+        <input id="q" class="gal__search" type="search" placeholder="" aria-label="Search">
+        <div class="gal__chips" id="chips"></div>
+      </div>
+      <p class="gal__count" id="count"></p>
+    </div>
+    <div class="gal__grid" id="grid"></div>
+    <p class="gal__empty" id="empty" hidden></p>
+  </main>
+
+  <div class="lb" id="lb" hidden>
+    <div class="lb__box" role="dialog" aria-modal="true">
+      <button class="lb__x" type="button" id="lb-x" aria-label="Close">×</button>
+      <div class="lb__pair">
+        <figure><div class="lb__ph" id="lb-b"></div><figcaption data-t="works.before"></figcaption></figure>
+        <figure><div class="lb__ph lb__ph--after" id="lb-a"></div><figcaption data-t="works.after"></figcaption></figure>
+      </div>
+      <h3 class="lb__title" id="lb-title"></h3>
+      <p class="lb__text" id="lb-text"></p>
+      <a class="btn btn--gold js-wa" href="#" target="_blank" rel="noopener" data-t="works.cta"></a>
+    </div>
+  </div>
+
+  <script src="js/i18n.js?v=0.0.12"></script>
+  <script src="js/cases.js?v=0.0.12"></script>
+  <script src="js/gallery.js?v=0.0.12"></script>
+</body>
+</html>

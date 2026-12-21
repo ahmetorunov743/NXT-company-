@@ -451,3 +451,40 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
   .ba { min-height: 0; height: auto; }
   .ba__grid { overflow: visible; }
 }
+
+/* жёлтая черта под названием */
+.hero__bar { display: block; width: clamp(56px, 8vw, 110px); height: 3px; margin: clamp(14px, 2vw, 22px) auto 0; background: #f2c14e; transform-origin: left; }
+.hero__title { transform-origin: 0 0; will-change: transform; }
+.hero__tag { transition: opacity .3s; }
+
+/* =========================================================
+   ГАЛЕРЕЯ ВСЕХ РАБОТ
+   ========================================================= */
+.gallery-page { background: #151210; color: var(--ivory); min-height: 100vh; }
+.gallery-page .header { background: rgba(21,18,16,.92); color: var(--ivory); position: sticky; top: 0; height: var(--header-h); }
+.gal { padding: calc(var(--header-h) + 28px) var(--pad) 80px; max-width: 1280px; margin: 0 auto; }
+.gal__head { display: grid; gap: 12px; margin-bottom: 26px; }
+.gal .eyebrow { color: #e0b27a; }
+.gal .services__title { color: var(--ivory); }
+.gal__bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 6px; }
+.gal__search {
+  flex: 1 1 280px; min-width: 0; height: 46px; padding: 0 16px; font: inherit; font-size: 17px;
+  background: #0f0d0c; color: var(--ivory); border: 1px solid rgba(224,178,122,.35); border-radius: 0; outline: none;
+}
+.gal__search:focus { border-color: #CD853F; }
+.gal__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gal__chip {
+  height: 40px; padding: 0 16px; font: inherit; font-size: 14px; letter-spacing: .12em; text-transform: uppercase;
+  background: none; color: var(--ivory-soft); border: 1px solid rgba(224,178,122,.35); cursor: pointer;
+}
+.gal__chip.is-on, .gal__chip:hover { background: #CD853F; color: #1d1a18; border-color: #CD853F; }
+.gal__count { color: var(--ivory-soft); font-size: 15px; }
+.gal__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.gal__card { display: grid; gap: 8px; text-align: left; background: #0f0d0c; border: 1px solid rgba(224,178,122,.2); padding: 10px; color: var(--ivory); font: inherit; cursor: pointer; transition: border-color .25s, transform .25s; }
+.gal__card:hover { border-color: #CD853F; transform: translateY(-3px); }
+.gal__ph { display: grid; place-items: center; aspect-ratio: 4 / 5; background: repeating-linear-gradient(135deg, #1f1b19 0 10px, #241f1c 10px 20px); overflow: hidden; }
+.gal__ph img { width: 100%; height: 100%; object-fit: cover; }
+.gal__ph em { font-size: 13px; font-style: italic; color: var(--ivory-soft); }
+.gal__cat { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #e0b27a; }
+.gal__name { font-size: 16px; line-height: 1.25; }
+.gal__empty { margin-top: 30px; color: var(--ivory-soft); font-size: 18px; }
