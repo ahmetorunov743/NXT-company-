@@ -49,7 +49,10 @@
       headers: { apikey: DB.key, "Content-Type": "application/json" },
       body: JSON.stringify({ email, create_user: true }),
     });
-    if (r.ok) show("sent"); else $("#login-err").textContent = "Не получилось отправить письмо. Проверь адрес.";
+    if (r.ok) { show("sent"); return; }
+    let msg = "";
+    try { const j = await r.json(); msg = j.msg || j.error_description || j.message || ""; } catch (x) { msg = "HTTP " + r.status; }
+    $("#login-err").textContent = "Не получилось отправить письмо: " + (msg || "HTTP " + r.status);
   });
 
   /* Работы */
