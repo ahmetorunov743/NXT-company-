@@ -417,3 +417,37 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
   .works.is-run .truck, .works.is-run .dust { animation: none; opacity: 0; }
   .works.is-run .wcard, .works.is-run .roller__master, .works.is-run .roller__tape { animation: none; opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   БЛОК «ДО И ПОСЛЕ» — отдельный экран со своим фиксированным скроллом
+   ========================================================= */
+.ba {
+  height: 100vh; height: 100svh; min-height: 560px;
+  padding: calc(var(--header-h) + 16px) var(--pad) 20px;
+  background: #151210; color: var(--ivory);
+  display: grid; grid-template-rows: auto 1fr; gap: 18px;
+  overflow: hidden;
+}
+.ba .eyebrow { color: #e0b27a; }
+.ba .services__title { color: var(--ivory); font-size: clamp(30px, 4vw, 52px); }
+.ba__head { display: grid; gap: 6px; }
+.ba .services__hint { color: var(--ivory-soft); text-align: left; padding: 0; }
+.ba__grid {
+  min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; align-content: start;
+}
+.ba__pair {
+  scroll-snap-align: start; background: #0f0d0c; border: 1px solid rgba(224,178,122,.22); padding: 10px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-align: left; color: var(--ivory); font: inherit; cursor: pointer;
+  transition: border-color .3s, transform .3s;
+}
+.ba__pair:hover { border-color: #CD853F; transform: translateY(-3px); }
+.ba__cell { position: relative; aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; background: repeating-linear-gradient(135deg, #1f1b19 0 10px, #241f1c 10px 20px); }
+.ba__cell img { width: 100%; height: 100%; object-fit: cover; }
+.ba__cell em { font-size: 12px; font-style: italic; color: var(--ivory-soft); padding: 6px; text-align: center; }
+.ba__cell i { position: absolute; left: 6px; top: 6px; font-style: normal; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; background: rgba(0,0,0,.6); padding: 2px 6px; }
+.ba__t { grid-column: 1 / -1; font-size: 15px; padding: 2px 2px 0; }
+@media (max-width: 640px) {
+  .ba { min-height: 0; height: auto; }
+  .ba__grid { overflow: visible; }
+}

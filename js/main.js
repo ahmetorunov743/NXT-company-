@@ -238,6 +238,26 @@
     }
   }
 
+
+  /* ---------- Блок «До и после»: пары фото ---------- */
+  function renderBeforeAfter() {
+    const g = document.getElementById("ba-grid");
+    if (!g || !window.NXT_CASES) return;
+    g.textContent = "";
+    window.NXT_CASES.forEach(c => {
+      const a = document.createElement("button");
+      a.type = "button";
+      a.className = "ba__pair";
+      a.innerHTML = `
+        <span class="ba__cell">${c.before ? `<img src="${c.before}" alt="">` : `<em>${t("works.soon")}</em>`}<i>${t("works.before")}</i></span>
+        <span class="ba__cell">${c.after ? `<img src="${c.after}" alt="">` : `<em>${t("works.soon")}</em>`}<i>${t("works.after")}</i></span>
+        <span class="ba__t"></span>`;
+      a.querySelector(".ba__t").textContent = L(c.title);
+      a.addEventListener("click", () => openCase(c));
+      g.appendChild(a);
+    });
+  }
+
   /* окно «до / после» */
   function openCase(c) {
     const lb = document.getElementById("lb");
@@ -388,6 +408,7 @@
   bindHeader();
   bindSnapWheel();
   renderWorks();
+  renderBeforeAfter();
   bindLightbox();
   bindTruck();
   try { runIntro(); }
