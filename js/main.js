@@ -194,6 +194,87 @@
     light.forEach(el => io.observe(el));
   }
 
+
+  /* ---------- Работы: рулетки с мастерами ---------- */
+  const MASTER = `<svg class="master" viewBox="0 0 90 150" aria-hidden="true">
+      <rect x="8" y="10" width="5" height="136" fill="#8B4513"/><rect x="36" y="10" width="5" height="136" fill="#8B4513"/>
+      <rect x="8" y="34" width="33" height="4" fill="#8B4513"/><rect x="8" y="66" width="33" height="4" fill="#8B4513"/><rect x="8" y="98" width="33" height="4" fill="#8B4513"/><rect x="8" y="130" width="33" height="4" fill="#8B4513"/>
+      <circle cx="58" cy="30" r="10" fill="#2b1a10"/>
+      <path d="M46 46h26l4 52h-34z" fill="#CD853F"/>
+      <rect x="50" y="98" width="7" height="46" fill="#2b1a10"/><rect x="63" y="98" width="7" height="46" fill="#2b1a10"/>
+      <path d="M72 58l-14 4" stroke="#2b1a10" stroke-width="5" stroke-linecap="round"/>
+    </svg>`;
+
+  const WORK_SLOTS = 4;   // фото на одной рулетке (компьютер и телефон)
+  function renderWorks() {
+    const wrap = document.getElementById("rollers");
+    if (!wrap || !window.NXT_CASES) return;
+    wrap.textContent = "";
+    const cases = window.NXT_CASES;
+    for (let i = 0; i < cases.length; i += WORK_SLOTS) {
+      const row = document.createElement("div");
+      row.className = "roller";
+      row.innerHTML = `
+        <div class="roller__master">${MASTER}</div>
+        <div class="roller__track">
+          <div class="roller__tape"><span></span></div>
+          <div class="roller__cards"></div>
+        </div>`;
+      const cards = row.querySelector(".roller__cards");
+      cases.slice(i, i + WORK_SLOTS).forEach((c, k) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "wcard";
+        b.style.setProperty("--k", k);
+        b.innerHTML = `
+          <span class="wcard__hook"></span>
+          <span class="wcard__ph">${c.after ? `<img src="${c.after}" alt="">` : `<em>${t("works.soon")}</em>`}</span>
+          <span class="wcard__t"></span>`;
+        b.querySelector(".wcard__t").textContent = L(c.title);
+        b.addEventListener("click", () => openCase(c));
+        cards.appendChild(b);
+      });
+      wrap.appendChild(row);
+    }
+  }
+
+  /* окно «до / после» */
+  function openCase(c) {
+    const lb = document.getElementById("lb");
+    if (!lb) return;
+    const cards = document.querySelectorAll("#lb .lb__ph");
+    cards.forEach((el, n) => {
+      const src = n ? c.after : c.before;
+      el.innerHTML = src ? `<img src="${src}" alt="">` : `<em>${t("works.soon")}</em>`;
+    });
+    document.getElementById("lb-title").textContent = L(c.title);
+    document.getElementById("lb-text").textContent = L(c.text);
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeCase() {
+    const lb = document.getElementById("lb");
+    if (lb) lb.hidden = true;
+    document.body.style.overflow = "";
+  }
+  function bindLightbox() {
+    const lb = document.getElementById("lb");
+    if (!lb) return;
+    document.getElementById("lb-x").addEventListener("click", closeCase);
+    lb.addEventListener("click", e => { if (e.target === lb) closeCase(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeCase(); });
+  }
+
+  /* фура выезжает, когда блок работ появился на экране */
+  function bindTruck() {
+    const sec = document.getElementById("works");
+    if (!sec || !("IntersectionObserver" in window)) { if (sec) sec.classList.add("is-run"); return; }
+    const io = new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { sec.classList.add("is-run"); io.disconnect(); }
+    }, { threshold: 0.45 });
+    io.observe(sec);
+  }
+
   /* ---------- Прокрутка: любое движение колеса — сразу целый блок ---------- */
   function bindSnapWheel() {
     const sections = [...document.querySelectorAll(".snap")];
@@ -306,6 +387,9 @@
   bindDial();
   bindHeader();
   bindSnapWheel();
+  renderWorks();
+  bindLightbox();
+  bindTruck();
   try { runIntro(); }
   catch (e) {  // что бы ни случилось — показываем сайт
     root.classList.remove("is-loading"); root.classList.add("is-loaded", "bg-on");

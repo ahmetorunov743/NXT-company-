@@ -3,7 +3,7 @@
    Версия: при каждом изменении сайта +0.0.1
    ========================================================= */
 window.NXT = {
-  version: "0.0.9",
+  version: "0.0.10",
   since: 2024,
   rating: "4.8",
   phone: "+971 55 820 8753",
@@ -29,6 +29,17 @@ window.NXT_TEXT = {
     "services.more": "Ask on WhatsApp",
     "dial.label": "Turn the panels",
     "footer.rights": "All rights reserved.",
+    "works.eyebrow": "Our work",
+    "works.title": "Finished projects",
+    "works.hint": "Scroll the rollers — tap a photo to open it",
+    "works.more": "Open the full gallery",
+    "works.cta": "Contact a manager",
+    "works.before": "Before",
+    "works.after": "After",
+    "works.soon": "Photo coming soon",
+    "works.close": "Close",
+    "works.more_roll": "More photos on the next roller",
+    "footer.cta": "Contact a manager",
   },
   ru: {
     "nav.services": "Услуги",
@@ -47,6 +58,17 @@ window.NXT_TEXT = {
     "services.more": "Спросить в WhatsApp",
     "dial.label": "Повернуть панели",
     "footer.rights": "Все права защищены.",
+    "works.eyebrow": "Наши работы",
+    "works.title": "Готовые объекты",
+    "works.hint": "Листайте рулетки — нажмите на фото, чтобы открыть",
+    "works.more": "Открыть всю галерею",
+    "works.cta": "Связаться с менеджером",
+    "works.before": "До",
+    "works.after": "После",
+    "works.soon": "Фото скоро появится",
+    "works.close": "Закрыть",
+    "works.more_roll": "Ещё фото на следующей рулетке",
+    "footer.cta": "Связаться с менеджером",
   },
 };
 

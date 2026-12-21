@@ -11,8 +11,8 @@
   const api = { snapshot: () => null, start: () => {} };
   window.NXT_BG = api;
   if (!canvas) return;
-  const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: true });
-  if (!gl) { canvas.classList.add("bg--fallback"); return; }
+  let gl = null, prog = null, uRes, uT, uM;
+  const reduce0 = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const vert = `
     attribute vec2 p;
@@ -76,33 +76,39 @@
       gl_FragColor = vec4(col, 1.0);
     }`;
 
-  function sh(type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  function sh(g, type, src) {
+    const s = g.createShader(type);
+    g.shaderSource(s, src); g.compileShader(s);
+    if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s));
     return s;
   }
-  let prog;
-  try {
-    prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vert));
-    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link");
-  } catch (e) { canvas.classList.add("bg--fallback"); return; }
-  gl.useProgram(prog);
-
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, "p");
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(prog, "res");
-  const uT = gl.getUniformLocation(prog, "t");
-  const uM = gl.getUniformLocation(prog, "m");
-
-  // живой фон рисуем в пониженном разрешении — мягко и легко для телефона
+  function init() {
+    gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: true });
+    if (!gl) { canvas.classList.add("bg--fallback"); return false; }
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl, gl.VERTEX_SHADER, vert));
+      gl.attachShader(prog, sh(gl, gl.FRAGMENT_SHADER, frag));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link");
+    } catch (e) { canvas.classList.add("bg--fallback"); return false; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    uRes = gl.getUniformLocation(prog, "res");
+    uT = gl.getUniformLocation(prog, "t");
+    uM = gl.getUniformLocation(prog, "m");
+    return true;
+  }
+  if (!init()) return;
+  // Если браузер сбросил GPU-контекст (долгая сессия, другая вкладка, слабая видеокарта),
+  // при возврате создаём его заново, иначе фон становится чёрным/пустым.
+  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); }, false);
+  canvas.addEventListener("webglcontextrestored", () => { init(); resize(SCALE); draw(time()); }, false);
   const SCALE = window.matchMedia("(max-width: 820px)").matches ? 0.5 : 0.65;
   function resize(scale) {
     const w = Math.max(1, Math.round(canvas.clientWidth * scale));
@@ -130,6 +136,7 @@
   };
 
   function draw(sec) {
+    if (!gl || gl.isContextLost()) return;
     gl.uniform1f(uT, sec);
     gl.uniform2f(uM, mx, my);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

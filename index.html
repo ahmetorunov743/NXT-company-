@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/img/logo-loader.png">
   <link rel="preload" href="assets/fonts/cg-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cg-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=0.0.9">
+  <link rel="stylesheet" href="css/style.css?v=0.0.10">
 </head>
 <body>
   <noscript><div class="noscript">NXT Fitout Technical Services LLC · +971 55 820 8753 · instagram.com/nxt_company_uae</div></noscript>
@@ -80,14 +80,56 @@
       <p class="services__hint" id="services-hint"></p>
 
       <footer class="footer">
-        <span class="footer__version js-version">v0.0.9</span>
+        <span class="footer__version js-version">v0.0.10</span>
         <span>© <span class="js-year">2026</span> NXT Fitout Technical Services LLC. <span data-t="footer.rights"></span></span>
       </footer>
     </section>
+
+    <!-- 3. РАБОТЫ: рулетки с мастерами, фура привозит фото -->
+    <section class="works snap" id="works" data-header="dark">
+      <div class="works__head">
+        <div>
+          <p class="eyebrow" data-t="works.eyebrow"></p>
+          <h2 class="services__title" data-t="works.title"></h2>
+        </div>
+        <a class="btn btn--gold js-wa" href="#" target="_blank" rel="noopener" data-t="works.cta"></a>
+      </div>
+      <div class="road" aria-hidden="true">
+        <svg class="truck" viewBox="0 0 220 96">
+          <rect x="4" y="22" width="132" height="54" rx="4" fill="#2b1a10"/>
+          <rect x="136" y="38" width="62" height="38" rx="6" fill="#3a2414"/>
+          <path d="M140 42h30l18 18v16h-48z" fill="#6b3a1d"/>
+          <rect x="16" y="32" width="108" height="24" fill="#CD853F"/>
+          <text x="22" y="49" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#2b1a10" letter-spacing="1.5">NXT FITOUT</text>
+          <circle cx="40" cy="80" r="11" fill="#111"/><circle cx="40" cy="80" r="4" fill="#999"/>
+          <circle cx="164" cy="80" r="11" fill="#111"/><circle cx="164" cy="80" r="4" fill="#999"/>
+        </svg>
+        <span class="dust"></span><span class="dust d2"></span><span class="dust d3"></span>
+      </div>
+      <div class="rollers" id="rollers"></div>
+      <div class="works__foot">
+        <p class="services__hint" data-t="works.hint"></p>
+        <a class="btn btn--ghost" href="#" data-t="works.more" aria-disabled="true"></a>
+      </div>
+    </section>
+
+    <div class="lb" id="lb" hidden>
+      <div class="lb__box" role="dialog" aria-modal="true">
+        <button class="lb__x" type="button" id="lb-x" aria-label="Close">×</button>
+        <div class="lb__pair">
+          <figure><div class="lb__ph"></div><figcaption data-t="works.before"></figcaption></figure>
+          <figure><div class="lb__ph lb__ph--after"></div><figcaption data-t="works.after"></figcaption></figure>
+        </div>
+        <h3 class="lb__title" id="lb-title"></h3>
+        <p class="lb__text" id="lb-text"></p>
+        <a class="btn btn--gold js-wa" href="#" target="_blank" rel="noopener" data-t="works.cta"></a>
+      </div>
+    </div>
   </main>
 
-  <script src="js/i18n.js?v=0.0.9"></script>
-  <script src="js/bg.js?v=0.0.9"></script>
-  <script src="js/main.js?v=0.0.9"></script>
+  <script src="js/cases.js?v=0.0.10"></script>
+  <script src="js/i18n.js?v=0.0.10"></script>
+  <script src="js/bg.js?v=0.0.10"></script>
+  <script src="js/main.js?v=0.0.10"></script>
 </body>
 </html>

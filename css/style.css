@@ -310,3 +310,110 @@ html.is-loaded .ch > span, html.is-loaded .wd > span { transform: none; transiti
 @keyframes nxt-show-head { to { opacity: 1; transform: none; } }
 html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 @keyframes nxt-unlock { to { overflow: auto; } }
+
+/* =========================================================
+   РАБОТЫ: дорога, фура, рулетки с мастерами
+   ========================================================= */
+.works {
+  height: auto; min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--header-h) + 18px) var(--pad) 36px;
+  background: linear-gradient(180deg, #2a2624 0%, #1d1a18 100%);
+  color: var(--ivory);
+  overflow: hidden;
+}
+.works .eyebrow { color: #e0b27a; }
+.works .services__title { color: var(--ivory); }
+.works__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+
+/* дорога и фура */
+.road { position: relative; height: 96px; margin: 26px 0 6px; overflow: hidden; }
+.road::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #111; border-top: 2px dashed rgba(255,255,255,.25); }
+.truck { position: absolute; bottom: 14px; left: 0; width: 180px; height: 80px; transform: translateX(-260px); opacity: 0; }
+.works.is-run .truck { animation: drive 1.7s cubic-bezier(.45, 0, .3, 1) .2s forwards; }
+@keyframes drive {
+  0%   { transform: translateX(-260px); opacity: 1; }
+  100% { transform: translateX(calc(100vw + 60px)); opacity: 1; }
+}
+.dust { position: absolute; bottom: 20px; left: 0; width: 46px; height: 26px; border-radius: 50%; background: radial-gradient(circle, rgba(220,200,180,.55), transparent 70%); opacity: 0; }
+.works.is-run .dust { animation: puff 1.7s ease-out .2s forwards; }
+.works.is-run .dust.d2 { animation-delay: .5s; }
+.works.is-run .dust.d3 { animation-delay: .9s; }
+@keyframes puff {
+  0%   { transform: translateX(-30px) scale(.4); opacity: 0; }
+  20%  { opacity: .9; }
+  100% { transform: translateX(calc(100vw * .6)) scale(2.2); opacity: 0; }
+}
+
+/* рулетки */
+.rollers { display: grid; gap: 34px; margin-top: 10px; }
+.roller { display: grid; grid-template-columns: 96px 1fr; gap: 6px; align-items: start; }
+.roller__master { width: 96px; opacity: 0; transform: translateY(12px); }
+.master { width: 100%; height: auto; }
+.roller__track { position: relative; min-width: 0; }
+.roller__tape {
+  position: relative; height: 22px; border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #e5b64f 0 14px, #1a1a1a 14px 28px);
+  box-shadow: 0 6px 14px -8px rgba(0,0,0,.7);
+  transform: scaleX(0); transform-origin: left;
+}
+.roller__tape span { position: absolute; right: -10px; top: -4px; width: 30px; height: 30px; border-radius: 4px; background: #CD853F; border: 2px solid #1a1a1a; }
+.roller__cards {
+  display: flex; gap: 16px; padding: 14px 4px 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.roller__cards::-webkit-scrollbar { height: 4px; }
+.roller__cards::-webkit-scrollbar-thumb { background: #CD853F; border-radius: 4px; }
+.wcard {
+  flex: 0 0 calc((100% - 48px) / 4); min-width: 150px; scroll-snap-align: start;
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+  background: #0f0d0c; border: 1px solid rgba(224,178,122,.25); padding: 10px 10px 12px; color: var(--ivory);
+  cursor: pointer; text-align: left; font: inherit;
+  transform: translateY(-40px) rotate(0deg); opacity: 0;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+  box-shadow: 0 16px 26px -18px rgba(0,0,0,.8);
+}
+.wcard__hook { position: absolute; top: -20px; left: 50%; width: 2px; height: 20px; margin-left: -1px; background: #CD853F; }
+.wcard__ph { display: grid; place-items: center; aspect-ratio: 4 / 5; background: repeating-linear-gradient(135deg, #1f1b19 0 10px, #241f1c 10px 20px); overflow: hidden; }
+.wcard__ph img { width: 100%; height: 100%; object-fit: cover; }
+.wcard__ph em { font-size: 12px; font-style: italic; color: var(--ivory-soft); padding: 8px; text-align: center; }
+.wcard__t { font-size: 15px; line-height: 1.25; }
+.wcard:hover { transform: translateY(-46px) rotate(-2deg) scale(1.04); box-shadow: 0 26px 40px -20px rgba(0,0,0,.9); }
+.wcard:focus-visible { outline: 2px solid #CD853F; outline-offset: 3px; }
+
+/* появление: мастер и рулетка разворачиваются, фото вешаются по очереди */
+.works.is-run .roller__master { animation: rise .7s .9s ease forwards; }
+.works.is-run .roller__tape { animation: unroll .8s 1.3s cubic-bezier(.2,.8,.2,1) forwards; }
+.works.is-run .wcard { animation: hang .7s calc(1.6s + var(--k) * .18s) cubic-bezier(.2,.8,.2,1) forwards; }
+.works.is-run .wcard:hover { animation-play-state: paused; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes unroll { to { transform: scaleX(1); } }
+@keyframes hang { to { opacity: 1; transform: translateY(0); } }
+
+.works__foot { margin-top: 36px; text-align: center; }
+.works__foot .btn { margin-top: 14px; }
+.works .services__hint { color: var(--ivory-soft); text-align: center; }
+
+/* окно «до / после» */
+.lb { position: fixed; inset: 0; z-index: 200; background: rgba(8,6,5,.9); display: grid; place-items: center; padding: 16px; }
+.lb[hidden] { display: none; }
+.lb__box { position: relative; width: min(860px, 100%); max-height: 92vh; overflow: auto; background: #151210; border: 1px solid rgba(224,178,122,.3); padding: 22px; color: var(--ivory); }
+.lb__x { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--ivory); font-size: 30px; cursor: pointer; line-height: 1; }
+.lb__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lb__pair figure { margin: 0; }
+.lb__pair figcaption { margin-top: 6px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #e0b27a; }
+.lb__ph { aspect-ratio: 4 / 5; display: grid; place-items: center; background: repeating-linear-gradient(135deg, #1f1b19 0 10px, #241f1c 10px 20px); overflow: hidden; }
+.lb__ph img { width: 100%; height: 100%; object-fit: cover; }
+.lb__ph em { font-style: italic; color: var(--ivory-soft); }
+.lb__title { margin-top: 18px; font-size: 26px; }
+.lb__text { margin: 8px 0 18px; color: var(--ivory-soft); }
+
+@media (max-width: 640px) {
+  .roller { grid-template-columns: 1fr; }
+  .roller__master { display: none; }
+  .wcard { flex: 0 0 calc((100% - 16px) / 2); min-width: 0; }
+  .lb__pair { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .works.is-run .truck, .works.is-run .dust { animation: none; opacity: 0; }
+  .works.is-run .wcard, .works.is-run .roller__master, .works.is-run .roller__tape { animation: none; opacity: 1; transform: none; }
+}
