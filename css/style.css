@@ -56,17 +56,17 @@ h1, h2, h3, p { margin: 0; }
 /* =========================================================
    1. ИНТРО — красный мрамор собирается из 6 осколков
    ========================================================= */
-.intro { position: fixed; inset: 0; z-index: 100; background: #0b0305; overflow: hidden; cursor: pointer; }
+.intro { position: fixed; inset: 0; z-index: 100; background: #0d0604; overflow: hidden; cursor: pointer; }
 .intro__shards { position: absolute; inset: 0; }
 .shard {
   position: absolute; inset: 0;
-  background: var(--shot) center / 100% 100% no-repeat, #4a0a10;
+  background: var(--shot) center / 100% 100% no-repeat, #4a1c0e;
   will-change: transform, opacity;
 }
 .no-shot .shard {
   background:
     radial-gradient(70% 50% at 30% 30%, rgba(255,235,225,.18), transparent 60%),
-    linear-gradient(135deg, #5c0c12, #2a0408 70%);
+    linear-gradient(135deg, #5c2412, #2a0d06 70%);
 }
 /* трещины между осколками: вспыхивают и «заливаются» */
 .intro__seams { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -128,8 +128,8 @@ html.is-loaded .header__in { opacity: 1; transform: none; }
 /* =========================================================
    2. ГЛАВНЫЙ ЭКРАН
    ========================================================= */
-.hero { height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--ivory); background: #0b0305; }
-.hero__title, .hero__tag { text-shadow: 0 2px 30px rgba(20, 0, 4, .55); }
+.hero { height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--ivory); background: #0d0604; }
+.hero__title, .hero__tag { text-shadow: 0 2px 30px rgba(20, 6, 2, .55); }
 .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero__bg.bg--fallback {
   background:

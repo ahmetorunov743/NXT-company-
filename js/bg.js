@@ -56,16 +56,16 @@
       float halo  = pow(1.0 - v1, 5.0);
       float sec   = pow(1.0 - v2, 40.0);
 
-      // красный камень: от бордового к винному
-      vec3 deep  = vec3(0.20, 0.025, 0.035);
-      vec3 red   = vec3(0.50, 0.07, 0.08);
-      vec3 warm  = vec3(0.62, 0.16, 0.12);
+      // красно-коричневый камень
+      vec3 deep  = vec3(0.17, 0.055, 0.03);
+      vec3 red   = vec3(0.43, 0.13, 0.07);
+      vec3 warm  = vec3(0.54, 0.25, 0.13);
       vec3 col = mix(deep, red, smoothstep(0.25, 0.75, f));
       col = mix(col, warm, smoothstep(0.55, 0.9, fbm(uv * 3.0 + q * 2.0)) * 0.35);
       col *= 0.92 + 0.16 * noise(uv * 420.0);   // зернистость камня
 
-      col = mix(col, vec3(0.78, 0.45, 0.42), halo * 0.18);
-      col = mix(col, vec3(0.86, 0.72, 0.70), sec * 0.45);
+      col = mix(col, vec3(0.74, 0.5, 0.38), halo * 0.18);
+      col = mix(col, vec3(0.85, 0.74, 0.64), sec * 0.45);
       col = mix(col, vec3(0.97, 0.93, 0.88), main1 * 0.9);
 
       // свет и виньетка — текст читается в центре
