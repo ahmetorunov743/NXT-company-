@@ -242,14 +242,15 @@
     function finish() {
       if (done) return; done = true;
       root.classList.add("bg-on");
-      if (window.NXT_BG) window.NXT_BG.start();
+      try { if (window.NXT_BG) window.NXT_BG.start(); } catch (e) {}
+      if (!intro) { root.classList.remove("is-loading"); root.classList.add("is-loaded"); return; }
       intro.classList.add("is-out");
       root.classList.remove("is-loading");
       root.classList.add("is-loaded");
       window.scrollTo(0, 0);
       setTimeout(() => intro.remove(), 600);
     }
-    if (reduce || !box.animate) { setTimeout(finish, 200); return; }
+    if (!intro || !box || reduce || !box.animate) { setTimeout(finish, 200); return; }
 
     const shot = window.NXT_BG && window.NXT_BG.snapshot();
     if (shot) box.style.setProperty("--shot", `url("${shot}")`);
@@ -296,12 +297,18 @@
   }
   document.querySelectorAll(".lang__btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
-  renderStatic();
-  renderHero();
-  renderServices();
-  renderStatic();
+  try {
+    renderStatic();
+    renderHero();
+    renderServices();
+    renderStatic();
+  } catch (e) {}
   bindDial();
   bindHeader();
   bindSnapWheel();
-  runIntro();
+  try { runIntro(); }
+  catch (e) {  // что бы ни случилось — показываем сайт
+    root.classList.remove("is-loading"); root.classList.add("is-loaded", "bg-on");
+    const i = document.getElementById("intro"); if (i) i.remove();
+  }
 })();

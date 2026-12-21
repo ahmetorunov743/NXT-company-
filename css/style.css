@@ -300,3 +300,13 @@ html.is-loaded .ch > span, html.is-loaded .wd > span { transform: none; transiti
   .ch > span, .wd > span { transform: none !important; }
   .panel__inner { transition-duration: .2s; }
 }
+
+/* Страховка: если скрипт не отработал за 5–7 с — всё равно показываем сайт */
+.intro { animation: nxt-hide .4s 5s forwards; }
+@keyframes nxt-hide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.ch > span, .wd > span { animation: nxt-show-text 0s 6s forwards; }
+@keyframes nxt-show-text { to { transform: none; } }
+.header__in { animation: nxt-show-head .8s 7s forwards; }
+@keyframes nxt-show-head { to { opacity: 1; transform: none; } }
+html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
+@keyframes nxt-unlock { to { overflow: auto; } }
