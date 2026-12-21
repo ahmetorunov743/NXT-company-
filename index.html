@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NXT Fitout Technical Services LLC</title>
+  <meta name="description" content="NXT Fitout Technical Services LLC — fit-out, marble and stone restoration, joinery, gypsum and snagging in the UAE.">
+  <meta name="theme-color" content="#CD853F">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="assets/img/logo-loader.png">
+  <link rel="preload" href="assets/fonts/cg-latin-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cg-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript><div class="noscript">NXT Fitout Technical Services LLC · +971 55 820 8753 · instagram.com/nxt_company_uae</div></noscript>
+
+  <!-- ЭКРАН ЗАГРУЗКИ (≤ 2 c) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__in">
+      <img class="loader__mark" src="assets/img/logo-loader.png" alt="" width="160" height="61">
+      <p class="loader__word">NXT FITOUT</p>
+      <span class="loader__tick"></span>
+      <p class="loader__tag"><span data-t="tagline.1"></span><br><span data-t="tagline.2"></span></p>
+      <div class="loader__trust">
+        <div><b class="js-since">2024</b><span data-t="stat.since"></span></div>
+        <div><b class="js-count">6</b><span data-t="stat.services"></span></div>
+        <div><b><span class="js-rating">4.8</span> ★</b><span data-t="stat.rating"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ШАПКА: прозрачная, тонкая линия снизу не до конца -->
+  <header class="header">
+    <div class="header__in">
+      <a class="header__logo" href="#top" aria-label="NXT Fitout"><img src="assets/img/logo-light.png" alt="NXT" width="112" height="43"></a>
+      <nav class="header__nav">
+        <a href="#services" data-t="nav.services"></a>
+        <a class="js-wa" href="#" target="_blank" rel="noopener" data-t="nav.contact"></a>
+        <div class="lang" role="group" aria-label="Language">
+          <button class="lang__btn" type="button" data-lang="en">EN</button>
+          <span class="lang__sep">/</span>
+          <button class="lang__btn" type="button" data-lang="ru">RU</button>
+        </div>
+      </nav>
+    </div>
+    <span class="header__line" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <!-- 1. ГЛАВНЫЙ ЭКРАН: живой фон, название и слоган -->
+    <section class="hero snap" id="top">
+      <canvas id="bg" class="hero__bg" aria-hidden="true"></canvas>
+      <div class="hero__in">
+        <h1 class="hero__title">
+          <span class="hero__name" id="hero-name">NXT Fitout</span>
+          <span class="hero__sub" id="hero-sub">Technical Services LLC</span>
+        </h1>
+        <p class="hero__tag">
+          <span class="hero__line" id="hero-tag-1"></span>
+          <span class="hero__line" id="hero-tag-2"></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. УСЛУГИ: поворачивающиеся панели -->
+    <section class="services snap" id="services" data-header="dark">
+      <div class="services__head">
+        <p class="eyebrow" data-t="services.eyebrow"></p>
+        <h2 class="services__title" data-t="services.title"></h2>
+      </div>
+
+      <div class="stage">
+        <div class="panels" id="panels"></div>
+        <button class="dial" id="dial" type="button" data-t-label="dial.label">
+          <svg class="dial__arrow" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 8a16 16 0 1 1-15.2 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5 12l3.8 7 7-3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="services__hint" id="services-hint"></p>
+
+      <footer class="footer">
+        <span class="footer__version js-version">v0.0.4</span>
+        <span>© <span class="js-year">2026</span> NXT Fitout Technical Services LLC. <span data-t="footer.rights"></span></span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/bg.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

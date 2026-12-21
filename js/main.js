@@ -1,0 +1,260 @@
+/* =========================================================
+   NXT — загрузка, язык, появление текста, панели услуг
+   ========================================================= */
+(function () {
+  "use strict";
+  const C = window.NXT;
+  const TXT = window.NXT_TEXT;
+  const SERVICES = window.NXT_SERVICES;
+  const root = document.documentElement;
+  const touch = window.matchMedia("(hover: none)").matches;
+
+  /* ---------- Язык ---------- */
+  let lang = "en";
+  try { if (localStorage.getItem("nxt-lang") === "ru") lang = "ru"; } catch (e) {}
+  const t = k => (TXT[lang] && TXT[lang][k]) || TXT.en[k] || k;
+  const L = o => (o && (o[lang] || o.en)) || "";
+
+  /* Разбивка текста на буквы для появления «снизу из-под маски» */
+  function splitChars(el, text, startDelay, step) {
+    el.textContent = "";
+    el.setAttribute("aria-label", text);
+    let i = 0;
+    text.split(" ").forEach((word, w, arr) => {
+      const wEl = document.createElement("span");
+      wEl.className = "w";
+      wEl.setAttribute("aria-hidden", "true");
+      [...word].forEach(ch => {
+        const m = document.createElement("span");
+        m.className = "ch";
+        const c = document.createElement("span");
+        c.textContent = ch;
+        c.style.setProperty("--d", (startDelay + i * step).toFixed(3) + "s");
+        m.appendChild(c); wEl.appendChild(m); i++;
+      });
+      el.appendChild(wEl);
+      if (w < arr.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+    return i;
+  }
+
+  function splitWords(el, text, startDelay, step) {
+    el.textContent = "";
+    el.setAttribute("aria-label", text);
+    text.split(" ").forEach((word, i, arr) => {
+      const m = document.createElement("span");
+      m.className = "wd";
+      m.setAttribute("aria-hidden", "true");
+      const c = document.createElement("span");
+      c.textContent = word;
+      c.style.setProperty("--d", (startDelay + i * step).toFixed(3) + "s");
+      m.appendChild(c); el.appendChild(m);
+      if (i < arr.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+  }
+
+  function renderHero() {
+    const n = splitChars(document.getElementById("hero-name"), t("brand.name"), 0.05, 0.045);
+    const base = 0.05 + n * 0.045;
+    splitChars(document.getElementById("hero-sub"), t("brand.sub"), base + 0.05, 0.018);
+    splitWords(document.getElementById("hero-tag-1"), t("tagline.1"), base + 0.35, 0.06);
+    splitWords(document.getElementById("hero-tag-2"), t("tagline.2"), base + 0.6, 0.06);
+  }
+
+  function renderStatic() {
+    root.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-t-label]").forEach(el => el.setAttribute("aria-label", t(el.dataset.tLabel)));
+    document.querySelectorAll(".lang__btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    document.querySelectorAll(".js-since").forEach(el => (el.textContent = C.since));
+    document.querySelectorAll(".js-count").forEach(el => (el.textContent = SERVICES.length));
+    document.querySelectorAll(".js-rating").forEach(el => (el.textContent = C.rating));
+    document.querySelectorAll(".js-version").forEach(el => (el.textContent = "v" + C.version));
+    document.querySelectorAll(".js-year").forEach(el => (el.textContent = new Date().getFullYear()));
+    document.querySelectorAll(".js-wa").forEach(a => (a.href = "https://wa.me/" + C.whatsapp));
+    document.querySelectorAll(".js-ig").forEach(a => (a.href = "https://instagram.com/" + C.instagram));
+    const hint = document.getElementById("services-hint");
+    if (hint) hint.textContent = t(touch ? "services.hintTouch" : "services.hint");
+  }
+
+  /* ---------- Панели услуг ---------- */
+  function renderServices() {
+    const wrap = document.getElementById("panels");
+    wrap.textContent = "";
+    SERVICES.forEach((s, i) => {
+      const p = document.createElement("article");
+      p.className = "panel";
+      p.tabIndex = 0;
+      p.style.setProperty("--k", i);
+      p.innerHTML = `
+        <div class="panel__inner">
+          <div class="panel__face panel__front tone-${s.tone}">
+            <span class="panel__num">${String(i + 1).padStart(2, "0")}</span>
+            <h3 class="panel__title"></h3>
+          </div>
+          <div class="panel__face panel__back">
+            <span class="panel__num">${String(i + 1).padStart(2, "0")}</span>
+            <h3 class="panel__title"></h3>
+            <p class="panel__text"></p>
+            <a class="panel__link js-wa" target="_blank" rel="noopener"></a>
+          </div>
+        </div>`;
+      p.querySelectorAll(".panel__title").forEach(h => (h.textContent = L(s.title)));
+      p.querySelector(".panel__text").textContent = L(s.text);
+      p.querySelector(".panel__link").textContent = t("services.more") + " →";
+      p.setAttribute("aria-label", L(s.title));
+      wrap.appendChild(p);
+    });
+    bindPanels();
+  }
+
+  /* Повороты: угол покоя −50°, повёрнутая панель 180° (видна обратная сторона) */
+  const REST = -50, TURNED = 180;
+  let dialProgress = 0;  // 0 — покой, 1 — все развёрнуты (телефон)
+
+  function setAngle(p, deg, animate) {
+    p.classList.toggle("is-dragging", !animate);
+    p.style.setProperty("--ry", deg + "deg");
+  }
+
+  function bindPanels() {
+    const panels = [...document.querySelectorAll(".panel")];
+    panels.forEach(p => {
+      setAngle(p, REST, true);
+      if (!touch) {
+        p.addEventListener("mouseenter", () => setAngle(p, TURNED, true));
+        p.addEventListener("mouseleave", () => setAngle(p, REST, true));
+      }
+      p.addEventListener("click", e => {
+        if (e.target.closest("a")) return;
+        const turned = p.classList.toggle("is-turned");
+        setAngle(p, turned ? TURNED : REST, true);
+      });
+      p.addEventListener("focus", () => { if (!touch) setAngle(p, TURNED, true); });
+      p.addEventListener("blur", () => { if (!touch && !p.classList.contains("is-turned")) setAngle(p, REST, true); });
+    });
+  }
+
+  /* Колёсико-стрелка (телефон): крутишь — панели поворачиваются */
+  function bindDial() {
+    const dial = document.getElementById("dial");
+    if (!dial) return;
+    const arrow = dial.querySelector(".dial__arrow");
+    let dragging = false, startX = 0, startP = 0, moved = false;
+
+    function apply(prog, animate) {
+      dialProgress = Math.max(0, Math.min(1, prog));
+      arrow.style.setProperty("--rot", (dialProgress * 360).toFixed(1) + "deg");
+      dial.classList.toggle("is-dragging", !animate);
+      const panels = [...document.querySelectorAll(".panel")];
+      panels.forEach((p, i) => {
+        // лёгкая «волна»: каждая следующая панель чуть отстаёт
+        const local = Math.max(0, Math.min(1, dialProgress * (1 + 0.08 * (panels.length - 1)) - i * 0.08));
+        const k = animate ? dialProgress : local;
+        p.classList.toggle("is-turned", dialProgress > 0.5);
+        setAngle(p, REST + (TURNED - REST) * k, animate);
+      });
+    }
+
+    dial.addEventListener("pointerdown", e => {
+      dragging = true; moved = false; startX = e.clientX; startP = dialProgress;
+      dial.setPointerCapture(e.pointerId);
+    });
+    dial.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      apply(startP + dx / (window.innerWidth * 0.45), false);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      apply(moved ? (dialProgress > 0.5 ? 1 : 0) : (dialProgress > 0.5 ? 0 : 1), true);
+    };
+    dial.addEventListener("pointerup", end);
+    dial.addEventListener("pointercancel", end);
+    dial.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apply(dialProgress > 0.5 ? 0 : 1, true); }
+      if (e.key === "ArrowRight") apply(dialProgress + 0.25, true);
+      if (e.key === "ArrowLeft") apply(dialProgress - 0.25, true);
+    });
+  }
+
+  /* ---------- Шапка: светлая/тёмная в зависимости от блока ---------- */
+  function bindHeader() {
+    const header = document.querySelector(".header");
+    const light = document.querySelectorAll("[data-header='dark']");
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) header.classList.add("on-light");
+        else if (e.boundingClientRect.top > 0) header.classList.remove("on-light");
+      });
+    }, { rootMargin: "-40px 0px -90% 0px" });
+    light.forEach(el => io.observe(el));
+  }
+
+  /* ---------- Прокрутка: любое движение колеса — сразу целый блок ---------- */
+  function bindSnapWheel() {
+    const sections = [...document.querySelectorAll(".snap")];
+    let lock = false;
+    window.addEventListener("wheel", e => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < 4) return;
+      const y = window.scrollY, vh = window.innerHeight;
+      const idx = sections.findIndex(s => Math.abs(s.offsetTop - y) < vh * 0.5);
+      if (idx < 0) return;
+      const next = sections[idx + (e.deltaY > 0 ? 1 : -1)];
+      const cur = sections[idx];
+      // внутри блока выше экрана — даём обычную прокрутку до его края
+      if (cur.offsetHeight > vh + 4) {
+        const atEnd = y + vh >= cur.offsetTop + cur.offsetHeight - 4;
+        const atStart = y <= cur.offsetTop + 4;
+        if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atStart)) return;
+      }
+      if (!next) return;
+      e.preventDefault();
+      if (lock) return;
+      lock = true;
+      window.scrollTo({ top: next.offsetTop, behavior: "smooth" });
+      setTimeout(() => (lock = false), 900);
+    }, { passive: false });
+  }
+
+  /* ---------- Загрузка: не дольше 2 секунд ---------- */
+  function runLoader() {
+    const loader = document.getElementById("loader");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    root.classList.add("is-loading");
+    let done = false;
+    function finish() {
+      if (done) return; done = true;
+      loader.classList.add("is-out");          // круг раскрывает главный экран
+      root.classList.remove("is-loading");
+      root.classList.add("is-loaded");
+      window.scrollTo(0, 0);
+      setTimeout(() => loader.remove(), 700);
+    }
+    setTimeout(finish, reduce ? 300 : 1450);   // раскрытие 0.55 с → всё готово к ~2.0 с
+    loader.addEventListener("click", finish);
+  }
+
+  /* ---------- Переключение языка ---------- */
+  function setLang(code) {
+    lang = code;
+    try { localStorage.setItem("nxt-lang", code); } catch (e) {}
+    renderStatic();
+    renderHero();
+    renderServices();
+    renderStatic();  // ссылки WhatsApp в новых панелях
+  }
+  document.querySelectorAll(".lang__btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  renderStatic();
+  renderHero();
+  renderServices();
+  renderStatic();
+  bindDial();
+  bindHeader();
+  bindSnapWheel();
+  runLoader();
+})();
