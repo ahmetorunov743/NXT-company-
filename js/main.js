@@ -437,6 +437,7 @@
   bindSnapWheel();
   renderWorks();
   renderBeforeAfter();
+  document.addEventListener("nxt-data", () => { renderWorks(); renderBeforeAfter(); });
   bindLightbox();
   bindTruck();
   bindTitleMove();

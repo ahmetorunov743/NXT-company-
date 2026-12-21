@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Админка — NXT Fitout</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://wcihwbgmrfdvwnjlvyal.supabase.co; connect-src 'self' https://wcihwbgmrfdvwnjlvyal.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="css/admin.css?v=0.0.13">
+</head>
+<body>
+  <main class="adm">
+    <h1>NXT — админка</h1>
+
+    <section id="login" hidden>
+      <p>Введи почту. Пришлём ссылку для входа.</p>
+      <form id="login-form" class="stack">
+        <input id="email" type="email" required placeholder="you@example.com" autocomplete="email">
+        <button class="btn" type="submit">Отправить ссылку</button>
+        <p id="login-err" class="err"></p>
+      </form>
+    </section>
+
+    <section id="sent" hidden>
+      <p>Если почта есть в списке админов, письмо со ссылкой уже пришло. Открой ссылку с этого же устройства.</p>
+    </section>
+
+    <section id="denied" hidden>
+      <p>Эта почта не в списке админов. Попроси владельца добавить её.</p>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="top"><span>Вход выполнен</span><button id="logout" class="btn ghost" type="button">Выйти</button></div>
+
+      <h2>Работы</h2>
+      <form id="case-form" class="stack">
+        <select name="cat" required>
+          <option value="marble">Мрамор</option>
+          <option value="parquet">Паркет</option>
+          <option value="tile">Плитка</option>
+          <option value="fitout">Фит-аут</option>
+        </select>
+        <input name="title_ru" placeholder="Название (RU)" required>
+        <input name="title_en" placeholder="Название (EN)">
+        <textarea name="text_ru" placeholder="Описание (RU)" rows="3"></textarea>
+        <textarea name="text_en" placeholder="Описание (EN)" rows="3"></textarea>
+        <label>Фото «До» <input name="before" type="file" accept="image/*"></label>
+        <label>Фото «После» <input name="after" type="file" accept="image/*"></label>
+        <button class="btn" type="submit">Добавить работу</button>
+        <p id="case-msg" class="msg"></p>
+      </form>
+      <div id="list" class="list"></div>
+
+      <h2>Праздничный режим</h2>
+      <form id="holiday-form" class="stack">
+        <label><input id="h-active" type="checkbox"> Включить праздник на сайте</label>
+        <input id="h-name" placeholder="Название праздника">
+        <label><input id="h-garland" type="checkbox"> Гирлянды</label>
+        <label><input id="h-snow" type="checkbox"> Снег</label>
+        <button class="btn" type="submit">Сохранить</button>
+        <p id="holiday-msg" class="msg"></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/db.js?v=0.0.13"></script>
+  <script src="js/admin.js?v=0.0.13"></script>
+</body>
+</html>

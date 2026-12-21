@@ -1,7 +1,8 @@
 /* Галерея всех работ: поиск, фильтр по разделам, окно «до / после» */
 (function () {
   "use strict";
-  const C = window.NXT, TXT = window.NXT_TEXT, CASES = window.NXT_CASES || [];
+  const C = window.NXT, TXT = window.NXT_TEXT;
+  let CASES = window.NXT_CASES || [];
   let lang = "en";
   try { if (localStorage.getItem("nxt-lang") === "ru") lang = "ru"; } catch (e) {}
   const t = k => (TXT[lang] && TXT[lang][k]) || TXT.en[k] || k;
@@ -82,4 +83,5 @@
 
   q.addEventListener("input", render);
   applyStatic(); renderChips(); render();
+  document.addEventListener("nxt-data", () => { CASES = window.NXT_CASES || []; render(); });
 })();
