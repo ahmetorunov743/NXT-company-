@@ -120,7 +120,14 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const T0 = 20;              // стартовая «фаза» узора
   let running = false, startAt = 0, visible = true, raf = 0;
-  const time = () => (running ? T0 + (performance.now() - startAt) / 1000 : T0);
+  // Плавный разгон: скорость течения растёт от 0 до нормы за RAMP секунд,
+  // поэтому после сборки осколков мрамор «оживает» мягко, без рывка.
+  const RAMP = 3.2;
+  const time = () => {
+    if (!running) return T0;
+    const e = (performance.now() - startAt) / 1000;
+    return T0 + (e < RAMP ? (e * e) / (2 * RAMP) : e - RAMP / 2);
+  };
 
   function draw(sec) {
     gl.uniform1f(uT, sec);
