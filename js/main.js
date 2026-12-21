@@ -220,22 +220,69 @@
     }, { passive: false });
   }
 
-  /* ---------- Загрузка: не дольше 2 секунд ---------- */
-  function runLoader() {
-    const loader = document.getElementById("loader");
+  /* ---------- Интро: красный мрамор собирается из 6 осколков ---------- */
+  // Осколки (в % экрана). Швы в index.html повторяют эти же линии.
+  const SHARDS = [
+    [[0, 0], [38, 0], [30, 52], [0, 45]],
+    [[38, 0], [70, 0], [62, 40], [30, 52]],
+    [[70, 0], [100, 0], [100, 55], [62, 40]],
+    [[0, 45], [30, 52], [45, 100], [0, 100]],
+    [[30, 52], [62, 40], [78, 100], [45, 100]],
+    [[62, 40], [100, 55], [100, 100], [78, 100]],
+  ];
+  const ORDER = [4, 1, 3, 5, 0, 2];   // в каком порядке прилетают
+
+  function runIntro() {
+    const intro = document.getElementById("intro");
+    const box = document.getElementById("shards");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     root.classList.add("is-loading");
     let done = false;
+
     function finish() {
       if (done) return; done = true;
-      loader.classList.add("is-out");          // круг раскрывает главный экран
+      root.classList.add("bg-on");
+      if (window.NXT_BG) window.NXT_BG.start();
+      intro.classList.add("is-out");
       root.classList.remove("is-loading");
       root.classList.add("is-loaded");
       window.scrollTo(0, 0);
-      setTimeout(() => loader.remove(), 700);
+      setTimeout(() => intro.remove(), 600);
     }
-    setTimeout(finish, reduce ? 300 : 1450);   // раскрытие 0.55 с → всё готово к ~2.0 с
-    loader.addEventListener("click", finish);
+    if (reduce || !box.animate) { setTimeout(finish, 200); return; }
+
+    const shot = window.NXT_BG && window.NXT_BG.snapshot();
+    if (shot) box.style.setProperty("--shot", `url("${shot}")`);
+    else box.classList.add("no-shot");
+
+    const vw = window.innerWidth, vh = window.innerHeight;
+    SHARDS.forEach((poly, i) => {
+      const el = document.createElement("div");
+      el.className = "shard";
+      el.style.clipPath = "polygon(" + poly.map(([x, y]) => `${x}% ${y}%`).join(",") + ")";
+      box.appendChild(el);
+      // откуда прилетает: от центра экрана наружу, по направлению к центру осколка
+      const cx = poly.reduce((a, p) => a + p[0], 0) / poly.length;
+      const cy = poly.reduce((a, p) => a + p[1], 0) / poly.length;
+      const dx = (cx - 50) / 50, dy = (cy - 50) / 50;
+      const len = Math.hypot(dx, dy) || 1;
+      const dist = 0.55 * Math.max(vw, vh);
+      const fx = (dx / len) * dist, fy = (dy / len) * dist;
+      const rot = (i % 2 ? 1 : -1) * (14 + i * 4);
+      const k = ORDER.indexOf(i);
+      el.style.transformOrigin = `${cx}% ${cy}%`;
+      el.animate([
+        { transform: `translate(${fx}px, ${fy}px) rotate(${rot}deg) scale(.86)`, opacity: 0, filter: "brightness(.6)" },
+        { opacity: 1, offset: .35 },
+        { transform: "none", opacity: 1, filter: "brightness(1)" },
+      ], { duration: 820, delay: 60 + k * 85, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "both" });
+    });
+
+    // ~1.25 c все на месте → трещины светятся и затягиваются (реставрация)
+    setTimeout(() => intro.classList.add("is-healing"), 1180);
+    // ~1.9 c — мрамор «оживает», появляется название
+    setTimeout(finish, 1900);
+    intro.addEventListener("click", finish);
   }
 
   /* ---------- Переключение языка ---------- */
@@ -256,5 +303,5 @@
   bindDial();
   bindHeader();
   bindSnapWheel();
-  runLoader();
+  runIntro();
 })();

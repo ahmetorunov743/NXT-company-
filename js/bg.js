@@ -1,12 +1,17 @@
 /* =========================================================
-   Живой фон главного экрана: медленно текущий мрамор (WebGL)
-   Палитра: тёмный камень + прожилки #CD853F / #8B4513
+   Живой фон главного экрана: красный мрамор (WebGL)
+   Тёмно-красный камень, светлые прожилки медленно «дышат»,
+   как будто их колышет ветер.
+   window.NXT_BG.snapshot() — кадр для осколков интро
+   window.NXT_BG.start()    — запустить движение
    ========================================================= */
 (function () {
   "use strict";
   const canvas = document.getElementById("bg");
+  const api = { snapshot: () => null, start: () => {} };
+  window.NXT_BG = api;
   if (!canvas) return;
-  const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+  const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: true });
   if (!gl) { canvas.classList.add("bg--fallback"); return; }
 
   const vert = `
@@ -29,38 +34,44 @@
     float fbm(vec2 p){
       float v = 0.0, a = 0.5;
       mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
-      for (int i = 0; i < 5; i++){ v += a * noise(p); p = r * p * 2.02; a *= 0.5; }
+      for (int i = 0; i < 6; i++){ v += a * noise(p); p = r * p * 2.03; a *= 0.5; }
       return v;
     }
 
     void main(){
       vec2 uv = gl_FragCoord.xy / res.y;
       vec2 c = gl_FragCoord.xy / res - 0.5;
-      float tt = t * 0.035;
+      float tt = t * 0.03;
 
-      // текучая деформация пространства
-      vec2 q = vec2(fbm(uv * 1.3 + vec2(0.0, tt)), fbm(uv * 1.3 + vec2(5.2, -tt)));
-      vec2 r = vec2(fbm(uv * 1.6 + 3.0 * q + vec2(1.7, 9.2) + tt * 0.6 + m * 0.15),
-                    fbm(uv * 1.6 + 3.0 * q + vec2(8.3, 2.8) - tt * 0.4));
-      float f = fbm(uv * 1.4 + 3.5 * r);
+      // мягкая «ветреная» деформация
+      vec2 q = vec2(fbm(uv * 1.1 + vec2(0.0, tt)), fbm(uv * 1.1 + vec2(5.2, -tt * 0.8)));
+      vec2 r = vec2(fbm(uv * 1.5 + 2.6 * q + vec2(1.7, 9.2) + tt * 0.5 + m * 0.12),
+                    fbm(uv * 1.5 + 2.6 * q + vec2(8.3, 2.8) - tt * 0.35));
+      float f = fbm(uv * 1.3 + 3.0 * r);
 
-      // прожилки: тонкие светлые линии
-      float veins = abs(sin((uv.x * 2.2 + uv.y * 1.1 + 4.0 * f) * 3.14159));
-      float thin = pow(1.0 - veins, 18.0);
-      float soft = pow(1.0 - veins, 4.0);
+      // основные прожилки — тонкие белые, вторичные — розовато-серые
+      float v1 = abs(sin((uv.x * 1.6 - uv.y * 1.2 + 4.2 * f) * 3.14159));
+      float v2 = abs(sin((uv.x * 3.1 + uv.y * 2.3 + 6.0 * fbm(uv * 2.2 + r)) * 3.14159));
+      float main1 = pow(1.0 - v1, 26.0);
+      float halo  = pow(1.0 - v1, 5.0);
+      float sec   = pow(1.0 - v2, 40.0);
 
-      vec3 base  = mix(vec3(0.055, 0.035, 0.024), vec3(0.16, 0.095, 0.05), f);
-      vec3 brown = vec3(0.545, 0.271, 0.075);   // #8B4513
-      vec3 peru  = vec3(0.804, 0.522, 0.247);   // #CD853F
-      vec3 col = base;
-      col = mix(col, brown, soft * 0.35);
-      col = mix(col, peru, thin * 0.85);
-      col += vec3(0.95, 0.8, 0.6) * pow(thin, 3.0) * 0.25;
+      // красный камень: от бордового к винному
+      vec3 deep  = vec3(0.20, 0.025, 0.035);
+      vec3 red   = vec3(0.50, 0.07, 0.08);
+      vec3 warm  = vec3(0.62, 0.16, 0.12);
+      vec3 col = mix(deep, red, smoothstep(0.25, 0.75, f));
+      col = mix(col, warm, smoothstep(0.55, 0.9, fbm(uv * 3.0 + q * 2.0)) * 0.35);
+      col *= 0.92 + 0.16 * noise(uv * 420.0);   // зернистость камня
 
-      // мягкий свет сверху и виньетка — текст читается в центре
-      col *= 0.82 + 0.35 * smoothstep(0.9, -0.2, length(c * vec2(1.0, 1.4) - vec2(0.0, 0.25)));
-      col *= 1.0 - 0.55 * dot(c, c) * 1.6;
-      col = mix(col, col * 0.62, smoothstep(0.35, 0.0, abs(c.y)) * 0.55);
+      col = mix(col, vec3(0.78, 0.45, 0.42), halo * 0.18);
+      col = mix(col, vec3(0.86, 0.72, 0.70), sec * 0.45);
+      col = mix(col, vec3(0.97, 0.93, 0.88), main1 * 0.9);
+
+      // свет и виньетка — текст читается в центре
+      col *= 0.85 + 0.3 * smoothstep(0.9, -0.2, length(c * vec2(1.0, 1.4) - vec2(0.0, 0.25)));
+      col *= 1.0 - 0.5 * dot(c, c) * 1.6;
+      col = mix(col, col * 0.7, smoothstep(0.32, 0.0, abs(c.y)) * 0.45);
 
       gl_FragColor = vec4(col, 1.0);
     }`;
@@ -91,43 +102,59 @@
   const uT = gl.getUniformLocation(prog, "t");
   const uM = gl.getUniformLocation(prog, "m");
 
-  // рендерим в пониженном разрешении: фон мягкий, а телефону легче
-  const SCALE = window.matchMedia("(max-width: 820px)").matches ? 0.45 : 0.6;
-  function resize() {
-    const w = Math.max(1, Math.round(canvas.clientWidth * SCALE));
-    const h = Math.max(1, Math.round(canvas.clientHeight * SCALE));
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w; canvas.height = h;
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(uRes, w, h);
-    }
+  // живой фон рисуем в пониженном разрешении — мягко и легко для телефона
+  const SCALE = window.matchMedia("(max-width: 820px)").matches ? 0.5 : 0.65;
+  function resize(scale) {
+    const w = Math.max(1, Math.round(canvas.clientWidth * scale));
+    const h = Math.max(1, Math.round(canvas.clientHeight * scale));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(uRes, w, h);
   }
-  window.addEventListener("resize", resize);
-  resize();
 
-  // лёгкая реакция на курсор
   let mx = 0, my = 0, tx = 0, ty = 0;
   window.addEventListener("pointermove", e => {
     tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5;
   }, { passive: true });
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let visible = true, raf = 0;
-  const t0 = performance.now() - 20000;  // начинаем не с нуля — рисунок уже «разошёлся»
+  const T0 = 20;              // стартовая «фаза» узора
+  let running = false, startAt = 0, visible = true, raf = 0;
+  const time = () => (running ? T0 + (performance.now() - startAt) / 1000 : T0);
 
-  function frame(now) {
-    raf = 0;
-    mx += (tx - mx) * 0.03; my += (ty - my) * 0.03;
-    gl.uniform1f(uT, (now - t0) / 1000);
+  function draw(sec) {
+    gl.uniform1f(uT, sec);
     gl.uniform2f(uM, mx, my);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!reduce && visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function frame() {
+    raf = 0;
+    mx += (tx - mx) * 0.03; my += (ty - my) * 0.03;
+    draw(time());
+    if (running && !reduce && visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  window.addEventListener("resize", () => { resize(SCALE); draw(time()); });
+  resize(SCALE); draw(T0);
+
+  /* Кадр в полном разрешении — из него режутся 6 осколков интро */
+  api.snapshot = function () {
+    try {
+      resize(1); draw(T0);
+      const url = canvas.toDataURL("image/jpeg", 0.88);
+      resize(SCALE); draw(T0);
+      return url;
+    } catch (e) { return null; }
+  };
+  api.start = function () {
+    if (running) return;
+    running = true; startAt = performance.now();
+    kick();
+  };
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(canvas);
   }
   document.addEventListener("visibilitychange", kick);
-  kick();
 })();
