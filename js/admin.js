@@ -8,6 +8,14 @@
 
   try { token = sessionStorage.getItem(KEY); } catch (e) {}
 
+  /* Ссылка из письма для сброса пароля: адрес содержит access_token и type=recovery */
+  const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+  const recovering = hashParams.get("type") === "recovery" && hashParams.get("access_token");
+  if (recovering) {
+    token = hashParams.get("access_token");
+    history.replaceState(null, "", location.pathname);
+  }
+
   async function api(path, opts = {}) {
     const headers = Object.assign({ apikey: DB.key, Authorization: "Bearer " + token }, opts.headers || {});
     const r = await fetch(DB.url + path, Object.assign({}, opts, { headers }));
@@ -37,6 +45,35 @@
     try { sessionStorage.setItem(KEY, token); } catch (x) {}
     start();
   });
+  /* Забыли пароль: письмо придёт со ссылкой обратно на эту страницу */
+  $("#forgot").addEventListener("click", async () => {
+    const email = $("#email").value.trim();
+    if (!email) { $("#login-err").textContent = "Сначала введи почту."; return; }
+    const back = encodeURIComponent(location.origin + location.pathname);
+    const r = await fetch(DB.url + "/auth/v1/recover?redirect_to=" + back, {
+      method: "POST",
+      headers: { apikey: DB.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    $("#login-err").textContent = r.ok ? "Письмо для сброса отправлено. Открой его с этого устройства." : "Не отправилось. Подожди несколько минут и попробуй снова.";
+  });
+
+  /* Задать новый пароль по ссылке из письма */
+  $("#newpass-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    if ($("#np1").value !== $("#np2").value) { $("#np-msg").textContent = "Пароли не совпадают."; return; }
+    const r = await fetch(DB.url + "/auth/v1/user", {
+      method: "PUT",
+      headers: { apikey: DB.key, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ password: $("#np1").value }),
+    });
+    $("#np1").value = ""; $("#np2").value = "";
+    if (!r.ok) { $("#np-msg").textContent = "Не сохранилось. Запроси сброс пароля ещё раз."; return; }
+    try { sessionStorage.setItem(KEY, token); } catch (x) {}
+    $("#newpass").hidden = true;
+    start();
+  });
+
   $("#logout").addEventListener("click", () => { try { sessionStorage.removeItem(KEY); } catch (e) {} location.reload(); });
 
   /* ---------- меню слева ---------- */
@@ -243,6 +280,7 @@
 
   /* ---------- старт ---------- */
   async function start() {
+    if (recovering && token) { document.querySelectorAll("section.center, #panel").forEach(s => (s.hidden = true)); $("#newpass").hidden = false; return; }
     if (!token) return show("login");
     try {
       const [adm] = await api("/rest/v1/nxt_admins?select=email");
