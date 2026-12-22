@@ -162,9 +162,83 @@
       body: JSON.stringify({
         card_width: +rw.el.value, card_gap: +rg.el.value, roller_cards: +rr.el.value,
         accent: $("#s-accent").value, show_before_after: $("#s-ba").checked, show_gallery: $("#s-gallery").checked,
+        data: Object.assign({}, cfg, { accent: $("#s-accent").value }),
       }),
     });
     $("#settings-msg").textContent = "Сохранено. Сайт обновится при следующем открытии.";
+  });
+
+  /* ---------- контакты и версия (хранятся в nxt_settings.data) ---------- */
+  let cfg = {};
+  async function loadCfg() {
+    const [s] = await api("/rest/v1/nxt_settings?id=eq.1&select=data");
+    cfg = s.data || {};
+    $("#c-version").value = cfg.version || "";
+    $("#c-phone").value = cfg.phone || "";
+    $("#c-whatsapp").value = cfg.whatsapp || "";
+    $("#c-instagram").value = cfg.instagram || "";
+    const it = cfg.intro_ms || {};
+    [["#i-shard", it.shard || 820], ["#i-step", it.step || 85], ["#i-heal", it.heal || 1180], ["#i-done", it.done || 1900]]
+      .forEach(([id, v]) => { $(id).value = v; $(id + "-out").textContent = v; });
+  }
+  async function saveCfg(patch) {
+    cfg = Object.assign({}, cfg, patch);
+    await api("/rest/v1/nxt_settings?id=eq.1", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ data: cfg }),
+    });
+  }
+  $("#contacts-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    await saveCfg({ version: $("#c-version").value.trim(), phone: $("#c-phone").value.trim(), whatsapp: $("#c-whatsapp").value.trim(), instagram: $("#c-instagram").value.trim() });
+    $("#contacts-msg").textContent = "Сохранено";
+  });
+  ["#i-shard", "#i-step", "#i-heal", "#i-done"].forEach(id => $(id).addEventListener("input", () => ($(id + "-out").textContent = $(id).value)));
+  $("#intro-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    await saveCfg({ intro_ms: { shard: +$("#i-shard").value, step: +$("#i-step").value, heal: +$("#i-heal").value, done: +$("#i-done").value } });
+    $("#intro-msg").textContent = "Сохранено. Сайт применит при следующем открытии.";
+  });
+
+  /* ---------- страницы ---------- */
+  async function loadPages() {
+    const rows = await api("/rest/v1/nxt_pages?select=*&order=slug.asc");
+    const box = $("#pages-list");
+    box.textContent = "";
+    rows.forEach(p => {
+      const row = document.createElement("div");
+      row.className = "trow";
+      row.innerHTML = `<span></span><div><h3></h3><div class="sub"></div></div><span class="tag"></span><button class="btn" type="button">Открыть</button>`;
+      row.querySelector("h3").textContent = p.title_ru || p.slug;
+      row.querySelector(".sub").textContent = "page.html?slug=" + p.slug;
+      row.querySelector(".tag").textContent = p.published ? "опубликована" : "черновик";
+      row.querySelector(".btn").addEventListener("click", () => fillPage(p));
+      box.appendChild(row);
+    });
+  }
+  function fillPage(p) {
+    const f = $("#page-form");
+    f.hidden = false;
+    $("#p-slug").value = p.slug; $("#p-slug").readOnly = !!p.slug && p.slug !== "";
+    $("#p-pub").checked = p.published;
+    $("#p-title-ru").value = p.title_ru; $("#p-body-ru").value = p.body_ru;
+    $("#p-title-en").value = p.title_en; $("#p-body-en").value = p.body_en;
+    f.scrollIntoView({ behavior: "smooth" });
+  }
+  $("#new-page").addEventListener("click", () => fillPage({ slug: "", published: false, title_ru: "", title_en: "", body_ru: "", body_en: "" }));
+  $("#page-cancel").addEventListener("click", () => ($("#page-form").hidden = true));
+  $("#page-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const row = { slug: $("#p-slug").value.trim(), published: $("#p-pub").checked, title_ru: $("#p-title-ru").value, body_ru: $("#p-body-ru").value, title_en: $("#p-title-en").value, body_en: $("#p-body-en").value, updated_at: new Date().toISOString() };
+    if (!/^[a-z0-9-]+$/.test(row.slug)) { $("#page-msg").textContent = "Адрес: только латиница, цифры и дефис"; return; }
+    await api("/rest/v1/nxt_pages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify(row),
+    });
+    $("#page-msg").textContent = "Сохранено";
+    loadPages();
   });
 
   /* ---------- старт ---------- */
@@ -175,7 +249,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadSettings();
+    loadWorks(); loadHoliday(); loadSettings(); loadCfg(); loadPages();
   }
   start();
 })();

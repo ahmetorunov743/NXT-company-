@@ -407,13 +407,15 @@
         { transform: `translate(${fx}px, ${fy}px) rotate(${rot}deg) scale(.86)`, opacity: 0, filter: "brightness(.6)" },
         { opacity: 1, offset: .35 },
         { transform: "none", opacity: 1, filter: "brightness(1)" },
-      ], { duration: 820, delay: 60 + k * 85, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "both" });
+      ], { duration: (window.NXT_CFG?.intro_ms?.shard) || 820, delay: 60 + k * ((window.NXT_CFG?.intro_ms?.step) || 85), easing: "cubic-bezier(.16, 1, .3, 1)", fill: "both" });
     });
 
-    // ~1.25 c все на месте → трещины светятся и затягиваются (реставрация)
-    setTimeout(() => intro.classList.add("is-healing"), 1180);
-    // ~1.9 c — мрамор «оживает», появляется название
-    setTimeout(finish, 1900);
+    const T = (window.NXT_CFG && window.NXT_CFG.intro_ms) || {};
+    const healAt = T.heal || 1180, doneAt = T.done || 1900;
+    // все осколки на месте → трещины светятся и затягиваются (реставрация)
+    setTimeout(() => intro.classList.add("is-healing"), healAt);
+    // мрамор «оживает», появляется название
+    setTimeout(finish, doneAt);
     intro.addEventListener("click", finish);
   }
 
@@ -439,7 +441,7 @@
   bindSnapWheel();
   renderWorks();
   renderBeforeAfter();
-  document.addEventListener("nxt-data", () => { renderWorks(); renderBeforeAfter(); });
+  document.addEventListener("nxt-data", () => { renderStatic(); renderWorks(); renderBeforeAfter(); });
   bindLightbox();
   bindTruck();
   bindTitleMove();

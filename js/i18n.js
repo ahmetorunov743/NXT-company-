@@ -3,7 +3,7 @@
    Версия: при каждом изменении сайта +0.0.1
    ========================================================= */
 window.NXT = {
-  version: "0.0.16",
+  version: "0.0.17",
   since: 2024,
   rating: "4.8",
   phone: "+971 55 820 8753",
@@ -29,6 +29,8 @@ window.NXT_TEXT = {
     "services.more": "Ask on WhatsApp",
     "dial.label": "Turn the panels",
     "footer.rights": "All rights reserved.",
+    "footer.privacy": "Privacy policy",
+    "footer.terms": "Terms of use",
     "works.eyebrow": "Our work",
     "works.title": "Finished projects",
     "works.hint": "Scroll the rollers — tap a photo to open it",
@@ -58,6 +60,8 @@ window.NXT_TEXT = {
     "services.more": "Спросить в WhatsApp",
     "dial.label": "Повернуть панели",
     "footer.rights": "Все права защищены.",
+    "footer.privacy": "Политика конфиденциальности",
+    "footer.terms": "Условия использования",
     "works.eyebrow": "Наши работы",
     "works.title": "Готовые объекты",
     "works.hint": "Листайте рулетки — нажмите на фото, чтобы открыть",

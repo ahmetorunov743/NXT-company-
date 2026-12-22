@@ -53,6 +53,14 @@ window.NXT_DB = {
       const [s] = await r.json();
       if (!s) return;
       window.NXT_SETTINGS = s;
+      const cfg = s.data || {};
+      window.NXT_CFG = cfg;
+      // версия, контакты, подвал — из админки
+      const ver = cfg.version;
+      if (ver) window.NXT.version = ver;
+      if (cfg.phone) window.NXT.phone = cfg.phone;
+      if (cfg.whatsapp) window.NXT.whatsapp = cfg.whatsapp;
+      if (cfg.instagram) window.NXT.instagram = cfg.instagram;
       const root = document.documentElement.style;
       root.setProperty("--card-w", s.card_width + "px");
       root.setProperty("--card-gap", s.card_gap + "px");
@@ -62,7 +70,16 @@ window.NXT_DB = {
     } catch (e) {}
   }
 
-  window.NXT_READY = Promise.all([loadCases(), loadHoliday(), loadSettings()]).then(() => {
+  /* Страницы (политика, условия) из админки */
+  async function loadPages() {
+    try {
+      const r = await fetch(DB.url + "/rest/v1/nxt_pages?select=*", { headers: hdr() });
+      if (!r.ok) return;
+      window.NXT_PAGES = await r.json();
+    } catch (e) {}
+  }
+
+  window.NXT_READY = Promise.all([loadCases(), loadHoliday(), loadSettings(), loadPages()]).then(() => {
     document.dispatchEvent(new Event("nxt-data"));
   });
   window.NXT_DB_HDR = hdr;

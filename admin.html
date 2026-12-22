@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Админка — NXT Fitout</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://wcihwbgmrfdvwnjlvyal.supabase.co; connect-src 'self' https://wcihwbgmrfdvwnjlvyal.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <link rel="stylesheet" href="css/admin.css?v=0.0.16">
+  <link rel="stylesheet" href="css/admin.css?v=0.0.17">
 </head>
 <body>
   <!-- ВХОД -->
@@ -38,6 +38,9 @@
         <button class="nav is-on" data-tab="works" type="button">Работы</button>
         <button class="nav" data-tab="holiday" type="button">Праздники</button>
         <button class="nav" data-tab="settings" type="button">Внешний вид</button>
+        <button class="nav" data-tab="contacts" type="button">Контакты и версия</button>
+        <button class="nav" data-tab="intro" type="button">Загрузка и анимации</button>
+        <button class="nav" data-tab="pages" type="button">Страницы</button>
       </nav>
 
       <main class="content">
@@ -81,6 +84,45 @@
             <label class="switch"><input id="s-ba" type="checkbox"> <span>Показывать блок «До и после»</span></label>
             <label class="switch"><input id="s-gallery" type="checkbox"> <span>Показывать ссылку на галерею</span></label>
             <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="settings-msg" class="msg"></span></div>
+          </form>
+        </section>
+
+        <!-- КОНТАКТЫ И ВЕРСИЯ (подвал, кнопки) -->
+        <section class="tab" id="tab-contacts">
+          <div class="head"><h2>Контакты и версия</h2></div>
+          <form id="contacts-form" class="box">
+            <label>Версия сайта (видна внизу слева)<input id="c-version" placeholder="1.2"></label>
+            <label>Телефон<input id="c-phone" placeholder="+971 55 000 0000"></label>
+            <label>WhatsApp (только цифры)<input id="c-whatsapp" placeholder="971550000000"></label>
+            <label>Instagram (ник без @)<input id="c-instagram" placeholder="nxt_company_uae"></label>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="contacts-msg" class="msg"></span></div>
+          </form>
+        </section>
+
+        <!-- ЗАГРУЗКА И АНИМАЦИИ -->
+        <section class="tab" id="tab-intro">
+          <div class="head"><h2>Загрузка и анимации</h2></div>
+          <form id="intro-form" class="box">
+            <label>Осколки: длительность одного, мс<div class="range-row"><input id="i-shard" type="range" min="300" max="2000" step="20"><output id="i-shard-out"></output></div></label>
+            <label>Задержка между осколками, мс<div class="range-row"><input id="i-step" type="range" min="0" max="300" step="5"><output id="i-step-out"></output></div></label>
+            <label>Момент «трещины затягиваются», мс<div class="range-row"><input id="i-heal" type="range" min="300" max="4000" step="20"><output id="i-heal-out"></output></div></label>
+            <label>Момент «название появляется», мс<div class="range-row"><input id="i-done" type="range" min="500" max="5000" step="20"><output id="i-done-out"></output></div></label>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="intro-msg" class="msg"></span></div>
+          </form>
+        </section>
+
+        <!-- СТРАНИЦЫ -->
+        <section class="tab" id="tab-pages">
+          <div class="head"><h2>Страницы</h2><button class="btn btn-primary" id="new-page" type="button">+ Новая страница</button></div>
+          <div class="table" id="pages-list"></div>
+          <form id="page-form" class="box" hidden>
+            <label>Адрес (латиница, например privacy)<input id="p-slug" required></label>
+            <label class="switch"><input id="p-pub" type="checkbox"> <span>Опубликовать</span></label>
+            <label>Заголовок (RU)<input id="p-title-ru"></label>
+            <label>Текст (RU), абзацы через пустую строку<textarea id="p-body-ru" rows="8"></textarea></label>
+            <label>Title (EN)<input id="p-title-en"></label>
+            <label>Text (EN)<textarea id="p-body-en" rows="8"></textarea></label>
+            <div class="row-end"><span id="page-msg" class="msg"></span><button class="btn btn-ghost" type="button" id="page-cancel">Отмена</button><button class="btn btn-primary" type="submit">Сохранить страницу</button></div>
           </form>
         </section>
       </main>
@@ -130,7 +172,7 @@
     </form>
   </div>
 
-  <script src="js/db.js?v=0.0.16"></script>
-  <script src="js/admin.js?v=0.0.16"></script>
+  <script src="js/db.js?v=0.0.17"></script>
+  <script src="js/admin.js?v=0.0.17"></script>
 </body>
 </html>
