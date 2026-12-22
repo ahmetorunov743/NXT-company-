@@ -5,65 +5,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Админка — NXT Fitout</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://wcihwbgmrfdvwnjlvyal.supabase.co; connect-src 'self' https://wcihwbgmrfdvwnjlvyal.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <link rel="stylesheet" href="css/admin.css?v=0.0.15">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://wcihwbgmrfdvwnjlvyal.supabase.co; connect-src 'self' https://wcihwbgmrfdvwnjlvyal.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="css/admin.css?v=0.0.16">
 </head>
 <body>
-  <main class="adm">
-    <h1>NXT — админка</h1>
+  <!-- ВХОД -->
+  <section id="login" class="center" hidden>
+    <form id="login-form" class="card-box">
+      <h1>NXT — админка</h1>
+      <label>Почта<input id="email" type="email" required autocomplete="username"></label>
+      <label>Пароль<input id="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn btn-primary" type="submit">Войти</button>
+      <p id="login-err" class="err"></p>
+    </form>
+  </section>
 
-    <section id="login" hidden>
-      <p>Вход по почте и паролю.</p>
-      <form id="login-form" class="stack">
-        <input id="email" type="email" required placeholder="Почта" autocomplete="username">
-        <input id="password" type="password" required placeholder="Пароль" autocomplete="current-password">
-        <button class="btn" type="submit">Войти</button>
-        <p id="login-err" class="err"></p>
-      </form>
-    </section>
+  <section id="denied" class="center" hidden>
+    <div class="card-box"><h1>Нет доступа</h1><p>Эта почта не в списке админов.</p></div>
+  </section>
 
-    <section id="sent" hidden>
-      <p>Если почта есть в списке админов, письмо со ссылкой уже пришло. Открой ссылку с этого же устройства.</p>
-    </section>
+  <!-- ОСНОВНОЙ ЭКРАН: как GitHub -->
+  <div id="panel" class="app" hidden>
+    <header class="topbar">
+      <span class="brand">NXT <b>Admin</b></span>
+      <span class="spacer"></span>
+      <a class="btn btn-ghost" href="index.html" target="_blank" rel="noopener">Открыть сайт</a>
+      <button id="logout" class="btn btn-ghost" type="button">Выйти</button>
+    </header>
 
-    <section id="denied" hidden>
-      <p>Эта почта не в списке админов. Попроси владельца добавить её.</p>
-    </section>
+    <div class="body">
+      <nav class="side">
+        <button class="nav is-on" data-tab="works" type="button">Работы</button>
+        <button class="nav" data-tab="holiday" type="button">Праздники</button>
+        <button class="nav" data-tab="settings" type="button">Внешний вид</button>
+      </nav>
 
-    <section id="panel" hidden>
-      <div class="top"><span>Вход выполнен</span><button id="logout" class="btn ghost" type="button">Выйти</button></div>
+      <main class="content">
+        <!-- РАБОТЫ -->
+        <section class="tab is-on" id="tab-works">
+          <div class="head">
+            <h2>Работы</h2>
+            <button class="btn btn-primary" id="new-work" type="button">+ Новая работа</button>
+          </div>
+          <div class="table" id="works-list"></div>
+        </section>
 
-      <h2>Работы</h2>
-      <form id="case-form" class="stack">
-        <select name="cat" required>
+        <!-- ПРАЗДНИКИ -->
+        <section class="tab" id="tab-holiday">
+          <div class="head"><h2>Праздники</h2></div>
+          <form id="holiday-form" class="box">
+            <label class="switch"><input id="h-active" type="checkbox"> <span>Включить праздник на сайте</span></label>
+            <label>Название праздника<input id="h-name" placeholder="Например: Новый год"></label>
+            <label class="switch"><input id="h-garland" type="checkbox"> <span>Гирлянды сверху блоков</span></label>
+            <label class="switch"><input id="h-snow" type="checkbox"> <span>Снег</span></label>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="holiday-msg" class="msg"></span></div>
+          </form>
+        </section>
+
+        <!-- ВНЕШНИЙ ВИД -->
+        <section class="tab" id="tab-settings">
+          <div class="head"><h2>Внешний вид</h2></div>
+          <form id="settings-form" class="box">
+            <label>Ширина карточки работы, px <span class="hint">(на компьютере)</span>
+              <div class="range-row"><input id="s-width" type="range" min="160" max="420" step="10"><output id="s-width-out"></output></div>
+            </label>
+            <label>Расстояние между карточками, px
+              <div class="range-row"><input id="s-gap" type="range" min="4" max="60" step="2"><output id="s-gap-out"></output></div>
+            </label>
+            <label>Карточек на одной рулетке
+              <div class="range-row"><input id="s-roller" type="range" min="2" max="8" step="1"><output id="s-roller-out"></output></div>
+            </label>
+            <label>Основной цвет (кнопки, акценты)
+              <input id="s-accent" type="color">
+            </label>
+            <label class="switch"><input id="s-ba" type="checkbox"> <span>Показывать блок «До и после»</span></label>
+            <label class="switch"><input id="s-gallery" type="checkbox"> <span>Показывать ссылку на галерею</span></label>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="settings-msg" class="msg"></span></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ДИАЛОГ: новая работа -->
+  <div class="modal" id="modal" hidden>
+    <form class="modal__box" id="work-form">
+      <div class="head">
+        <h3>Новая работа</h3>
+        <button class="btn btn-ghost" type="button" id="close-modal">Закрыть</button>
+      </div>
+      <label>Раздел
+        <select name="cat">
           <option value="marble">Мрамор</option>
           <option value="parquet">Паркет</option>
           <option value="tile">Плитка</option>
           <option value="fitout">Фит-аут</option>
         </select>
-        <input name="title_ru" placeholder="Название (RU)" required>
-        <input name="title_en" placeholder="Название (EN)">
-        <textarea name="text_ru" placeholder="Описание (RU)" rows="3"></textarea>
-        <textarea name="text_en" placeholder="Описание (EN)" rows="3"></textarea>
-        <label>Фото «До» <input name="before" type="file" accept="image/*"></label>
-        <label>Фото «После» <input name="after" type="file" accept="image/*"></label>
-        <button class="btn" type="submit">Добавить работу</button>
-        <p id="case-msg" class="msg"></p>
-      </form>
-      <div id="list" class="list"></div>
+      </label>
+      <div class="lang-tabs">
+        <button type="button" class="lt is-on" data-lang="ru">Русский</button>
+        <button type="button" class="lt" data-lang="en">English</button>
+      </div>
+      <div class="lang-pane is-on" data-pane="ru">
+        <label>Название<input name="title_ru" placeholder="Мраморная пилястра — ремонт трещины"></label>
+        <label>Описание<textarea name="text_ru" rows="3"></textarea></label>
+      </div>
+      <div class="lang-pane" data-pane="en">
+        <label>Title<input name="title_en"></label>
+        <label>Description<textarea name="text_en" rows="3"></textarea></label>
+      </div>
+      <div class="photos">
+        <label class="drop">
+          <span>Фото «До»</span>
+          <input name="before" type="file" accept="image/*">
+          <img alt="" hidden>
+        </label>
+        <label class="drop">
+          <span>Фото «После»</span>
+          <input name="after" type="file" accept="image/*">
+          <img alt="" hidden>
+        </label>
+      </div>
+      <div class="row-end"><span id="work-msg" class="msg"></span><button class="btn btn-primary" type="submit">Опубликовать</button></div>
+    </form>
+  </div>
 
-      <h2>Праздничный режим</h2>
-      <form id="holiday-form" class="stack">
-        <label><input id="h-active" type="checkbox"> Включить праздник на сайте</label>
-        <input id="h-name" placeholder="Название праздника">
-        <label><input id="h-garland" type="checkbox"> Гирлянды</label>
-        <label><input id="h-snow" type="checkbox"> Снег</label>
-        <button class="btn" type="submit">Сохранить</button>
-        <p id="holiday-msg" class="msg"></p>
-      </form>
-    </section>
-  </main>
-  <script src="js/db.js?v=0.0.15"></script>
-  <script src="js/admin.js?v=0.0.15"></script>
+  <script src="js/db.js?v=0.0.16"></script>
+  <script src="js/admin.js?v=0.0.16"></script>
 </body>
 </html>

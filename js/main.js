@@ -205,13 +205,15 @@
       <path d="M72 58l-14 4" stroke="#2b1a10" stroke-width="5" stroke-linecap="round"/>
     </svg>`;
 
-  const WORK_SLOTS = 4;   // фото на одной рулетке (компьютер и телефон)
+  // сколько фото на одной рулетке — из админки («Внешний вид»)
+  const WORK_SLOTS = () => (window.NXT_SETTINGS && window.NXT_SETTINGS.roller_cards) || 4;
   function renderWorks() {
     const wrap = document.getElementById("rollers");
     if (!wrap || !window.NXT_CASES) return;
     wrap.textContent = "";
     const cases = window.NXT_CASES;
-    for (let i = 0; i < cases.length; i += WORK_SLOTS) {
+    const per = WORK_SLOTS();
+    for (let i = 0; i < cases.length; i += per) {
       const row = document.createElement("div");
       row.className = "roller";
       row.innerHTML = `
@@ -221,7 +223,7 @@
           <div class="roller__cards"></div>
         </div>`;
       const cards = row.querySelector(".roller__cards");
-      cases.slice(i, i + WORK_SLOTS).forEach((c, k) => {
+      cases.slice(i, i + per).forEach((c, k) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "wcard";
