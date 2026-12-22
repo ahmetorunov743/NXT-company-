@@ -39,20 +39,25 @@
     ["login", "sent", "panel", "denied"].forEach(x => { const el = document.getElementById(x); if (el) el.hidden = x !== id; });
   }
 
-  /* Отправить ссылку на почту */
+  /* Вход по почте и паролю: пароль уходит только в Supabase, в код он не попадает */
   $("#login-form").addEventListener("submit", async e => {
     e.preventDefault();
-    const email = $("#email").value.trim();
-    const back = encodeURIComponent(location.origin + location.pathname);
-    const r = await fetch(DB.url + "/auth/v1/otp?redirect_to=" + back, {
+    $("#login-err").textContent = "";
+    const r = await fetch(DB.url + "/auth/v1/token?grant_type=password", {
       method: "POST",
       headers: { apikey: DB.key, "Content-Type": "application/json" },
-      body: JSON.stringify({ email, create_user: true }),
+      body: JSON.stringify({ email: $("#email").value.trim(), password: $("#password").value }),
     });
-    if (r.ok) { show("sent"); return; }
-    let msg = "";
-    try { const j = await r.json(); msg = j.msg || j.error_description || j.message || ""; } catch (x) { msg = "HTTP " + r.status; }
-    $("#login-err").textContent = "Не получилось отправить письмо: " + (msg || "HTTP " + r.status);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.access_token) {
+      $("#password").value = "";
+      $("#login-err").textContent = "Не вошли: " + (j.error_description || j.msg || "проверь почту и пароль");
+      return;
+    }
+    token = j.access_token;
+    try { sessionStorage.setItem(KEY, token); } catch (x) {}
+    $("#password").value = "";
+    start();
   });
 
   /* Работы */
@@ -132,13 +137,13 @@
 
   $("#logout").addEventListener("click", () => { try { sessionStorage.removeItem(KEY); } catch (e) {} location.reload(); });
 
-  (async function start() {
-    takeTokenFromUrl();
+  async function start() {
     if (!token) return show("login");
-    show("sent");
     if (!(await isAdmin())) { return show("denied"); }
     show("panel");
     loadList();
     loadHoliday();
-  })();
+  }
+  takeTokenFromUrl();
+  start();
 })();

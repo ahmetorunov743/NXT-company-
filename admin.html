@@ -6,17 +6,18 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Админка — NXT Fitout</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://wcihwbgmrfdvwnjlvyal.supabase.co; connect-src 'self' https://wcihwbgmrfdvwnjlvyal.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <link rel="stylesheet" href="css/admin.css?v=0.0.14">
+  <link rel="stylesheet" href="css/admin.css?v=0.0.15">
 </head>
 <body>
   <main class="adm">
     <h1>NXT — админка</h1>
 
     <section id="login" hidden>
-      <p>Введи почту. Пришлём ссылку для входа.</p>
+      <p>Вход по почте и паролю.</p>
       <form id="login-form" class="stack">
-        <input id="email" type="email" required placeholder="you@example.com" autocomplete="email">
-        <button class="btn" type="submit">Отправить ссылку</button>
+        <input id="email" type="email" required placeholder="Почта" autocomplete="username">
+        <input id="password" type="password" required placeholder="Пароль" autocomplete="current-password">
+        <button class="btn" type="submit">Войти</button>
         <p id="login-err" class="err"></p>
       </form>
     </section>
@@ -62,7 +63,7 @@
       </form>
     </section>
   </main>
-  <script src="js/db.js?v=0.0.14"></script>
-  <script src="js/admin.js?v=0.0.14"></script>
+  <script src="js/db.js?v=0.0.15"></script>
+  <script src="js/admin.js?v=0.0.15"></script>
 </body>
 </html>
