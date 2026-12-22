@@ -255,6 +255,7 @@
         <span class="ba__cell">${c.after ? `<img src="${c.after}" alt="">` : `<em>${t("works.soon")}</em>`}<i>${t("works.after")}</i></span>
         <span class="ba__t"></span>`;
       a.querySelector(".ba__t").textContent = L(c.title);
+      a.style.setProperty("--i", String(g.children.length));
       a.addEventListener("click", () => openCase(c));
       g.appendChild(a);
     });
@@ -285,6 +286,18 @@
     document.getElementById("lb-x").addEventListener("click", closeCase);
     lb.addEventListener("click", e => { if (e.target === lb) closeCase(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeCase(); });
+  }
+
+  /* коробка «До и после»: крышка открывается, фото вылетают по очереди */
+  function bindBox() {
+    const sec = document.getElementById("before-after");
+    if (!sec) return;
+    const open = () => sec.classList.add("is-open");
+    if (!("IntersectionObserver" in window)) return open();
+    const io = new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { open(); io.disconnect(); }
+    }, { threshold: 0.4 });
+    io.observe(sec);
   }
 
   /* фура выезжает, когда блок работ появился на экране */
@@ -444,6 +457,7 @@
   document.addEventListener("nxt-data", () => { renderStatic(); renderWorks(); renderBeforeAfter(); });
   bindLightbox();
   bindTruck();
+  bindBox();
   bindTitleMove();
   try { runIntro(); }
   catch (e) {  // что бы ни случилось — показываем сайт

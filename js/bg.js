@@ -141,13 +141,29 @@
     gl.uniform2f(uM, mx, my);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  function frame() {
+  // Адаптивное качество: если кадры проседают — рисуем в меньшем разрешении, держим 60 fps
+  let last = 0, acc = 0, n = 0, scaleNow = SCALE;
+  function adapt(now) {
+    if (!last) { last = now; return; }
+    const dt = now - last; last = now;
+    if (dt > 200) return;             // вкладка была скрыта — не считаем
+    acc += dt; n++;
+    if (n < 60) return;
+    const fps = 1000 / (acc / n);
+    acc = 0; n = 0;
+    if (fps < 55 && scaleNow > 0.3) { scaleNow = Math.max(0.3, scaleNow - 0.1); resize(scaleNow); }
+    else if (fps > 58.5 && scaleNow < SCALE) { scaleNow = Math.min(SCALE, scaleNow + 0.05); resize(scaleNow); }
+  }
+  function frame(now) {
     raf = 0;
+    if (now) adapt(now);
     mx += (tx - mx) * 0.03; my += (ty - my) * 0.03;
     draw(time());
     if (running && !reduce && visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  // при возврате на вкладку не учитываем паузу
+  document.addEventListener("visibilitychange", () => { last = 0; acc = 0; n = 0; });
 
   window.addEventListener("resize", () => { resize(SCALE); draw(time()); });
   resize(SCALE); draw(T0);
