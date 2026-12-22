@@ -67,3 +67,10 @@ input[type=color] { height:36px; padding:2px; width:80px; }
   .trow { grid-template-columns:56px 1fr auto; }
   .trow img { width:56px; height:56px; }
 }
+
+/* значок глаза в поле пароля */
+.pw { position: relative; display: block; }
+.pw input { padding-right: 42px; }
+.eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 6px; line-height: 0; }
+.eye:hover { color: var(--ink); background: #21262d; }
+.eye.is-on { color: var(--blue); }

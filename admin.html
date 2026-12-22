@@ -14,7 +14,14 @@
     <form id="login-form" class="card-box">
       <h1>NXT — админка</h1>
       <label>Почта<input id="email" type="email" required autocomplete="username"></label>
-      <label>Пароль<input id="password" type="password" required autocomplete="current-password"></label>
+      <label>Пароль
+        <span class="pw">
+          <input id="password" type="password" required autocomplete="current-password">
+          <button class="eye" id="eye" type="button" aria-label="Показать пароль" title="Показать пароль">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </span>
+      </label>
       <button class="btn btn-primary" type="submit">Войти</button>
       <button class="btn btn-ghost" id="forgot" type="button">Забыли пароль?</button>
       <p id="login-err" class="err"></p>

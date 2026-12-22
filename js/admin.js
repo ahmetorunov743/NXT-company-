@@ -29,6 +29,16 @@
     ["login", "denied", "panel"].forEach(x => { const el = document.getElementById(x); if (el) el.hidden = x !== id; });
   }
 
+  /* ---------- значок глаза: показать / скрыть пароль ---------- */
+  $("#eye").addEventListener("click", () => {
+    const inp = $("#password"), btn = $("#eye");
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    btn.classList.toggle("is-on", show);
+    btn.setAttribute("aria-label", show ? "Скрыть пароль" : "Показать пароль");
+    btn.title = show ? "Скрыть пароль" : "Показать пароль";
+  });
+
   /* ---------- вход ---------- */
   $("#login-form").addEventListener("submit", async e => {
     e.preventDefault();
