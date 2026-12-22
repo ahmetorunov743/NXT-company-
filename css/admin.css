@@ -74,3 +74,7 @@ input[type=color] { height:36px; padding:2px; width:80px; }
 .eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 6px; line-height: 0; }
 .eye:hover { color: var(--ink); background: #21262d; }
 .eye.is-on { color: var(--blue); }
+
+.field { display: grid; gap: 6px; font-weight: 600; font-size: 13px; }
+.eye { width: 44px; height: 44px; display: grid; place-items: center; right: 0; }
+.pw input { padding-right: 52px; }
