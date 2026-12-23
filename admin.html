@@ -60,7 +60,9 @@
         <button class="nav is-on" data-tab="works" type="button">Сделанные работы</button>
         <button class="nav" data-tab="ba" type="button">До и после</button>
         <button class="nav" data-tab="holiday" type="button">Праздники</button>
-        <button class="nav" data-tab="blocks" type="button">Блоки сайта</button>
+        <button class="nav" data-tab="header" type="button">Шапка</button>
+        <button class="nav" data-tab="hero" type="button">Главный блок</button>
+        <button class="nav" data-tab="services" type="button">Услуги</button>
         <button class="nav" data-tab="stats" type="button">Статистика</button>
       </nav>
 
@@ -93,11 +95,8 @@
             <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="holiday-msg" class="msg"></span></div>
           </form>
         </section>
-        <!-- БЛОКИ САЙТА: шапка, главный экран, услуги -->
-        <section class="tab" id="tab-blocks">
-          <div class="head"><h2>Блоки сайта</h2></div>
-
-          <h4 class="sect">Шапка и меню (одна на весь сайт)</h4>
+        <section class="tab" id="tab-header">
+          <div class="head"><h2>Шапка</h2></div>
           <form id="f-header" class="box">
             <label>Логотип (ссылка на картинку, пусто — текст NXT)<input id="hd-logo" placeholder="https://…/logo.png"></label>
             <label>Цвет логотипа на тёмном фоне<input id="hd-color" type="color"></label>
@@ -106,7 +105,10 @@
             <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="f-header-msg" class="msg"></span></div>
           </form>
 
-          <h4 class="sect">Главный экран</h4>
+        </section>
+
+        <section class="tab" id="tab-hero">
+          <div class="head"><h2>Главный блок</h2></div>
           <form id="f-hero" class="box">
             <label>Фон главного экрана
               <select id="hr-bg-type">
@@ -141,13 +143,18 @@
             <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="f-hero-msg" class="msg"></span></div>
           </form>
 
-          <h4 class="sect">Услуги</h4>
+        </section>
+
+        <section class="tab" id="tab-services">
+          <div class="head"><h2>Услуги</h2></div>
           <form id="f-services" class="box">
             <label>Заголовок блока, RU<input id="sv-title-ru" placeholder="Наши услуги"></label>
             <label>Заголовок блока, EN<input id="sv-title-en" placeholder="Our services"></label>
             <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить заголовок</button><span id="f-services-msg" class="msg"></span></div>
           </form>
           <div id="sv-list" class="svlist"></div>
+        </section>
+
         </section>
 
         <!-- СТАТИСТИКА: нажатия на контакты, по одному на посетителя в день -->
