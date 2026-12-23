@@ -337,13 +337,14 @@
         <label>Название, EN<input name="title_en"></label>
         <label>Текст, RU<textarea name="text_ru" rows="2"></textarea></label>
         <label>Текст, EN<textarea name="text_en" rows="2"></textarea></label>
-        <label>Ссылка при нажатии (пусто — WhatsApp; можно свой сайт)<input name="link" placeholder="https://…"></label>
+        <label>Цвет фона за текстом<input name="bg" type="color"></label>
+        <label>Ссылка при нажатии: номер tel:+971…, раздел #works или #before-after, либо свой сайт https://… (пусто — WhatsApp)<input name="link" placeholder="#works"></label>
         <label class="drop"><span>Картинка (пусто — текущая)</span><input name="image" type="file" accept="image/*"><img alt="" hidden></label>
         <div class="row-end"><span class="msg"></span><button class="btn btn-primary" type="submit">Сохранить услугу</button></div>`;
       f.querySelector("h3").textContent = s.title.ru + " / " + s.title.en;
       f.title_ru.value = it.title_ru || s.title.ru; f.title_en.value = it.title_en || s.title.en;
       f.text_ru.value = it.text_ru || s.text.ru; f.text_en.value = it.text_en || s.text.en;
-      f.link.value = it.link || "";
+      f.link.value = it.link || ""; f.bg.value = it.bg || "#1b1a18";
       if (it.image) { const img = f.querySelector(".drop img"); img.src = it.image; img.hidden = false; }
       f.querySelector(".drop input").addEventListener("change", e => {
         const file = e.target.files[0], img = f.querySelector(".drop img");
@@ -358,7 +359,7 @@
           const file = f.image.files[0];
           if (file) image = await upload(file, "svc-" + s.id, "img");
           const all = Object.assign({}, (D.services && D.services.items) || {});
-          all[s.id] = { title_ru: f.title_ru.value.trim(), title_en: f.title_en.value.trim(), text_ru: f.text_ru.value.trim(), text_en: f.text_en.value.trim(), link: f.link.value.trim(), image };
+          all[s.id] = { title_ru: f.title_ru.value.trim(), title_en: f.title_en.value.trim(), text_ru: f.text_ru.value.trim(), text_en: f.text_en.value.trim(), link: f.link.value.trim(), bg: f.bg.value, image };
           await saveData({ services: Object.assign({}, D.services || {}, { items: all }) });
           msg.textContent = "Сохранено";
           renderServiceEditors();

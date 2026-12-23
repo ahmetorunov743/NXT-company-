@@ -119,7 +119,7 @@
         id: s0.id, tone: s0.tone, image: o.image || "",
         title: { ru: o.title_ru || s0.title.ru, en: o.title_en || s0.title.en },
         text: { ru: o.text_ru || s0.text.ru, en: o.text_en || s0.text.en },
-        link: o.link || "",
+        link: o.link || "", bg: o.bg || "",
       };
       const p = document.createElement("article");
       p.className = "panel";
@@ -141,7 +141,12 @@
       p.querySelectorAll(".panel__title").forEach(h => (h.textContent = L(s.title)));
       p.querySelector(".panel__text").textContent = L(s.text);
       p.querySelector(".panel__link").textContent = t("services.more") + " →";
-      if (s.link) { const a = p.querySelector(".panel__link"); a.href = s.link; a.removeAttribute("target"); a.classList.remove("js-wa"); }
+      if (s.link) {
+        const a = p.querySelector(".panel__link");
+        a.href = s.link; a.removeAttribute("target"); a.classList.remove("js-wa");
+        if (s.link.startsWith("#")) a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); document.querySelector(s.link)?.scrollIntoView({ behavior: "smooth" }); });
+      }
+      if (s.bg) p.querySelector(".panel__back").style.background = s.bg;
       if (s.image) { p.querySelector(".panel__front").style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.45)), url("${s.image}")`; p.querySelector(".panel__front").style.backgroundSize = "cover"; p.querySelector(".panel__front").style.backgroundPosition = "center"; }
       p.setAttribute("aria-label", L(s.title));
       wrap.appendChild(p);
