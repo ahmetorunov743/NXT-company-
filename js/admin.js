@@ -247,6 +247,13 @@
     const set = (id, v, dflt) => { $(id).value = v ?? dflt; const o = $(id + "-out"); if (o) o.textContent = $(id).value; };
     set("#hr-size", hr.size, 7.5); set("#hr-bar-w", hr.bar_w, 28); set("#hr-bar-h", hr.bar_h, 1); $("#hr-bar-c").value = hr.bar_color || "#f2c14e";
     $("#hr-bar-fade").checked = !!hr.bar_fade; $("#hr-small-ru").value = hr.small_ru || ""; $("#hr-small-en").value = hr.small_en || "";
+    $("#hr-bg-type").value = hr.bg_type || "marble"; $("#hr-bg-color").value = hr.bg_color || "#0b0305"; $("#hr-text-color").value = hr.text_color || "#f6efe4";
+    $("#hr-title-ru").value = hr.title_ru || ""; $("#hr-title-en").value = hr.title_en || "";
+    $("#hr-sub-ru").value = hr.sub_ru || ""; $("#hr-sub-en").value = hr.sub_en || "";
+    const im = D.intro_ms || {};
+    $("#an-shard").value = im.shard ? (im.shard / 1000) : ""; $("#an-step").value = im.step != null ? (im.step / 1000) : "";
+    $("#an-heal").value = im.heal ? (im.heal / 1000) : ""; $("#an-done").value = im.done ? (im.done / 1000) : "";
+    $("#an-letter").value = im.letter ? (im.letter / 1000) : ""; $("#an-ramp").value = im.ramp ? (im.ramp / 1000) : "";
     $("#sv-title-ru").value = sv.title_ru || ""; $("#sv-title-en").value = sv.title_en || "";
     ["#hr-size", "#hr-bar-w", "#hr-bar-h"].forEach(id => $(id).addEventListener("input", () => ($(id + "-out").textContent = $(id).value)));
   }
@@ -267,10 +274,30 @@
   });
   $("#f-hero").addEventListener("submit", async e => {
     e.preventDefault();
-    await saveData({ hero: { size: +$("#hr-size").value, bar_w: +$("#hr-bar-w").value, bar_h: +$("#hr-bar-h").value,
-      bar_color: $("#hr-bar-c").value, bar_fade: $("#hr-bar-fade").checked,
-      small_ru: $("#hr-small-ru").value.trim(), small_en: $("#hr-small-en").value.trim() } });
-    $("#f-hero-msg").textContent = "Сохранено";
+    const msg = $("#f-hero-msg");
+    msg.textContent = "Сохраняю…";
+    try {
+      let bg_url = (D.hero && D.hero.bg_url) || "";
+      const file = $("#hr-bg-file").files[0];
+      if (file) bg_url = await upload(file, "hero", "bg");
+      const ms = v => { const x = parseFloat(v); return x > 0 ? Math.round(x * 1000) : undefined; };
+      const intro = Object.assign({}, D.intro_ms || {});
+      [["shard", "#an-shard"], ["step", "#an-step"], ["heal", "#an-heal"], ["done", "#an-done"], ["letter", "#an-letter"], ["ramp", "#an-ramp"]]
+        .forEach(([k, id]) => { const v = ms($(id).value); if (v !== undefined) intro[k] = v; else delete intro[k]; });
+      await saveData({
+        hero: Object.assign({}, D.hero || {}, {
+          size: +$("#hr-size").value, bar_w: +$("#hr-bar-w").value, bar_h: +$("#hr-bar-h").value,
+          bar_color: $("#hr-bar-c").value, bar_fade: $("#hr-bar-fade").checked,
+          small_ru: $("#hr-small-ru").value.trim(), small_en: $("#hr-small-en").value.trim(),
+          bg_type: $("#hr-bg-type").value, bg_url, bg_color: $("#hr-bg-color").value, text_color: $("#hr-text-color").value,
+          title_ru: $("#hr-title-ru").value.trim(), title_en: $("#hr-title-en").value.trim(),
+          sub_ru: $("#hr-sub-ru").value.trim(), sub_en: $("#hr-sub-en").value.trim(),
+        }),
+        intro_ms: intro,
+      });
+      $("#hr-bg-file").value = "";
+      msg.textContent = "Сохранено. Обнови сайт, чтобы увидеть.";
+    } catch (err) { msg.textContent = "Ошибка: " + err.message; }
   });
   $("#f-services").addEventListener("submit", async e => {
     e.preventDefault();

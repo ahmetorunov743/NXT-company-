@@ -79,8 +79,10 @@
   }
 
   function renderHero() {
-    const n = splitChars(document.getElementById("hero-name"), t("brand.name"), 0.05, 0.045);
-    const base = 0.05 + n * 0.045;
+    const IM = (window.NXT_CFG && window.NXT_CFG.intro_ms) || {};
+    const LET = IM.letter ? IM.letter / 1000 : 0.045;
+    const n = splitChars(document.getElementById("hero-name"), t("brand.name"), 0.05, LET);
+    const base = 0.05 + n * LET;
     splitChars(document.getElementById("hero-sub"), t("brand.sub"), base + 0.05, 0.018);
     splitWords(document.getElementById("hero-tag-1"), t("tagline.1"), base + 0.35, 0.06);
     splitWords(document.getElementById("hero-tag-2"), t("tagline.2"), base + 0.6, 0.06);

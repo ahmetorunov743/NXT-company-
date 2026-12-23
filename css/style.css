@@ -545,3 +545,6 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .ba.is-open:not(.settled) .ba__grid { overflow: visible; }
 
 .hero__small { margin-top: clamp(18px, 3vw, 30px); font-size: 13px; letter-spacing: .12em; color: var(--ivory-soft); text-transform: uppercase; }
+
+/* свой фон главного экрана (картинка, гифка, видео) */
+.hero__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }

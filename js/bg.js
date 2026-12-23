@@ -128,7 +128,7 @@
   let running = false, startAt = 0, visible = true, raf = 0;
   // Плавный разгон: скорость течения растёт от 0 до нормы за RAMP секунд,
   // поэтому после сборки осколков мрамор «оживает» мягко, без рывка.
-  const RAMP = 3.2;
+  let RAMP = 3.2;
   const time = () => {
     if (!running) return T0;
     const e = (performance.now() - startAt) / 1000;
@@ -179,6 +179,8 @@
   };
   api.start = function () {
     if (running) return;
+    const R = window.NXT_CFG && window.NXT_CFG.intro_ms && window.NXT_CFG.intro_ms.ramp;
+    if (R) RAMP = R / 1000;
     running = true; startAt = performance.now();
     kick();
   };

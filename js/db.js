@@ -62,6 +62,38 @@ window.NXT_DB = {
     if (hr.bar_h) st.setProperty("--bar-h", hr.bar_h + "px");
     if (hr.bar_color) st.setProperty("--bar-c", hr.bar_color);
     if (hr.bar_fade) st.setProperty("--bar-mask", "linear-gradient(90deg, #000 55%, transparent)");
+    // главный блок: фон, цвета, строки текста
+    if (hr.title_ru || hr.title_en) {
+      window.NXT_TEXT.ru["brand.name"] = hr.title_ru || window.NXT_TEXT.ru["brand.name"];
+      window.NXT_TEXT.en["brand.name"] = hr.title_en || window.NXT_TEXT.en["brand.name"];
+    }
+    if (hr.sub_ru || hr.sub_en) {
+      window.NXT_TEXT.ru["brand.sub"] = hr.sub_ru || window.NXT_TEXT.ru["brand.sub"];
+      window.NXT_TEXT.en["brand.sub"] = hr.sub_en || window.NXT_TEXT.en["brand.sub"];
+    }
+    if (hr.text_color) st.setProperty("--hero-text", hr.text_color);
+    if (hr.bg_color) st.setProperty("--hero-bg", hr.bg_color);
+    const heroBg = () => {
+      const hero = document.querySelector(".hero"), canvas = document.getElementById("bg");
+      if (!hero) return;
+      if (hr.text_color) hero.style.color = hr.text_color;
+      if (hr.bg_type === "color" || (hr.bg_type && hr.bg_type !== "marble" && !hr.bg_url)) {
+        if (canvas) canvas.style.display = "none";
+        hero.style.background = hr.bg_color || "#0b0305";
+      } else if ((hr.bg_type === "image" || hr.bg_type === "video") && hr.bg_url && /^https:\/\/[^"'<> ]+$/.test(hr.bg_url)) {
+        if (canvas) canvas.style.display = "none";
+        let el;
+        if (hr.bg_type === "video") {
+          el = document.createElement("video"); el.src = hr.bg_url; el.autoplay = true; el.muted = true; el.loop = true; el.playsInline = true;
+        } else {
+          el = document.createElement("img"); el.src = hr.bg_url; el.alt = "";
+        }
+        el.className = "hero__media";
+        hero.insertBefore(el, hero.firstChild);
+      }
+    };
+    document.addEventListener("DOMContentLoaded", heroBg);
+
     document.addEventListener("DOMContentLoaded", () => {
       const small = document.getElementById("hero-small");
       if (small) {
