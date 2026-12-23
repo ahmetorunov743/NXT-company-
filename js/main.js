@@ -215,8 +215,8 @@
     if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(es => {
       es.forEach(e => {
-        if (e.isIntersecting) header.classList.add("on-light");
-        else if (e.boundingClientRect.top > 0) header.classList.remove("on-light");
+        // шапка тёмная только пока под ней светлый блок услуг
+        header.classList.toggle("on-light", e.isIntersecting);
       });
     }, { rootMargin: "-40px 0px -90% 0px" });
     light.forEach(el => io.observe(el));
