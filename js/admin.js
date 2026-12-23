@@ -274,7 +274,6 @@
     const file = $("#hd-logo-file").files[0];
     const logo = file ? await upload(file, "header", "logo") : ((D.header && D.header.logo) || "");
     await saveData({ header: { logo, logo_color: $("#hd-color").value,
-      menu_services: { ru: $("#hd-srv-ru").value.trim(), en: $("#hd-srv-en").value.trim() },
       menu_contact: { ru: $("#hd-con-ru").value.trim(), en: $("#hd-con-en").value.trim() } } });
     $("#f-header-msg").textContent = "Сохранено";
   });
