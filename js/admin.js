@@ -241,7 +241,7 @@
     const [s] = await api("/rest/v1/nxt_settings?id=eq.1&select=data");
     D = (s && s.data) || {};
     const hd = D.header || {}, hr = D.hero || {}, sv = D.services || {};
-    $("#hd-logo").value = hd.logo || ""; $("#hd-color").value = hd.logo_color || "#f6efe4";
+    if (hd.logo) { const im = $("#hd-logo-prev"); im.src = hd.logo; im.hidden = false; } $("#hd-color").value = hd.logo_color || "#f6efe4";
     $("#hd-srv-ru").value = (hd.menu_services || {}).ru || ""; $("#hd-srv-en").value = (hd.menu_services || {}).en || "";
     $("#hd-con-ru").value = (hd.menu_contact || {}).ru || ""; $("#hd-con-en").value = (hd.menu_contact || {}).en || "";
     const set = (id, v, dflt) => { $(id).value = v ?? dflt; const o = $(id + "-out"); if (o) o.textContent = $(id).value; };
@@ -265,9 +265,15 @@
       body: JSON.stringify({ data: D }),
     });
   }
+  $("#hd-logo-file").addEventListener("change", e => {
+    const f = e.target.files[0], im = $("#hd-logo-prev");
+    if (f) { im.src = URL.createObjectURL(f); im.hidden = false; }
+  });
   $("#f-header").addEventListener("submit", async e => {
     e.preventDefault();
-    await saveData({ header: { logo: $("#hd-logo").value.trim(), logo_color: $("#hd-color").value,
+    const file = $("#hd-logo-file").files[0];
+    const logo = file ? await upload(file, "header", "logo") : ((D.header && D.header.logo) || "");
+    await saveData({ header: { logo, logo_color: $("#hd-color").value,
       menu_services: { ru: $("#hd-srv-ru").value.trim(), en: $("#hd-srv-en").value.trim() },
       menu_contact: { ru: $("#hd-con-ru").value.trim(), en: $("#hd-con-en").value.trim() } } });
     $("#f-header-msg").textContent = "Сохранено";
