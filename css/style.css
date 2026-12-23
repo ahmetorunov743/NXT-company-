@@ -525,8 +525,14 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .ba__grid { position: relative; }
 /* пары стартуют из центра коробки (--from) и едут на место без перелёта */
 .ba__pair { opacity: 0; transform: translate(0, var(--from, -200px)) scale(.3); }
-.ba.is-open .ba__pair { animation: fly 1s cubic-bezier(.22,.61,.36,1) forwards; animation-delay: calc(.7s + var(--i, 0) * .14s); }
-@keyframes fly { 0% { opacity: 0; transform: translate(0, var(--from, -200px)) scale(.3); } 25% { opacity: 1; } 100% { opacity: 1; transform: translate(0, 0) scale(1); } }
+.ba.is-open .ba__pair { animation: fly 1.6s cubic-bezier(.45,0,.25,1) forwards; animation-delay: calc(.7s + var(--i, 0) * .14s); }
+/* путь: из центра коробки → чуть вверх через крышку → посадка на своё место */
+@keyframes fly {
+  0%   { opacity: 0; transform: translate(0, var(--from, -200px)) scale(.3); }
+  22%  { opacity: 1; }
+  48%  { opacity: 1; transform: translate(0, calc(var(--from, -200px) - 120px)) scale(.8); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
 .ba.is-open .ba__pair:nth-child(n+7) { animation-delay: calc(.7s + 6 * .14s); }
 @media (prefers-reduced-motion: reduce) {
   .ba__lid { transition: none; }
@@ -534,3 +540,6 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 }
 
 .ba__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46%; height: auto; opacity: .95; z-index: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+
+/* пока фото выходят из коробки, сетка не обрезает их; потом снова включается прокрутка */
+.ba.is-open:not(.settled) .ba__grid { overflow: visible; }

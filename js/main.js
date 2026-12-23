@@ -292,7 +292,10 @@
   function bindBox() {
     const sec = document.getElementById("before-after");
     if (!sec) return;
-    const open = () => { placeFrom(); sec.classList.add("is-open"); };
+    const open = () => {
+      placeFrom(); sec.classList.add("is-open");
+      setTimeout(() => sec.classList.add("settled"), 3600);   // после выхода — обычная прокрутка сетки
+    };
     // фото вылетают из центра коробки: считаем расстояние от коробки до сетки
     const placeFrom = () => {
       const box = sec.querySelector(".ba__box"), grid = document.getElementById("ba-grid");
