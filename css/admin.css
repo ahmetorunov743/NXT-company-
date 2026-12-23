@@ -115,3 +115,5 @@ input[type=color] { height:36px; padding:2px; width:80px; }
 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .sect + .box { margin-top: 8px; }
+
+.logo-prev { height: 40px; width: auto; margin-top: 6px; background: #0b0305; padding: 6px; }
