@@ -61,6 +61,7 @@
         <button class="nav" data-tab="contacts" type="button">Контакты и версия</button>
         <button class="nav" data-tab="intro" type="button">Загрузка и анимации</button>
         <button class="nav" data-tab="pages" type="button">Страницы</button>
+        <button class="nav" data-tab="stats" type="button">Статистика</button>
       </nav>
 
       <main class="content">
@@ -143,6 +144,12 @@
             <label>Text (EN)<textarea id="p-body-en" rows="8"></textarea></label>
             <div class="row-end"><span id="page-msg" class="msg"></span><button class="btn btn-ghost" type="button" id="page-cancel">Отмена</button><button class="btn btn-primary" type="submit">Сохранить страницу</button></div>
           </form>
+        </section>
+        <!-- СТАТИСТИКА: нажатия на контакты, по одному на посетителя в день -->
+        <section class="tab" id="tab-stats">
+          <div class="head"><h2>Статистика</h2><span class="msg">за последние 30 дней</span></div>
+          <div class="table" id="stats-table"></div>
+          <p class="msg">Считается один раз в день с одного браузера. Посетитель с другого телефона засчитывается как новый.</p>
         </section>
       </main>
     </div>

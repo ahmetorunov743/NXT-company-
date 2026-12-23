@@ -9,6 +9,31 @@
   const root = document.documentElement;
   const touch = window.matchMedia("(hover: none)").matches;
 
+  /* ---------- Статистика нажатий: одна запись в день на посетителя и на кнопку ---------- */
+  function visitorId() {
+    try {
+      let v = localStorage.getItem("nxt-vid");
+      if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); localStorage.setItem("nxt-vid", v); }
+      return v;
+    } catch (e) { return ""; }
+  }
+  function track(kind) {
+    const DB = window.NXT_DB; if (!DB || !kind) return;
+    const vid = visitorId(); if (!vid) return;
+    fetch(DB.url + "/rest/v1/nxt_events", {
+      method: "POST",
+      headers: { apikey: DB.key, Authorization: "Bearer " + DB.key, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=minimal" },
+      body: JSON.stringify({ kind, visitor: vid }),
+      keepalive: true,
+    }).catch(() => {});
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a.js-track");
+    if (!a) return;
+    if (a.dataset.mail === "1") a.href = "mailto:" + C.email;
+    track(a.dataset.kind);
+  });
+
   /* ---------- Язык ---------- */
   let lang = "en";
   try { if (localStorage.getItem("nxt-lang") === "ru") lang = "ru"; } catch (e) {}
@@ -73,6 +98,9 @@
     document.querySelectorAll(".js-year").forEach(el => (el.textContent = new Date().getFullYear()));
     document.querySelectorAll(".js-wa").forEach(a => (a.href = "https://wa.me/" + C.whatsapp));
     document.querySelectorAll(".js-ig").forEach(a => (a.href = "https://instagram.com/" + C.instagram));
+    document.querySelectorAll(".js-phone-link, a[data-kind=call]").forEach(a => (a.href = "tel:+" + C.phone.replace(/[^\d]/g, "")));
+    document.querySelectorAll("a[data-kind=call]").forEach(a => (a.textContent = C.phone));
+    document.querySelectorAll("a[data-kind=email]").forEach(a => { if (C.email) { a.href = "mailto:" + C.email; a.textContent = C.email; } else a.hidden = true; });
     const hint = document.getElementById("services-hint");
     if (hint) hint.textContent = t(touch ? "services.hintTouch" : "services.hint");
   }

@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" href="assets/img/logo-loader.png">
   <link rel="preload" href="assets/fonts/cg-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cg-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/holiday.css?v=0.0.26">
-  <link rel="stylesheet" href="css/style.css?v=0.0.26">
+  <link rel="stylesheet" href="css/holiday.css?v=0.0.27">
+  <link rel="stylesheet" href="css/style.css?v=0.0.27">
 </head>
 <body>
   <noscript><div class="noscript">NXT Fitout Technical Services LLC · +971 55 820 8753 · instagram.com/nxt_company_uae</div></noscript>
@@ -35,7 +35,7 @@
       <a class="header__logo" href="#top" aria-label="NXT Fitout"><img src="assets/img/logo-light.png" alt="NXT" width="112" height="43"></a>
       <nav class="header__nav">
         <a href="#services" data-t="nav.services"></a>
-        <a class="js-wa" href="#" target="_blank" rel="noopener" data-t="nav.contact"></a>
+        <a href="#footer" data-t="nav.contact"></a>
         <div class="lang" role="group" aria-label="Language">
           <button class="lang__btn" type="button" data-lang="en">EN</button>
           <span class="lang__sep">/</span>
@@ -81,12 +81,17 @@
       </div>
       <p class="services__hint" id="services-hint"></p>
 
-      <footer class="footer">
+      <footer class="footer" id="footer">
+        <nav class="footer__contacts" aria-label="Контакты">
+          <a class="js-track" data-kind="call" href="#" data-t-phone="1"></a>
+          <a class="js-track js-wa" data-kind="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="js-track js-ig" data-kind="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+          <a class="js-track js-mail" data-kind="email" href="#" data-mail="1"></a>
+        </nav>
         <nav class="footer__links">
           <a href="page.html?slug=privacy" data-t="footer.privacy"></a>
           <a href="page.html?slug=terms" data-t="footer.terms"></a>
-          <a class="js-wa" href="#" target="_blank" rel="noopener" data-t="nav.contact"></a>
-          <a class="js-ig" href="#" target="_blank" rel="noopener">Instagram</a>
+          
         </nav>
         <span class="footer__version js-version">v0.0.19</span>
         <span>© <span class="js-year">2026</span> NXT Fitout Technical Services LLC. <span data-t="footer.rights"></span></span>
@@ -94,7 +99,7 @@
     </section>
 
     <!-- 3. РАБОТЫ: рулетки с мастерами, фура привозит фото -->
-    <section class="works snap" id="works" data-header="dark">
+    <section class="works snap" id="works">
       <div class="works__head">
         <div>
           <p class="eyebrow" data-t="works.eyebrow"></p>
@@ -122,7 +127,7 @@
     </section>
 
     <!-- 4. ДО И ПОСЛЕ: отдельный блок, пары фото -->
-    <section class="ba snap" id="before-after" data-header="dark">
+    <section class="ba snap" id="before-after">
       <div class="ba__head">
         <p class="eyebrow" data-t="works.eyebrow"></p>
         <h2 class="services__title" data-t="works.before"></h2>
@@ -151,8 +156,8 @@
   </main>
 
   <script src="js/cases.js?v=0.0.19"></script>
-  <script src="js/db.js?v=0.0.26"></script>
-  <script src="js/holiday.js?v=0.0.26"></script>
+  <script src="js/db.js?v=0.0.27"></script>
+  <script src="js/holiday.js?v=0.0.27"></script>
   <script src="js/i18n.js?v=0.0.19"></script>
   <script src="js/bg.js?v=0.0.19"></script>
   <script src="js/main.js?v=0.0.19"></script>

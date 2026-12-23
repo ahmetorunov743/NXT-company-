@@ -288,6 +288,27 @@
     loadPages();
   });
 
+  /* ---------- статистика нажатий ---------- */
+  async function loadStats() {
+    const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    const rows = await api("/rest/v1/nxt_events?select=kind,visitor,day&day=gte." + since);
+    const names = { call: "Позвонить", whatsapp: "WhatsApp", instagram: "Instagram", email: "E-mail" };
+    const box = $("#stats-table");
+    box.textContent = "";
+    Object.keys(names).forEach(k => {
+      const mine = rows.filter(r => r.kind === k);
+      const people = new Set(mine.map(r => r.visitor)).size;
+      const row = document.createElement("div");
+      row.className = "trow";
+      row.style.gridTemplateColumns = "1fr auto auto";
+      row.innerHTML = `<div><h3></h3></div><span class="tag"></span><span class="tag"></span>`;
+      row.querySelector("h3").textContent = names[k];
+      row.querySelectorAll(".tag")[0].textContent = people + " чел.";
+      row.querySelectorAll(".tag")[1].textContent = mine.length + " за дни";
+      box.appendChild(row);
+    });
+  }
+
   /* ---------- старт ---------- */
   async function start() {
     if (recovering && token) { document.querySelectorAll("section.center, #panel").forEach(s => (s.hidden = true)); $("#newpass").hidden = false; return; }
@@ -297,7 +318,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadSettings(); loadCfg(); loadPages();
+    loadWorks(); loadHoliday(); loadSettings(); loadCfg(); loadPages(); loadStats();
   }
   start();
 })();
