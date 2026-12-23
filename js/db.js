@@ -53,6 +53,7 @@ window.NXT_DB = {
   function applyBlocks(cfg) {
     const st = document.documentElement.style;
     const hd = cfg.header || {}, hr = cfg.hero || {}, sv = cfg.services || {};
+    if (!window.NXT_TEXT) window.NXT_TEXT = { en: {}, ru: {} };
     if (hd.menu_services) { if (hd.menu_services.ru) window.NXT_TEXT.ru["nav.services"] = hd.menu_services.ru; if (hd.menu_services.en) window.NXT_TEXT.en["nav.services"] = hd.menu_services.en; }
     if (hd.menu_contact) { if (hd.menu_contact.ru) window.NXT_TEXT.ru["nav.contact"] = hd.menu_contact.ru; if (hd.menu_contact.en) window.NXT_TEXT.en["nav.contact"] = hd.menu_contact.en; }
     if (hd.logo) document.querySelectorAll(".header__logo img").forEach(i => (i.src = hd.logo));
@@ -100,7 +101,7 @@ window.NXT_DB = {
       root.setProperty("--accent", s.accent);
       if (!s.show_before_after) document.documentElement.classList.add("no-ba");
       if (!s.show_gallery) document.documentElement.classList.add("no-gallery");
-    } catch (e) {}
+    } catch (e) { console.warn("settings", e && e.message); }
   }
 
   /* Страницы (политика, условия) из админки */
