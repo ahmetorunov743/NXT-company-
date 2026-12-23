@@ -490,21 +490,7 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .gal__empty { margin-top: 30px; color: var(--ivory-soft); font-size: 18px; }
 
 /* ---------- Праздничный режим (включается из админки) ---------- */
-.holiday--garland .hero::before, .holiday--garland .services::before {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 46px; z-index: 6; pointer-events: none;
-  background:
-    radial-gradient(circle at 4% 60%, #ffd76a 3px, transparent 4px) 0 0 / 46px 46px,
-    radial-gradient(circle at 4% 60%, #ff6b6b 3px, transparent 4px) 23px 0 / 46px 46px;
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% 2px no-repeat, linear-gradient(#000 0 0);
-  opacity: .9; animation: twinkle 1.6s ease-in-out infinite alternate;
-}
-@keyframes twinkle { from { opacity: .55; } to { opacity: 1; } }
-.holiday--snow .hero::after {
-  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
-  background-image: radial-gradient(2px 2px at 20% 30%, #fff 60%, transparent 62%), radial-gradient(2px 2px at 70% 60%, #fff 60%, transparent 62%), radial-gradient(3px 3px at 45% 80%, #fff 60%, transparent 62%);
-  background-size: 260px 260px; opacity: .7; animation: snowfall 9s linear infinite;
-}
-@keyframes snowfall { from { background-position: 0 0; } to { background-position: 0 260px; } }
+
 
 /* переключатели из админки */
 .no-ba #before-after { display: none; }

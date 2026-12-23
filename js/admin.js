@@ -173,14 +173,13 @@
     $("#h-active").checked = h.active;
     $("#h-name").value = h.name;
     $("#h-garland").checked = h.garland;
-    $("#h-snow").checked = h.snow;
   }
   $("#holiday-form").addEventListener("submit", async e => {
     e.preventDefault();
     await api("/rest/v1/nxt_holiday?id=eq.1", {
       method: "PATCH",
       headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ active: $("#h-active").checked, name: $("#h-name").value, garland: $("#h-garland").checked, snow: $("#h-snow").checked }),
+      body: JSON.stringify({ active: $("#h-active").checked, name: $("#h-name").value, garland: $("#h-garland").checked }),
     });
     $("#holiday-msg").textContent = "Сохранено";
   });

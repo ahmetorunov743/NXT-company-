@@ -1,0 +1,22 @@
+/* =========================================================
+   Новогодняя гирлянда: только стили. Включается классом
+   holiday--garland (из админки). Без касаний, без снега.
+   ========================================================= */
+.holiday--garland .xmas {
+  position: absolute; left: 0; right: 0; top: var(--header-h);
+  height: var(--xmas-h, 90px);
+  pointer-events: none; z-index: 3; overflow: hidden;
+}
+.holiday--garland .xmas svg { display: block; width: 100%; height: 100%; }
+/* текст не уходит под гирлянду */
+.holiday--garland .hero__in { padding-top: calc(var(--header-h) + var(--xmas-h, 0px) + 24px); }
+
+/* мерцание: только opacity и transform, плавно, вразнобой */
+.holiday--garland .xm-bulb { animation: xm-twinkle var(--t, 5s) ease-in-out var(--d, 0s) infinite alternate; will-change: opacity; }
+.holiday--garland .xm-halo { animation: xm-glow var(--t, 5s) ease-in-out var(--d, 0s) infinite alternate; transform-box: fill-box; transform-origin: center; will-change: opacity, transform; }
+@keyframes xm-twinkle { from { opacity: .72; } to { opacity: 1; } }
+@keyframes xm-glow { from { opacity: .55; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday--garland .xm-bulb, .holiday--garland .xm-halo { animation: none; }
+}
