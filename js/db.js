@@ -49,6 +49,34 @@ window.NXT_DB = {
     } catch (e) {}
   }
 
+  /* Блоки из админки: шапка, главный экран, услуги */
+  function applyBlocks(cfg) {
+    const st = document.documentElement.style;
+    const hd = cfg.header || {}, hr = cfg.hero || {}, sv = cfg.services || {};
+    if (hd.menu_services) { if (hd.menu_services.ru) window.NXT_TEXT.ru["nav.services"] = hd.menu_services.ru; if (hd.menu_services.en) window.NXT_TEXT.en["nav.services"] = hd.menu_services.en; }
+    if (hd.menu_contact) { if (hd.menu_contact.ru) window.NXT_TEXT.ru["nav.contact"] = hd.menu_contact.ru; if (hd.menu_contact.en) window.NXT_TEXT.en["nav.contact"] = hd.menu_contact.en; }
+    if (hd.logo) document.querySelectorAll(".header__logo img").forEach(i => (i.src = hd.logo));
+    if (hr.size) st.setProperty("--hero-size", hr.size + "vw");
+    if (hr.bar_w) st.setProperty("--bar-w", hr.bar_w + "%");
+    if (hr.bar_h) st.setProperty("--bar-h", hr.bar_h + "px");
+    if (hr.bar_color) st.setProperty("--bar-c", hr.bar_color);
+    if (hr.bar_fade) st.setProperty("--bar-mask", "linear-gradient(90deg, #000 55%, transparent)");
+    document.addEventListener("DOMContentLoaded", () => {
+      const small = document.getElementById("hero-small");
+      if (small) {
+        const lang = document.documentElement.lang === "ru" ? "ru" : "en";
+        const txt = (lang === "ru" ? hr.small_ru : hr.small_en) || "";
+        small.textContent = txt; small.hidden = !txt;
+      }
+      if (sv.title_ru || sv.title_en) {
+        const lang = document.documentElement.lang === "ru" ? "ru" : "en";
+        const el = document.querySelector("#services .services__title");
+        const v = lang === "ru" ? sv.title_ru : sv.title_en;
+        if (el && v) el.textContent = v;
+      }
+    });
+  }
+
   /* Внешний вид из админки: размеры карточек, цвет, что показывать */
   async function loadSettings() {
     try {
@@ -59,6 +87,7 @@ window.NXT_DB = {
       window.NXT_SETTINGS = s;
       const cfg = s.data || {};
       window.NXT_CFG = cfg;
+      applyBlocks(cfg);
       // версия, контакты, подвал — из админки
       const ver = cfg.version;
       if (ver) window.NXT.version = ver;

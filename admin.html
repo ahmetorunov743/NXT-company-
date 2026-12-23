@@ -60,6 +60,7 @@
         <button class="nav is-on" data-tab="works" type="button">Сделанные работы</button>
         <button class="nav" data-tab="ba" type="button">До и после</button>
         <button class="nav" data-tab="holiday" type="button">Праздники</button>
+        <button class="nav" data-tab="blocks" type="button">Блоки сайта</button>
         <button class="nav" data-tab="stats" type="button">Статистика</button>
       </nav>
 
@@ -92,6 +93,41 @@
             <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="holiday-msg" class="msg"></span></div>
           </form>
         </section>
+        <!-- БЛОКИ САЙТА: шапка, главный экран, услуги -->
+        <section class="tab" id="tab-blocks">
+          <div class="head"><h2>Блоки сайта</h2></div>
+
+          <h4 class="sect">Шапка и меню (одна на весь сайт)</h4>
+          <form id="f-header" class="box">
+            <label>Логотип (ссылка на картинку, пусто — текст NXT)<input id="hd-logo" placeholder="https://…/logo.png"></label>
+            <label>Цвет логотипа на тёмном фоне<input id="hd-color" type="color"></label>
+            <label>Пункт меню «Услуги» (RU / EN)<div class="two"><input id="hd-srv-ru" placeholder="Услуги"><input id="hd-srv-en" placeholder="Services"></div></label>
+            <label>Пункт меню «Контакты» (RU / EN)<div class="two"><input id="hd-con-ru" placeholder="Контакты"><input id="hd-con-en" placeholder="Contact"></div></label>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="f-header-msg" class="msg"></span></div>
+          </form>
+
+          <h4 class="sect">Главный экран</h4>
+          <form id="f-hero" class="box">
+            <label>Размер главного текста, % от ширины экрана<div class="range-row"><input id="hr-size" type="range" min="6" max="16" step="0.5"><output id="hr-size-out"></output></div></label>
+            <label>Жёлтая черта: длина, %<div class="range-row"><input id="hr-bar-w" type="range" min="10" max="100" step="1"><output id="hr-bar-w-out"></output></div></label>
+            <label>Жёлтая черта: толщина, px<div class="range-row"><input id="hr-bar-h" type="range" min="1" max="10" step="1"><output id="hr-bar-h-out"></output></div></label>
+            <label>Жёлтая черта: цвет<input id="hr-bar-c" type="color"></label>
+            <label class="switch"><input id="hr-bar-fade" type="checkbox"> <span>Черта растворяется к правому краю</span></label>
+            <label>Мелкий текст внизу, RU (пусто — не показывать)<input id="hr-small-ru"></label>
+            <label>Мелкий текст внизу, EN<input id="hr-small-en"></label>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="f-hero-msg" class="msg"></span></div>
+          </form>
+
+          <h4 class="sect">Услуги</h4>
+          <form id="f-services" class="box">
+            <label>Заголовок блока, RU<input id="sv-title-ru" placeholder="Наши услуги"></label>
+            <label>Заголовок блока, EN<input id="sv-title-en" placeholder="Our services"></label>
+            <p class="msg">Картинку, текст и ссылку каждой услуги меняем в списке ниже.</p>
+            <div id="sv-list" class="list"></div>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить заголовок</button><span id="f-services-msg" class="msg"></span></div>
+          </form>
+        </section>
+
         <!-- СТАТИСТИКА: нажатия на контакты, по одному на посетителя в день -->
         <section class="tab" id="tab-stats">
           <div class="head"><h2>Статистика</h2><span class="msg">за последние 30 дней</span></div>

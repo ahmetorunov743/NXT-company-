@@ -112,3 +112,6 @@ input[type=color] { height:36px; padding:2px; width:80px; }
   .content { margin-left: 280px; margin-right: auto; max-width: 980px; padding: 28px 36px 60px; }
   .topbar { padding-left: 16px; }
 }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sect + .box { margin-top: 8px; }

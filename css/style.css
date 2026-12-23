@@ -144,7 +144,7 @@ html.is-loaded .header__in { opacity: 1; transform: none; }
 .hero__title { font-weight: 300; }
 .hero__name {
   display: block;
-  font-size: clamp(56px, 14vw, 190px); line-height: .95; letter-spacing: .04em; text-transform: uppercase;
+  font-size: clamp(56px, var(--hero-size, 14vw), 190px); line-height: .95; letter-spacing: .04em; text-transform: uppercase;
 }
 .hero__sub {
   display: block; margin-top: clamp(10px, 2vw, 22px);
@@ -460,7 +460,7 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 }
 
 /* жёлтая черта под названием */
-.hero__bar { display: block; width: clamp(56px, 8vw, 110px); height: 3px; margin: clamp(14px, 2vw, 22px) auto 0; background: #f2c14e; transform-origin: left; }
+.hero__bar { display: block; width: var(--bar-w, clamp(56px, 8vw, 110px)); height: var(--bar-h, 3px); margin: clamp(14px, 2vw, 22px) auto 0; background: var(--bar-c, #f2c14e); transform-origin: left; -webkit-mask: var(--bar-mask, none); mask: var(--bar-mask, none); }
 .hero__title { transform-origin: 0 0; will-change: transform; }
 .hero__tag { transition: opacity .3s; }
 
@@ -543,3 +543,5 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 
 /* пока фото выходят из коробки, сетка не обрезает их; потом снова включается прокрутка */
 .ba.is-open:not(.settled) .ba__grid { overflow: visible; }
+
+.hero__small { margin-top: clamp(18px, 3vw, 30px); font-size: 13px; letter-spacing: .12em; color: var(--ivory-soft); text-transform: uppercase; }

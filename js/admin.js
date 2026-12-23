@@ -235,6 +235,49 @@
     });
   }
 
+  /* ---------- блоки сайта: шапка, главный экран, услуги (хранятся в nxt_settings.data) ---------- */
+  let D = {};
+  async function loadData() {
+    const [s] = await api("/rest/v1/nxt_settings?id=eq.1&select=data");
+    D = (s && s.data) || {};
+    const hd = D.header || {}, hr = D.hero || {}, sv = D.services || {};
+    $("#hd-logo").value = hd.logo || ""; $("#hd-color").value = hd.logo_color || "#f6efe4";
+    $("#hd-srv-ru").value = (hd.menu_services || {}).ru || ""; $("#hd-srv-en").value = (hd.menu_services || {}).en || "";
+    $("#hd-con-ru").value = (hd.menu_contact || {}).ru || ""; $("#hd-con-en").value = (hd.menu_contact || {}).en || "";
+    const set = (id, v, dflt) => { $(id).value = v ?? dflt; const o = $(id + "-out"); if (o) o.textContent = $(id).value; };
+    set("#hr-size", hr.size, 7.5); set("#hr-bar-w", hr.bar_w, 28); set("#hr-bar-h", hr.bar_h, 1); $("#hr-bar-c").value = hr.bar_color || "#f2c14e";
+    $("#hr-bar-fade").checked = !!hr.bar_fade; $("#hr-small-ru").value = hr.small_ru || ""; $("#hr-small-en").value = hr.small_en || "";
+    $("#sv-title-ru").value = sv.title_ru || ""; $("#sv-title-en").value = sv.title_en || "";
+    ["#hr-size", "#hr-bar-w", "#hr-bar-h"].forEach(id => $(id).addEventListener("input", () => ($(id + "-out").textContent = $(id).value)));
+  }
+  async function saveData(patch) {
+    D = Object.assign({}, D, patch);
+    await api("/rest/v1/nxt_settings?id=eq.1", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ data: D }),
+    });
+  }
+  $("#f-header").addEventListener("submit", async e => {
+    e.preventDefault();
+    await saveData({ header: { logo: $("#hd-logo").value.trim(), logo_color: $("#hd-color").value,
+      menu_services: { ru: $("#hd-srv-ru").value.trim(), en: $("#hd-srv-en").value.trim() },
+      menu_contact: { ru: $("#hd-con-ru").value.trim(), en: $("#hd-con-en").value.trim() } } });
+    $("#f-header-msg").textContent = "Сохранено";
+  });
+  $("#f-hero").addEventListener("submit", async e => {
+    e.preventDefault();
+    await saveData({ hero: { size: +$("#hr-size").value, bar_w: +$("#hr-bar-w").value, bar_h: +$("#hr-bar-h").value,
+      bar_color: $("#hr-bar-c").value, bar_fade: $("#hr-bar-fade").checked,
+      small_ru: $("#hr-small-ru").value.trim(), small_en: $("#hr-small-en").value.trim() } });
+    $("#f-hero-msg").textContent = "Сохранено";
+  });
+  $("#f-services").addEventListener("submit", async e => {
+    e.preventDefault();
+    await saveData({ services: Object.assign({}, D.services || {}, { title_ru: $("#sv-title-ru").value.trim(), title_en: $("#sv-title-en").value.trim() }) });
+    $("#f-services-msg").textContent = "Сохранено";
+  });
+
   /* ---------- старт ---------- */
   async function start() {
     if (recovering && token) { document.querySelectorAll("section.center, #panel").forEach(s => (s.hidden = true)); $("#newpass").hidden = false; return; }
@@ -244,7 +287,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadStats();
+    loadWorks(); loadHoliday(); loadStats(); loadData();
   }
   start();
 })();
