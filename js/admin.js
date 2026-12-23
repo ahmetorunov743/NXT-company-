@@ -242,7 +242,6 @@
     D = (s && s.data) || {};
     const hd = D.header || {}, hr = D.hero || {}, sv = D.services || {};
     if (hd.logo) { const im = $("#hd-logo-prev"); im.src = hd.logo; im.hidden = false; } $("#hd-color").value = hd.logo_color || "#f6efe4";
-    $("#hd-srv-ru").value = (hd.menu_services || {}).ru || ""; $("#hd-srv-en").value = (hd.menu_services || {}).en || "";
     $("#hd-con-ru").value = (hd.menu_contact || {}).ru || ""; $("#hd-con-en").value = (hd.menu_contact || {}).en || "";
     const set = (id, v, dflt) => { $(id).value = v ?? dflt; const o = $(id + "-out"); if (o) o.textContent = $(id).value; };
     set("#hr-size", hr.size, 7.5); set("#hr-bar-w", hr.bar_w, 28); set("#hr-bar-h", hr.bar_h, 1); $("#hr-bar-c").value = hr.bar_color || "#f2c14e";
