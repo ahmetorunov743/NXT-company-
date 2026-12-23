@@ -384,11 +384,12 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 
 /* появление: мастер и рулетка разворачиваются, фото вешаются по очереди */
 .works.is-run .roller__master { animation: rise .7s .9s ease forwards; }
-.works.is-run .roller__tape { animation: unroll .8s 1.3s cubic-bezier(.2,.8,.2,1) forwards; }
-.works.is-run .wcard { animation: hang .7s calc(1.6s + var(--k) * .18s) cubic-bezier(.2,.8,.2,1) forwards; }
+/* лента натягивается от мастера вправо, фото опускаются по мере того, как лента до них доходит */
+.works.is-run .roller__tape { animation: unroll 1.7s 1.1s cubic-bezier(.3,.6,.2,1) forwards; }
+.works.is-run .wcard { animation: hang .6s calc(1.35s + var(--k) * .36s) cubic-bezier(.2,.8,.2,1) forwards; }
 .works.is-run .wcard:hover { animation-play-state: paused; }
 @keyframes rise { to { opacity: 1; transform: none; } }
-@keyframes unroll { to { transform: scaleX(1); } }
+@keyframes unroll { from { transform: scaleX(.02); } to { transform: scaleX(1); } }
 @keyframes hang { to { opacity: 1; transform: translateY(0); } }
 
 .works__foot { margin-top: 36px; text-align: center; }
