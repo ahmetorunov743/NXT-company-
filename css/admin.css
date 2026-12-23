@@ -104,3 +104,11 @@ input[type=color] { height:36px; padding:2px; width:80px; }
   .side .nav { white-space: nowrap; }
   .content { padding: 16px 14px 60px; }
 }
+/* большой экран: меню открыто всегда, кнопка-бургер не нужна */
+@media (min-width: 1000px) {
+  .side { transform: none; box-shadow: none; }
+  .burger { display: none; }
+  .scrim { display: none !important; }
+  .content { margin-left: 280px; margin-right: auto; max-width: 980px; padding: 28px 36px 60px; }
+  .topbar { padding-left: 16px; }
+}
