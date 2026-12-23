@@ -123,8 +123,10 @@
             <label>Большая строка, EN<input id="hr-title-en" placeholder="NXT Fitout"></label>
             <label>Строка под ней, RU<input id="hr-sub-ru" placeholder="Technical Services LLC"></label>
             <label>Строка под ней, EN<input id="hr-sub-en" placeholder="Technical Services LLC"></label>
-            <p class="msg">Тайминги анимации, в секундах (0 — оставить как есть)</p>
-            <div class="two">
+            <p class="msg">Тайминги анимации, в секундах</p>
+            <label class="switch"><input id="an-common" type="checkbox"> <span>Одна общая длительность для всех анимаций</span></label>
+            <label id="an-one-wrap" hidden>Общая длительность, с<div class="range-row"><input id="an-all" type="range" min="0" max="5" step="0.1"><output id="an-all-out"></output></div></label>
+            <div class="two" id="an-each">
               <label>Осколки: сколько длится один, с<div class="range-row"><input id="an-shard" type="range" min="0" max="5" step="0.05"><output id="an-shard-out"></output></div></label>
               <label>Задержка между осколками, с<div class="range-row"><input id="an-step" type="range" min="0" max="2" step="0.01"><output id="an-step-out"></output></div></label>
               <label>Когда трещины затягиваются, с<div class="range-row"><input id="an-heal" type="range" min="0" max="10" step="0.05"><output id="an-heal-out"></output></div></label>

@@ -253,6 +253,11 @@
     $("#an-shard").value = im.shard ? (im.shard / 1000) : ""; $("#an-step").value = im.step != null ? (im.step / 1000) : "";
     $("#an-heal").value = im.heal ? (im.heal / 1000) : ""; $("#an-done").value = im.done ? (im.done / 1000) : "";
     $("#an-letter").value = im.letter ? (im.letter / 1000) : 0.05; $("#an-ramp").value = im.ramp ? (im.ramp / 1000) : 3.2;
+    $("#an-common").checked = !!im.common;
+    const syncCommon = () => { const c = $("#an-common").checked; $("#an-one-wrap").hidden = !c; $("#an-each").hidden = c; };
+    $("#an-common").addEventListener("change", syncCommon); syncCommon();
+    $("#an-all").value = im.common_value ? im.common_value / 1000 : 1.2; $("#an-all-out").textContent = (+$("#an-all").value).toFixed(1) + " с";
+    $("#an-all").addEventListener("input", () => ($("#an-all-out").textContent = (+$("#an-all").value).toFixed(1) + " с"));
     ["#an-shard","#an-step","#an-heal","#an-done","#an-letter","#an-ramp"].forEach(id => { const el = $(id); if (!el.value) el.value = el.max && el.max > 0 ? 0 : 0; const o = $(id + "-out"); if (o) o.textContent = (+el.value).toFixed(1) + " с"; el.addEventListener("input", () => (o.textContent = (+el.value).toFixed(1) + " с")); });
     $("#sv-title-ru").value = sv.title_ru || ""; $("#sv-title-en").value = sv.title_en || "";
     ["#hr-size", "#hr-bar-w", "#hr-bar-h"].forEach(id => $(id).addEventListener("input", () => ($(id + "-out").textContent = $(id).value)));
@@ -287,8 +292,15 @@
       if (file) bg_url = await upload(file, "hero", "bg");
       const ms = v => { const x = parseFloat(v); return x > 0 ? Math.round(x * 1000) : undefined; };
       const intro = Object.assign({}, D.intro_ms || {});
+      const common = $("#an-common").checked;
+      intro.common = common;
+      intro.common_value = ms($("#an-all").value);
       [["shard", "#an-shard"], ["step", "#an-step"], ["heal", "#an-heal"], ["done", "#an-done"], ["letter", "#an-letter"], ["ramp", "#an-ramp"]]
-        .forEach(([k, id]) => { const v = ms($(id).value); if (v !== undefined) intro[k] = v; else delete intro[k]; });
+        .forEach(([k, id]) => {
+          // общая галочка: все анимации одной длительности (кроме шага между осколками и буквами)
+          const v = common && !["step", "letter"].includes(k) ? intro.common_value : ms($(id).value);
+          if (v !== undefined) intro[k] = v; else delete intro[k];
+        });
       await saveData({
         hero: Object.assign({}, D.hero || {}, {
           size: +$("#hr-size").value, bar_w: +$("#hr-bar-w").value, bar_h: +$("#hr-bar-h").value,
