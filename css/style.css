@@ -351,12 +351,12 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .master { width: 100%; height: auto; }
 .roller__track { position: relative; min-width: 0; }
 .roller__tape {
-  position: relative; height: 22px; border-radius: 3px;
-  background: repeating-linear-gradient(90deg, #e5b64f 0 14px, #1a1a1a 14px 28px);
-  box-shadow: 0 6px 14px -8px rgba(0,0,0,.7);
+  position: relative; height: 28px;
+  background: url("../assets/img/tape.png") left center / auto 100% repeat-x;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.55));
   transform: scaleX(0); transform-origin: left;
 }
-.roller__tape span { position: absolute; right: -10px; top: -4px; width: 30px; height: 30px; border-radius: 4px; background: #CD853F; border: 2px solid #1a1a1a; }
+.roller__tape span { display: none; }
 .roller__cards {
   display: flex; gap: var(--card-gap, 16px); padding: 14px 4px 10px; overflow-x: auto; scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch; scrollbar-width: thin;
