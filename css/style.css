@@ -352,7 +352,9 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .roller__track { position: relative; min-width: 0; }
 .roller__tape {
   position: relative; height: 28px;
-  background: url("../assets/img/tape.png") left center / auto 100% repeat-x;
+  background:
+    url("../assets/img/tape-start.png") left center / auto 100% no-repeat,
+    url("../assets/img/tape-ribbon.png") 33px center / auto 100% repeat-x;
   filter: drop-shadow(0 6px 8px rgba(0,0,0,.55));
   transform: scaleX(0); transform-origin: left;
 }
