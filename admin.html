@@ -119,10 +119,16 @@
             </label>
             <label>Файл фона (картинка, гифка или видео)<input id="hr-bg-file" type="file" accept="image/*,video/mp4"></label>
             <div class="two"><label>Цвет фона<input id="hr-bg-color" type="color"></label><label>Цвет текста<input id="hr-text-color" type="color"></label></div>
-            <label>Большая строка, RU<input id="hr-title-ru" placeholder="NXT Fitout"></label>
-            <label>Большая строка, EN<input id="hr-title-en" placeholder="NXT Fitout"></label>
-            <label>Строка под ней, RU<input id="hr-sub-ru" placeholder="Technical Services LLC"></label>
-            <label>Строка под ней, EN<input id="hr-sub-en" placeholder="Technical Services LLC"></label>
+
+            <h4 class="sect">Текст на экране</h4>
+            <div class="two">
+              <label>Большая строка, RU<input id="hr-title-ru" placeholder="NXT Fitout"></label>
+              <label>Большая строка, EN<input id="hr-title-en" placeholder="NXT Fitout"></label>
+              <label>Строка под ней, RU<input id="hr-sub-ru" placeholder="Technical Services LLC"></label>
+              <label>Строка под ней, EN<input id="hr-sub-en" placeholder="Technical Services LLC"></label>
+              <label>Мелкий текст внизу, RU (пусто — не показывать)<input id="hr-small-ru"></label>
+              <label>Мелкий текст внизу, EN<input id="hr-small-en"></label>
+            </div>
             <p class="msg">Тайминги анимации, в секундах</p>
             <label class="switch"><input id="an-common" type="checkbox"> <span>Одна общая длительность для всех анимаций</span></label>
             <label id="an-one-wrap" hidden>Общая длительность, с<div class="range-row"><input id="an-all" type="range" min="0" max="5" step="0.1"><output id="an-all-out"></output></div></label>
@@ -139,8 +145,6 @@
             <label>Жёлтая черта: толщина, px<div class="range-row"><input id="hr-bar-h" type="range" min="1" max="10" step="1"><output id="hr-bar-h-out"></output></div></label>
             <label>Жёлтая черта: цвет<input id="hr-bar-c" type="color"></label>
             <label class="switch"><input id="hr-bar-fade" type="checkbox"> <span>Черта растворяется к правому краю</span></label>
-            <label>Мелкий текст внизу, RU (пусто — не показывать)<input id="hr-small-ru"></label>
-            <label>Мелкий текст внизу, EN<input id="hr-small-en"></label>
             <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="f-hero-msg" class="msg"></span></div>
           </form>
 
