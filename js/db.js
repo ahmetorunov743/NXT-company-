@@ -26,6 +26,7 @@ window.NXT_DB = {
         cat: x.cat,
         before: x.before_url || null,
         after: x.after_url || null,
+        work: x.work_photo_url || null,
         title: { en: x.title_en || "", ru: x.title_ru || x.title_en || "" },
         text: { en: x.text_en || "", ru: x.text_ru || x.text_en || "" },
       }));

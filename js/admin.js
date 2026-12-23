@@ -103,7 +103,7 @@
       row.className = "trow";
       row.innerHTML = `<img alt=""><div><h3></h3><div class="sub"></div></div><span class="tag"></span><button class="btn" type="button">Удалить</button>`;
       const img = row.querySelector("img");
-      const src = c.after_url || c.before_url;
+      const src = c.work_photo_url || c.after_url || c.before_url;
       if (src) img.src = src;
       row.querySelector("h3").textContent = c.title_ru || c.title_en || "(без названия)";
       row.querySelector(".sub").textContent = c.text_ru || c.text_en || "";
@@ -148,6 +148,7 @@
     $("#work-msg").textContent = "Публикую…";
     try {
       const folder = "c-" + Date.now();
+      const work = f.work.files[0] ? await upload(f.work.files[0], folder, "work") : null;
       const before = f.before.files[0] ? await upload(f.before.files[0], folder, "before") : null;
       const after = f.after.files[0] ? await upload(f.after.files[0], folder, "after") : null;
       await api("/rest/v1/nxt_cases", {
@@ -156,7 +157,7 @@
         body: JSON.stringify({
           cat: f.cat.value, title_ru: title, title_en: f.title_en.value.trim(),
           text_ru: f.text_ru.value.trim(), text_en: f.text_en.value.trim(),
-          before_url: before, after_url: after,
+          before_url: before, after_url: after, work_photo_url: work,
         }),
       });
       f.reset();

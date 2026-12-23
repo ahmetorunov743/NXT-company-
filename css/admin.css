@@ -78,3 +78,6 @@ input[type=color] { height:36px; padding:2px; width:80px; }
 .field { display: grid; gap: 6px; font-weight: 600; font-size: 13px; }
 .eye { width: 44px; height: 44px; display: grid; place-items: center; right: 0; }
 .pw input { padding-right: 52px; }
+
+.sect { margin: 14px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+.photos.one { grid-template-columns: 1fr; max-width: 260px; }

@@ -505,7 +505,7 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 
 /* ---------- коробка «До и после» ---------- */
 /* деревянная коробка: внутри тёмно, крышка с логотипом открывается вверх */
-.ba__box { position: relative; width: min(300px, 70vw); height: 150px; margin: 0 auto 18px; perspective: 900px; }
+.ba__box { position: relative; z-index: 2; width: min(300px, 70vw); height: 150px; margin: 0 auto 18px; perspective: 900px; }
 .ba__inside { position: absolute; left: 6%; right: 6%; top: 16%; bottom: 8%; background: radial-gradient(ellipse at 50% 0%, #3a1f0e, #140a04 70%); border-radius: 4px; opacity: 0; transition: opacity .4s .6s; }
 .ba.is-open .ba__inside { opacity: 1; }
 .ba__body { position: absolute; left: 0; right: 0; bottom: 0; height: 68%; border-radius: 4px; background:
@@ -522,7 +522,8 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
   transform-origin: top center; transition: transform 1.1s cubic-bezier(.3,.7,.2,1), box-shadow 1.1s; z-index: 2; }
 .ba__lid img { width: 46%; height: auto; opacity: .95; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
 .ba.is-open .ba__lid { transform: rotateX(-125deg); box-shadow: none; }
-.ba__pair { opacity: 0; transform: translate(0, 46vh) scale(.35); }
+.ba__grid { position: relative; }
+.ba__pair { opacity: 0; transform: translate(0, var(--from, -200px)) scale(.3); }
 .ba.is-open .ba__pair { animation: fly .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(.7s + var(--i, 0) * .14s); }
 @keyframes fly { to { opacity: 1; transform: none; } }
 .ba.is-open .ba__pair:nth-child(n+7) { animation-delay: calc(.7s + 6 * .14s); }
