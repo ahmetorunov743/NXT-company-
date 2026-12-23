@@ -292,15 +292,15 @@
   function bindBox() {
     const sec = document.getElementById("before-after");
     if (!sec) return;
-    const open = () => sec.classList.add("is-open");
+    const open = () => { placeFrom(); sec.classList.add("is-open"); };
     // фото вылетают из центра коробки: считаем расстояние от коробки до сетки
     const placeFrom = () => {
       const box = sec.querySelector(".ba__box"), grid = document.getElementById("ba-grid");
       if (!box || !grid) return;
-      const d = box.getBoundingClientRect().top + box.offsetHeight / 2 - grid.getBoundingClientRect().top;
-      grid.style.setProperty("--from", (-Math.max(60, d)).toFixed(0) + "px");
+      const r = box.getBoundingClientRect(), g = grid.getBoundingClientRect();
+      const d = (r.top + r.height / 2) - g.top;          // от центра коробки до начала сетки
+      grid.style.setProperty("--from", d.toFixed(0) + "px");
     };
-    placeFrom();
     window.addEventListener("resize", placeFrom);
     if (!("IntersectionObserver" in window)) return open();
     const io = new IntersectionObserver(es => {
