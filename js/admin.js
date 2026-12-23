@@ -252,7 +252,8 @@
     const im = D.intro_ms || {};
     $("#an-shard").value = im.shard ? (im.shard / 1000) : ""; $("#an-step").value = im.step != null ? (im.step / 1000) : "";
     $("#an-heal").value = im.heal ? (im.heal / 1000) : ""; $("#an-done").value = im.done ? (im.done / 1000) : "";
-    $("#an-letter").value = im.letter ? (im.letter / 1000) : ""; $("#an-ramp").value = im.ramp ? (im.ramp / 1000) : "";
+    $("#an-letter").value = im.letter ? (im.letter / 1000) : 0.05; $("#an-ramp").value = im.ramp ? (im.ramp / 1000) : 3.2;
+    ["#an-shard","#an-step","#an-heal","#an-done","#an-letter","#an-ramp"].forEach(id => { const el = $(id); if (!el.value) el.value = el.max && el.max > 0 ? 0 : 0; const o = $(id + "-out"); if (o) o.textContent = (+el.value).toFixed(1) + " с"; el.addEventListener("input", () => (o.textContent = (+el.value).toFixed(1) + " с")); });
     $("#sv-title-ru").value = sv.title_ru || ""; $("#sv-title-en").value = sv.title_en || "";
     ["#hr-size", "#hr-bar-w", "#hr-bar-h"].forEach(id => $(id).addEventListener("input", () => ($(id + "-out").textContent = $(id).value)));
   }

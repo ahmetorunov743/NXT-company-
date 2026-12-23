@@ -125,12 +125,12 @@
             <label>Строка под ней, EN<input id="hr-sub-en" placeholder="Technical Services LLC"></label>
             <p class="msg">Тайминги анимации, в секундах (0 — оставить как есть)</p>
             <div class="two">
-              <label>Осколки: сколько длится один, с<input id="an-shard" type="number" min="0" max="5" step="0.05"></label>
-              <label>Задержка между осколками, с<input id="an-step" type="number" min="0" max="2" step="0.01"></label>
-              <label>Когда трещины затягиваются, с<input id="an-heal" type="number" min="0" max="10" step="0.05"></label>
-              <label>Когда появляется название, с<input id="an-done" type="number" min="0" max="10" step="0.05"></label>
-              <label>Буквы названия: задержка на букву, с<input id="an-letter" type="number" min="0" max="1" step="0.005"></label>
-              <label>Разгон мрамора до полной скорости, с<input id="an-ramp" type="number" min="0" max="10" step="0.1"></label>
+              <label>Осколки: сколько длится один, с<div class="range-row"><input id="an-shard" type="range" min="0" max="5" step="0.05"><output id="an-shard-out"></output></div></label>
+              <label>Задержка между осколками, с<div class="range-row"><input id="an-step" type="range" min="0" max="2" step="0.01"><output id="an-step-out"></output></div></label>
+              <label>Когда трещины затягиваются, с<div class="range-row"><input id="an-heal" type="range" min="0" max="10" step="0.05"><output id="an-heal-out"></output></div></label>
+              <label>Когда появляется название, с<div class="range-row"><input id="an-done" type="range" min="0" max="10" step="0.05"><output id="an-done-out"></output></div></label>
+              <label>Буквы названия: задержка на букву, с<div class="range-row"><input id="an-letter" type="range" min="0" max="1" step="0.005"><output id="an-letter-out"></output></div></label>
+              <label>Разгон мрамора до полной скорости, с<div class="range-row"><input id="an-ramp" type="range" min="0" max="10" step="0.1"><output id="an-ramp-out"></output></div></label>
             </div>
             <label>Размер главного текста, % от ширины экрана<div class="range-row"><input id="hr-size" type="range" min="6" max="16" step="0.5"><output id="hr-size-out"></output></div></label>
             <label>Жёлтая черта: длина, %<div class="range-row"><input id="hr-bar-w" type="range" min="10" max="100" step="1"><output id="hr-bar-w-out"></output></div></label>
