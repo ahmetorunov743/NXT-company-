@@ -100,24 +100,28 @@
     setMenu(false);
   }));
 
-  /* ---------- работы ---------- */
+  /* ---------- сделанные работы и «до и после» (разные вкладки и формы) ---------- */
+  const ALL_DATA = { rows: [] };
   async function loadWorks() {
-    const rows = await api("/rest/v1/nxt_cases?select=*&order=sort.asc,created_at.desc");
-    const box = $("#works-list");
+    ALL_DATA.rows = await api("/rest/v1/nxt_cases?select=*&order=sort.asc,created_at.desc");
+    renderList("#works-list", ALL_DATA.rows.filter(c => c.work_photo_url || (!c.before_url && c.after_url)), "work");
+    renderList("#ba-list", ALL_DATA.rows.filter(c => c.before_url && c.after_url), "ba");
+  }
+  function renderList(sel, rows, kind) {
+    const box = $(sel);
     box.textContent = "";
-    if (!rows.length) { box.innerHTML = '<div class="trow"><span></span><span class="sub">Работ пока нет. Нажми «+ Новая работа».</span><span></span><span></span></div>'; return; }
+    if (!rows.length) { box.innerHTML = '<div class="trow"><span></span><span class="sub">Пока пусто.</span><span></span><span></span></div>'; return; }
     rows.forEach(c => {
       const row = document.createElement("div");
       row.className = "trow";
       row.innerHTML = `<img alt=""><div><h3></h3><div class="sub"></div></div><span class="tag"></span><button class="btn" type="button">Удалить</button>`;
-      const img = row.querySelector("img");
       const src = c.work_photo_url || c.after_url || c.before_url;
-      if (src) img.src = src;
+      if (src) row.querySelector("img").src = src;
       row.querySelector("h3").textContent = c.title_ru || c.title_en || "(без названия)";
       row.querySelector(".sub").textContent = c.text_ru || c.text_en || "";
       row.querySelector(".tag").textContent = c.cat;
       row.querySelector(".btn").addEventListener("click", async () => {
-        if (!confirm("Удалить работу?")) return;
+        if (!confirm("Удалить?")) return;
         await api("/rest/v1/nxt_cases?id=eq." + c.id, { method: "DELETE" });
         loadWorks();
       });
@@ -125,14 +129,17 @@
     });
   }
 
-  /* окно «Новая работа» */
-  $("#new-work").addEventListener("click", () => { $("#modal").hidden = false; });
-  $("#close-modal").addEventListener("click", () => { $("#modal").hidden = true; });
+  /* окна */
+  const openModal = id => { document.getElementById(id).hidden = false; };
+  const closeModal = id => { document.getElementById(id).hidden = true; };
+  $("#new-work").addEventListener("click", () => openModal("modal-work"));
+  $("#new-ba").addEventListener("click", () => openModal("modal-ba"));
+  document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
   document.querySelectorAll(".lt").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".lt").forEach(x => x.classList.toggle("is-on", x === b));
-    document.querySelectorAll(".lang-pane").forEach(p => p.classList.toggle("is-on", p.dataset.pane === b.dataset.lang));
+    const g = b.dataset.group;
+    document.querySelectorAll(`.lt[data-group="${g}"]`).forEach(x => x.classList.toggle("is-on", x === b));
+    document.querySelectorAll(`.lang-pane[data-group="${g}"]`).forEach(p => p.classList.toggle("is-on", p.dataset.pane === b.dataset.lang));
   }));
-  // превью фото сразу после выбора
   document.querySelectorAll(".drop input[type=file]").forEach(inp => inp.addEventListener("change", () => {
     const f = inp.files[0], img = inp.parentElement.querySelector("img");
     if (f) { img.src = URL.createObjectURL(f); img.hidden = false; }
@@ -147,33 +154,47 @@
     });
     return DB.url + "/storage/v1/object/public/cases/" + name;
   }
+  async function saveCase(f, extra) {
+    await api("/rest/v1/nxt_cases", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(Object.assign({
+        cat: f.cat.value, title_ru: f.title_ru.value.trim(), title_en: f.title_en.value.trim(),
+        text_ru: f.text_ru.value.trim(), text_en: f.text_en.value.trim(),
+      }, extra)),
+    });
+  }
 
+  /* сделанная работа: одна фотография, обязательна */
   $("#work-form").addEventListener("submit", async e => {
     e.preventDefault();
-    const f = e.target;
-    const title = f.title_ru.value.trim();
-    if (!title) { $("#work-msg").textContent = "Напиши название на русском."; return; }
-    $("#work-msg").textContent = "Публикую…";
+    const f = e.target, msg = $("#work-msg");
+    if (!f.title_ru.value.trim()) { msg.textContent = "Напиши название на русском."; return; }
+    if (!f.work.files[0]) { msg.textContent = "Нужна фотография работы."; return; }
+    msg.textContent = "Публикую…";
     try {
-      const folder = "c-" + Date.now();
-      const work = f.work.files[0] ? await upload(f.work.files[0], folder, "work") : null;
-      const before = f.before.files[0] ? await upload(f.before.files[0], folder, "before") : null;
-      const after = f.after.files[0] ? await upload(f.after.files[0], folder, "after") : null;
-      await api("/rest/v1/nxt_cases", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({
-          cat: f.cat.value, title_ru: title, title_en: f.title_en.value.trim(),
-          text_ru: f.text_ru.value.trim(), text_en: f.text_en.value.trim(),
-          before_url: before, after_url: after, work_photo_url: work,
-        }),
-      });
-      f.reset();
-      document.querySelectorAll(".drop img").forEach(i => (i.hidden = true));
-      $("#modal").hidden = true;
-      $("#work-msg").textContent = "";
-      loadWorks();
-    } catch (err) { $("#work-msg").textContent = "Ошибка: " + err.message; }
+      const url = await upload(f.work.files[0], "w-" + Date.now(), "work");
+      await saveCase(f, { work_photo_url: url });
+      f.reset(); document.querySelectorAll("#modal-work .drop img").forEach(i => (i.hidden = true));
+      msg.textContent = ""; closeModal("modal-work"); loadWorks();
+    } catch (err) { msg.textContent = "Ошибка: " + err.message; }
+  });
+
+  /* до и после: обе фотографии обязательны, без них не сохраняем */
+  $("#ba-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, msg = $("#ba-msg");
+    if (!f.title_ru.value.trim()) { msg.textContent = "Напиши название на русском."; return; }
+    if (!f.before.files[0] || !f.after.files[0]) { msg.textContent = "Без фото «До» или «После» не сохраняется. Выбери обе."; return; }
+    msg.textContent = "Публикую…";
+    try {
+      const folder = "b-" + Date.now();
+      const before = await upload(f.before.files[0], folder, "before");
+      const after = await upload(f.after.files[0], folder, "after");
+      await saveCase(f, { before_url: before, after_url: after });
+      f.reset(); document.querySelectorAll("#modal-ba .drop img").forEach(i => (i.hidden = true));
+      msg.textContent = ""; closeModal("modal-ba"); loadWorks();
+    } catch (err) { msg.textContent = "Ошибка: " + err.message; }
   });
 
   /* ---------- праздники ---------- */

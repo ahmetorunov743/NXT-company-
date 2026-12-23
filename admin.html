@@ -57,19 +57,29 @@
     <div class="scrim" id="scrim" hidden></div>
     <div class="body">
       <nav class="side" id="side">
-        <button class="nav is-on" data-tab="works" type="button">Работы</button>
+        <button class="nav is-on" data-tab="works" type="button">Сделанные работы</button>
+        <button class="nav" data-tab="ba" type="button">До и после</button>
         <button class="nav" data-tab="holiday" type="button">Праздники</button>
         <button class="nav" data-tab="stats" type="button">Статистика</button>
       </nav>
 
       <main class="content">
-        <!-- РАБОТЫ -->
+        <!-- СДЕЛАННЫЕ РАБОТЫ: одна фотография на работу -->
         <section class="tab is-on" id="tab-works">
           <div class="head">
-            <h2>Работы</h2>
-            <button class="btn btn-primary" id="new-work" type="button">+ Новая работа</button>
+            <h2>Сделанные работы</h2>
+            <button class="btn btn-primary" id="new-work" type="button">+ Сделанная работа</button>
           </div>
           <div class="table" id="works-list"></div>
+        </section>
+
+        <!-- ДО И ПОСЛЕ: пара фотографий на работу -->
+        <section class="tab" id="tab-ba">
+          <div class="head">
+            <h2>До и после</h2>
+            <button class="btn btn-primary" id="new-ba" type="button">+ Пара «до и после»</button>
+          </div>
+          <div class="table" id="ba-list"></div>
         </section>
 
         <!-- ПРАЗДНИКИ -->
@@ -92,13 +102,10 @@
     </div>
   </div>
 
-  <!-- ДИАЛОГ: новая работа -->
-  <div class="modal" id="modal" hidden>
+  <!-- ДИАЛОГ: сделанная работа -->
+  <div class="modal" id="modal-work" hidden>
     <form class="modal__box" id="work-form">
-      <div class="head">
-        <h3>Новая работа</h3>
-        <button class="btn btn-ghost" type="button" id="close-modal">Закрыть</button>
-      </div>
+      <div class="head"><h3>Сделанная работа</h3><button class="btn btn-ghost" type="button" data-close="modal-work">Закрыть</button></div>
       <label>Раздел
         <select name="cat">
           <option value="marble">Мрамор</option>
@@ -107,40 +114,54 @@
           <option value="fitout">Фит-аут</option>
         </select>
       </label>
-      <div class="lang-tabs">
-        <button type="button" class="lt is-on" data-lang="ru">Русский</button>
-        <button type="button" class="lt" data-lang="en">English</button>
+      <div class="lang-tabs" data-group="w">
+        <button type="button" class="lt is-on" data-lang="ru" data-group="w">Русский</button>
+        <button type="button" class="lt" data-lang="en" data-group="w">English</button>
       </div>
-      <div class="lang-pane is-on" data-pane="ru">
+      <div class="lang-pane is-on" data-pane="ru" data-group="w">
         <label>Название<input name="title_ru" placeholder="Мраморная пилястра — ремонт трещины"></label>
         <label>Описание<textarea name="text_ru" rows="3"></textarea></label>
       </div>
-      <div class="lang-pane" data-pane="en">
+      <div class="lang-pane" data-pane="en" data-group="w">
         <label>Title<input name="title_en"></label>
         <label>Description<textarea name="text_en" rows="3"></textarea></label>
       </div>
-      <h4 class="sect">Сделанная работа (фото для рулетки)</h4>
       <div class="photos one">
-        <label class="drop">
-          <span>Фото готовой работы</span>
-          <input name="work" type="file" accept="image/*">
-          <img alt="" hidden>
-        </label>
-      </div>
-      <h4 class="sect">До и после (блок «До и после»)</h4>
-      <div class="photos">
-        <label class="drop">
-          <span>Фото «До»</span>
-          <input name="before" type="file" accept="image/*">
-          <img alt="" hidden>
-        </label>
-        <label class="drop">
-          <span>Фото «После»</span>
-          <input name="after" type="file" accept="image/*">
-          <img alt="" hidden>
-        </label>
+        <label class="drop"><span>Фото работы (для рулетки)</span><input name="work" type="file" accept="image/*"><img alt="" hidden></label>
       </div>
       <div class="row-end"><span id="work-msg" class="msg"></span><button class="btn btn-primary" type="submit">Опубликовать</button></div>
+    </form>
+  </div>
+
+  <!-- ДИАЛОГ: до и после -->
+  <div class="modal" id="modal-ba" hidden>
+    <form class="modal__box" id="ba-form">
+      <div class="head"><h3>Пара «до и после»</h3><button class="btn btn-ghost" type="button" data-close="modal-ba">Закрыть</button></div>
+      <label>Раздел
+        <select name="cat">
+          <option value="marble">Мрамор</option>
+          <option value="parquet">Паркет</option>
+          <option value="tile">Плитка</option>
+          <option value="fitout">Фит-аут</option>
+        </select>
+      </label>
+      <div class="lang-tabs" data-group="b">
+        <button type="button" class="lt is-on" data-lang="ru" data-group="b">Русский</button>
+        <button type="button" class="lt" data-lang="en" data-group="b">English</button>
+      </div>
+      <div class="lang-pane is-on" data-pane="ru" data-group="b">
+        <label>Название<input name="title_ru" placeholder="Мраморная пилястра — ремонт трещины"></label>
+        <label>Описание<textarea name="text_ru" rows="3"></textarea></label>
+      </div>
+      <div class="lang-pane" data-pane="en" data-group="b">
+        <label>Title<input name="title_en"></label>
+        <label>Description<textarea name="text_en" rows="3"></textarea></label>
+      </div>
+      <div class="photos">
+        <label class="drop"><span>Фото «До»</span><input name="before" type="file" accept="image/*"><img alt="" hidden></label>
+        <label class="drop"><span>Фото «После»</span><input name="after" type="file" accept="image/*"><img alt="" hidden></label>
+      </div>
+      <div class="row-end"><span id="ba-msg" class="msg"></span><button class="btn btn-primary" type="submit">Опубликовать</button></div>
     </form>
   </div>
 
