@@ -81,3 +81,26 @@ input[type=color] { height:36px; padding:2px; width:80px; }
 
 .sect { margin: 14px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
 .photos.one { grid-template-columns: 1fr; max-width: 260px; }
+
+/* ---------- меню как на айфоне: кнопка в левом верхнем углу, панель выезжает слева ---------- */
+.body { display: block; min-height: calc(100vh - 53px); }
+.burger { width: 40px; height: 40px; display: grid; place-content: center; gap: 5px; background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; padding: 0; margin-right: 6px; }
+.burger span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; }
+.burger:hover { background: #21262d; }
+.side {
+  position: fixed; top: 53px; left: 0; bottom: 0; width: min(280px, 84vw); z-index: 40;
+  background: #010409; border-right: 1px solid var(--line); padding: 16px 10px;
+  display: grid; align-content: start; gap: 4px;
+  transform: translateX(-104%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 12px 0 30px rgba(0,0,0,.45);
+}
+.side.is-open { transform: translateX(0); }
+.side .nav { font-size: 15px; padding: 12px 14px; border-radius: 8px; }
+.scrim { position: fixed; inset: 53px 0 0 0; background: rgba(1,4,9,.6); z-index: 30; }
+.content { padding: 24px 20px 60px; max-width: 980px; margin: 0 auto; }
+.topbar { position: sticky; top: 0; z-index: 50; }
+@media (max-width: 720px) {
+  .side { grid-auto-flow: row; overflow: visible; border-bottom: 0; border-right: 1px solid var(--line); }
+  .side .nav { white-space: nowrap; }
+  .content { padding: 16px 14px 60px; }
+}
