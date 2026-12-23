@@ -17,6 +17,17 @@
 @keyframes xm-twinkle { from { opacity: .72; } to { opacity: 1; } }
 @keyframes xm-glow { from { opacity: .55; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
 
+/* появление: провод натягивается слева направо, лампочки спускаются и повисают по очереди */
+.holiday--garland .xm-wire, .holiday--garland .xm-hang { opacity: 0; }
+.holiday--garland .xm-wire { transform-box: fill-box; transform-origin: left center; }
+.holiday--garland .xm-hang { transform-box: fill-box; }
+/* запускаем появление только после заставки (класс is-loaded ставит сайт) */
+.holiday--garland.is-loaded .xm-wire { animation: xm-stretch 1.6s cubic-bezier(.25,.8,.25,1) .15s both; }
+.holiday--garland.is-loaded .xm-hang { animation: xm-hang .9s cubic-bezier(.2,.9,.25,1.12) calc(.9s + var(--k, 0) * .07s) both; }
+@keyframes xm-stretch { from { transform: scaleX(.001); opacity: 0; } 40% { opacity: 1; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes xm-hang { from { transform: translateY(-22px); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   .holiday--garland .xm-bulb, .holiday--garland .xm-halo { animation: none; }
+  .holiday--garland .xm-wire, .holiday--garland .xm-hang { animation: none; opacity: 1; }
 }

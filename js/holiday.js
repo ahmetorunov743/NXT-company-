@@ -59,7 +59,7 @@
     el("stop", { offset: "0%", "stop-color": "#ffe9b8", "stop-opacity": ".55" }, gl);
     el("stop", { offset: "100%", "stop-color": "#ffe9b8", "stop-opacity": "0" }, gl);
 
-    const wire = el("g", { class: "xm-wire" }, svg);
+    const wire = el("g", { class: "xm-wire" }, svg);  // провод «натягивается» слева направо
     const bulbs = el("g", { class: "xm-bulbs" }, svg);
 
     const xa = [], step = (W + 20) / P.spans;
@@ -83,7 +83,9 @@
         const by = p.y + cord;               // центр лампочки
         const dur = (4 + rand() * 2).toFixed(2) + "s";   // 4–6 секунд на цикл
         const delay = (-rand() * 6).toFixed(2) + "s";    // разный сдвиг, мерцают вразнобой
-        const g = el("g", { class: "xm-bulb", style: `--t:${dur};--d:${delay}` }, bulbs);
+        // внешняя группа — появление (спуск), внутренняя — мерцание: они не конфликтуют
+        const hang = el("g", { class: "xm-hang", style: `--k:${idx}` }, bulbs);
+        const g = el("g", { class: "xm-bulb", style: `--t:${dur};--d:${delay}` }, hang);
         // шнур от провода к цоколю
         el("line", { x1: p.x, y1: p.y, x2: p.x, y2: by - r - r * 0.62, stroke: "#8a6a3a", "stroke-width": "0.8", "stroke-opacity": ".8" }, g);
         // цоколь
