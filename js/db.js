@@ -21,12 +21,14 @@ window.NXT_DB = {
       const r = await fetch(DB.url + "/rest/v1/nxt_cases?select=*&order=sort.asc,created_at.desc", { headers: hdr() });
       if (!r.ok) return;
       const rows = await r.json();
+      // фото берём только из нашего хранилища: защита, если в базе окажется чужой адрес
+      const ok = u => (u && u.startsWith(DB.url + "/storage/v1/object/public/cases/") && !/["'<>\s]/.test(u)) ? u : null;
       window.NXT_CASES = rows.map(x => ({
         id: x.id,
         cat: x.cat,
-        before: x.before_url || null,
-        after: x.after_url || null,
-        work: x.work_photo_url || null,
+        before: ok(x.before_url),
+        after: ok(x.after_url),
+        work: ok(x.work_photo_url),
         title: { en: x.title_en || "", ru: x.title_ru || x.title_en || "" },
         text: { en: x.text_en || "", ru: x.text_ru || x.text_en || "" },
       }));
