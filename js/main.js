@@ -444,10 +444,11 @@
     // заставка: светящаяся панель поднимается из темноты, логотип проявляется, дальше сайт
     const stage = document.getElementById("istage");
     if (stage) {
+      document.body.appendChild(intro);   // заставка всегда поверх сайта
       if (reduce) { setTimeout(finish, 200); return; }
       root.classList.add("intro-card");
       intro.addEventListener("click", finish);
-      setTimeout(finish, (window.NXT_CFG?.intro_ms?.done) || 2100);
+      setTimeout(finish, (window.NXT_CFG?.intro_ms?.done) || 3300);
       return;
     }
     if (!intro || !box || reduce || !box.animate) { setTimeout(finish, 200); return; }
