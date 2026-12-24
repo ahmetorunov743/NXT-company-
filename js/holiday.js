@@ -103,6 +103,30 @@
         el("ellipse", { cx: p.x - r * 0.35, cy: by - r * 0.35, rx: r * 0.18, ry: r * 0.12, fill: "#ffffff", "fill-opacity": ".85" }, g);
       }
     }
+    syncServices();
+  }
+
+  // гирлянда в блоке «Наши услуги»: копия той же гирлянды, появляется при прокрутке
+  let svcObs = null;
+  function watchSvc(el) {
+    if (!("IntersectionObserver" in window)) { el.classList.add("is-on"); return; }
+    svcObs = svcObs || new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("is-on"); svcObs.unobserve(e.target); }
+    }), { threshold: 0.2 });
+    svcObs.observe(el);
+  }
+  function syncServices() {
+    const svc = document.getElementById("services");
+    if (!svc || !box) return;
+    let sb = svc.querySelector(".xmas--svc");
+    if (!sb) {
+      sb = document.createElement("div");
+      sb.className = "xmas xmas--svc";
+      sb.setAttribute("aria-hidden", "true");
+      svc.insertBefore(sb, svc.firstChild);
+      watchSvc(sb);
+    }
+    sb.innerHTML = box.innerHTML;
   }
 
   function schedule() {

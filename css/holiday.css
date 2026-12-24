@@ -40,3 +40,23 @@
 }
 @keyframes xm-snow { from { transform: translateY(-260px); } to { transform: translateY(0); } }
 .lite.holiday--snow .hero::after { animation: none; }
+
+/* ёлочка рядом с логотипом в шапке: только в новогодний режим */
+.xmas-tree { display: none; width: 14px; height: 18px; margin-left: 6px; vertical-align: middle; }
+.holiday--garland .xmas-tree { display: inline-block; }
+
+/* снег за логотипом: падает по одному слою, только transform */
+.holiday--snow .header__logo { position: relative; isolation: isolate; }
+.holiday--snow .header__logo::before {
+  content: ""; position: absolute; left: -8px; right: -8px; top: -14px; bottom: -14px; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1.6px);
+  background-size: 14px 14px; opacity: .8; animation: xm-fall 5s linear infinite;
+}
+@keyframes xm-fall { from { transform: translateY(-14px); } to { transform: translateY(0); } }
+
+/* гирлянда в блоке «Наши услуги» */
+.holiday--garland .services { position: relative; }
+.holiday--garland .xmas--svc { position: absolute; top: 0; left: 0; right: 0; height: var(--xmas-h, 90px); }
+.holiday--garland .xmas--svc.is-on .xm-wire { animation: xm-stretch 1.6s cubic-bezier(.25,.8,.25,1) .15s both; }
+.holiday--garland .xmas--svc.is-on .xm-hang { animation: xm-hang .9s cubic-bezier(.2,.9,.25,1.12) calc(.3s + var(--k, 0) * .07s) both; }
+.lite.holiday--snow .header__logo::before { animation: none; }
