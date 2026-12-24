@@ -262,18 +262,13 @@
     for (let i = 0; i < cases.length; i += per) {
       const row = document.createElement("div");
       row.className = "roller";
-      row.innerHTML = `
-        <div class="roller__master">${MASTER}</div>
-        <div class="roller__track">
-          <div class="roller__tape"><span></span></div>
-          <div class="roller__cards"></div>
-        </div>`;
+      row.innerHTML = `<div class="roller__cards"></div>`;
       const cards = row.querySelector(".roller__cards");
       cases.slice(i, i + per).forEach((c, k) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "wcard";
-        b.style.setProperty("--k", k);
+        b.style.setProperty("--k", Math.min(k + i * 0.5, 11));
         b.innerHTML = `
           <span class="wcard__hook"></span>
           <span class="wcard__ph">${(c.work || c.after) ? `<img src="${c.work || c.after}" alt="">` : `<em>${t("works.soon")}</em>`}</span>
