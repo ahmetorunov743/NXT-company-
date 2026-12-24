@@ -98,6 +98,20 @@
         </section>
         <section class="tab" id="tab-header">
           <div class="head"><h2>Шапка</h2></div>
+          <h4 class="sect">Языки сайта</h4>
+          <form id="f-langs" class="box">
+            <p class="msg">Включённые языки показываются в переключателе на сайте. Сейчас тексты есть на русском и английском. Остальные включай, когда будут переводы.</p>
+            <div class="two">
+              <label class="switch"><input type="checkbox" data-lang-on="ru"> <span>Русский (есть тексты)</span></label>
+              <label class="switch"><input type="checkbox" data-lang-on="en"> <span>English (есть тексты)</span></label>
+              <label class="switch"><input type="checkbox" data-lang-on="ar"> <span>العربية (нужны переводы)</span></label>
+              <label class="switch"><input type="checkbox" data-lang-on="hi"> <span>हिन्दी (нужны переводы)</span></label>
+              <label class="switch"><input type="checkbox" data-lang-on="it"> <span>Italiano (нужны переводы)</span></label>
+              <label class="switch"><input type="checkbox" data-lang-on="de"> <span>Deutsch (нужны переводы)</span></label>
+              <label class="switch"><input type="checkbox" data-lang-on="tr"> <span>Türkçe (нужны переводы)</span></label>
+            </div>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="f-langs-msg" class="msg"></span></div>
+          </form>
           <form id="f-header" class="box">
             <label>Логотип (загрузи картинку, пусто — текст NXT)<input id="hd-logo-file" type="file" accept="image/*"><img id="hd-logo-prev" class="logo-prev" alt="" hidden></label>
             <label>Цвет логотипа на тёмном фоне<input id="hd-color" type="color"></label>

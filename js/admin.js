@@ -397,6 +397,19 @@
     });
   }
 
+  /* ---------- языки сайта ---------- */
+  function loadLangs() {
+    const on = (D.langs || ["ru", "en"]);
+    document.querySelectorAll("[data-lang-on]").forEach(cb => (cb.checked = on.includes(cb.dataset.langOn)));
+  }
+  $("#f-langs").addEventListener("submit", async e => {
+    e.preventDefault();
+    const list = [...document.querySelectorAll("[data-lang-on]:checked")].map(cb => cb.dataset.langOn);
+    if (!list.length) { $("#f-langs-msg").textContent = "Нужен хотя бы один язык"; return; }
+    await saveData({ langs: list });
+    $("#f-langs-msg").textContent = "Сохранено";
+  });
+
   /* ---------- старт ---------- */
   async function start() {
     if (recovering && token) { document.querySelectorAll("section.center, #panel").forEach(s => (s.hidden = true)); $("#newpass").hidden = false; return; }
@@ -406,7 +419,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadStats(); loadLeads(); loadData().then(renderServiceEditors);
+    loadWorks(); loadHoliday(); loadStats(); loadLeads(); loadData().then(() => { renderServiceEditors(); loadLangs(); });
   }
   start();
 })();

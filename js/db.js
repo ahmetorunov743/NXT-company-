@@ -71,6 +71,11 @@ window.NXT_DB = {
       window.NXT_TEXT.ru["brand.sub"] = hr.sub_ru || window.NXT_TEXT.ru["brand.sub"];
       window.NXT_TEXT.en["brand.sub"] = hr.sub_en || window.NXT_TEXT.en["brand.sub"];
     }
+    // языки: переключатель показывает только включённые и уже переведённые (ru, en)
+    const enabled = (cfg.langs || ["ru", "en"]).filter(l => l === "ru" || l === "en");
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".lang__btn").forEach(b => { b.hidden = !enabled.includes(b.dataset.lang); });
+    });
     if (hr.text_color) st.setProperty("--hero-text", hr.text_color);
     if (hr.bg_color) st.setProperty("--hero-bg", hr.bg_color);
     const heroBg = () => {
