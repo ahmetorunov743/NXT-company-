@@ -441,6 +441,15 @@
       window.scrollTo(0, 0);
       setTimeout(() => intro.remove(), 600);
     }
+    // заставка: светящаяся панель поднимается из темноты, логотип проявляется, дальше сайт
+    const stage = document.getElementById("istage");
+    if (stage) {
+      if (reduce) { setTimeout(finish, 200); return; }
+      root.classList.add("intro-card");
+      intro.addEventListener("click", finish);
+      setTimeout(finish, (window.NXT_CFG?.intro_ms?.done) || 2100);
+      return;
+    }
     if (!intro || !box || reduce || !box.animate) { setTimeout(finish, 200); return; }
 
     const shot = window.NXT_BG && window.NXT_BG.snapshot();
