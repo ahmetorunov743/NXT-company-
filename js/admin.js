@@ -286,6 +286,33 @@
   });
   $("#st-period").addEventListener("change", () => loadStats());
 
+  /* ---------- заставка и фон разделов ---------- */
+  function loadIntroForm() {
+    const i = D.intro || {}, sec = D.sections || {};
+    $("#intro-on").checked = i.enabled !== false;
+    $("#th-works").value = sec.works || "light";
+    $("#th-ba").value = sec.ba || "light";
+    $("#intro-now").textContent = i.video_url ? "Сейчас: своё видео заставки" : "Сейчас: стандартное видео сайта";
+  }
+  $("#f-intro").addEventListener("submit", async e => {
+    e.preventDefault();
+    const intro = Object.assign({}, D.intro || {}, { enabled: $("#intro-on").checked });
+    const f = $("#intro-file").files[0];
+    if (f) {
+      if (!/^video\/(webm|mp4)$/.test(f.type)) { $("#intro-msg").textContent = "Нужен файл webm или mp4"; return; }
+      intro.video_url = await upload(f, "site", "intro");
+    }
+    await saveData({ intro, sections: { works: $("#th-works").value, ba: $("#th-ba").value } });
+    $("#intro-file").value = "";
+    $("#intro-msg").textContent = "Сохранено";
+    loadIntroForm();
+  });
+  $("#intro-clear").addEventListener("click", async () => {
+    await saveData({ intro: Object.assign({}, D.intro || {}, { video_url: "" }) });
+    $("#intro-msg").textContent = "Видео убрано";
+    loadIntroForm();
+  });
+
   /* ---------- блоки сайта: шапка, главный экран, услуги (хранятся в nxt_settings.data) ---------- */
   let D = {};
   async function loadData() {
@@ -449,7 +476,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadStats(); loadData().then(() => { renderServiceEditors(); loadLangs(); loadFooter(); });
+    loadWorks(); loadHoliday(); loadStats(); loadData().then(() => { renderServiceEditors(); loadLangs(); loadFooter(); loadIntroForm(); });
   }
   start();
 })();

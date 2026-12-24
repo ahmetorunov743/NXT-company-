@@ -61,6 +61,7 @@
         <button class="nav" data-tab="services" type="button">Услуги</button>
         <button class="nav is-on" data-tab="works" type="button">Сделанные работы</button>
         <button class="nav" data-tab="ba" type="button">До и после</button>
+        <button class="nav" data-tab="intro" type="button">Заставка и фон</button>
         <button class="nav" data-tab="holiday" type="button">Праздники</button>
         <button class="nav" data-tab="header" type="button">Шапка</button>
         <button class="nav" data-tab="footer" type="button">Подвал</button>
@@ -87,6 +88,18 @@
         </section>
 
         <!-- ПРАЗДНИКИ -->
+        <section class="tab" id="tab-intro">
+          <div class="head"><h2>Заставка и фон</h2><span class="msg">то, что видно при входе и на светлых блоках</span></div>
+          <form id="f-intro" class="box">
+            <label class="switch"><input id="intro-on" type="checkbox" checked> <span>Показывать заставку при входе</span></label>
+            <label>Своё видео заставки (webm или mp4, без звука)<input id="intro-file" type="file" accept="video/webm,video/mp4"></label>
+            <p class="msg" id="intro-now"></p>
+            <div class="row-end"><button class="btn" type="button" id="intro-clear">Вернуть стандартное видео</button></div>
+            <label>Фон блока «Сделанные работы»<select id="th-works"><option value="light">Светлый</option><option value="dark">Тёмный</option></select></label>
+            <label>Фон блока «До и после»<select id="th-ba"><option value="light">Светлый</option><option value="dark">Тёмный</option></select></label>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="intro-msg" class="msg"></span></div>
+          </form>
+        </section>
         <section class="tab" id="tab-holiday">
           <div class="head"><h2>Праздники</h2></div>
           <form id="holiday-form" class="box">

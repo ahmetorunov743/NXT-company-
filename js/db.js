@@ -73,6 +73,14 @@ window.NXT_DB = {
       window.NXT_TEXT.en["brand.sub"] = hr.sub_en || window.NXT_TEXT.en["brand.sub"];
     }
     // языки: переключатель показывает только включённые и уже переведённые (ru, en)
+    // фон блоков «Сделанные работы» и «До и после»: светлый по умолчанию, тёмный из админки
+    const applyTheme = () => {
+      const sec = cfg.sections || {};
+      const w = document.querySelector("#works"), b = document.querySelector("#before-after");
+      if (w) w.classList.toggle("theme-dark", sec.works === "dark");
+      if (b) b.classList.toggle("theme-dark", sec.ba === "dark");
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", applyTheme); else applyTheme();
     // языки из админки: только одобренные; по умолчанию English
     const APPROVED = { ru: "RU", en: "EN", ar: "AR", hi: "HI", it: "IT", de: "DE", tr: "TR" };
     const enabled = (cfg.langs || ["ru", "en"]).filter(l => APPROVED[l]);

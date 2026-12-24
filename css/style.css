@@ -583,3 +583,12 @@ html.is-loading .hero, html.is-loading .header { visibility: hidden; }
 
 /* заставка-видео: без звука, на весь экран */
 #intro-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b1507; }
+
+/* тёмный фон блоков (включается в админке) */
+.works.theme-dark { background: linear-gradient(180deg, #2a2624 0%, #1d1a18 100%); color: var(--ivory); }
+.works.theme-dark .eyebrow { color: #e0b27a; }
+.works.theme-dark .services__title { color: var(--ivory); }
+.ba.theme-dark { background: #151210; color: var(--ivory); }
+.ba.theme-dark .eyebrow { color: #e0b27a; }
+.ba.theme-dark .services__title { color: var(--ivory); }
+.ba.theme-dark .services__hint { color: var(--ivory-soft); }

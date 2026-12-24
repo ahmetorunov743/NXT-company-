@@ -445,17 +445,22 @@
     const stage = document.getElementById("istage");
     if (stage) {
       document.body.appendChild(intro);   // заставка всегда поверх сайта
-      if (reduce) { setTimeout(finish, 200); return; }
-      root.classList.add("intro-card");
-      intro.addEventListener("click", finish);
-      const vid = document.getElementById("intro-video");
-      if (vid) {
-        vid.muted = true;
-        vid.addEventListener("ended", finish);
-        vid.addEventListener("error", finish);
-        const p = vid.play(); if (p && p.catch) p.catch(finish);
-      }
-      setTimeout(finish, (window.NXT_CFG?.intro_ms?.done) || 4200);   // запасной выход, если видео не доиграло
+      const go = () => {
+        const cfg = window.NXT_CFG || {};
+        if (reduce || (cfg.intro && cfg.intro.enabled === false)) { finish(); return; }
+        root.classList.add("intro-card");
+        intro.addEventListener("click", finish);
+        const vid = document.getElementById("intro-video");
+        if (vid) {
+          if (cfg.intro && cfg.intro.video_url) { vid.src = cfg.intro.video_url; vid.load(); }   // своё видео из админки
+          vid.muted = true;
+          vid.addEventListener("ended", finish);
+          vid.addEventListener("error", finish);
+          const p = vid.play(); if (p && p.catch) p.catch(finish);
+        }
+        setTimeout(finish, 6000);   // запасной выход
+      };
+      if (window.NXT_READY) window.NXT_READY.then(go); else go();
       return;
     }
     if (!intro || !box || reduce || !box.animate) { setTimeout(finish, 200); return; }
