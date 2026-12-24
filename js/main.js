@@ -297,8 +297,8 @@
         <span class="ba__cell">${c.after ? `<img src="${c.after}" alt="">` : `<em>${t("works.soon")}</em>`}<i>${t("works.after")}</i></span>
         <span class="ba__t"></span>`;
       a.querySelector(".ba__t").textContent = L(c.title);
-      a.style.setProperty("--i", String(g.children.length));
-      a.addEventListener("click", () => openCase(c));
+      // окно с подробностями — только на компьютере (на телефоне фото и так крупные)
+      a.addEventListener("click", () => { if (window.matchMedia("(hover: hover) and (min-width: 821px)").matches) openCase(c); });
       g.appendChild(a);
     });
   }
