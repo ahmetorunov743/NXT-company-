@@ -369,6 +369,33 @@
     });
   }
 
+  /* ---------- заявки с сайта ---------- */
+  async function loadLeads() {
+    const rows = await api("/rest/v1/nxt_leads?select=*&deleted_at=is.null&order=created_at.desc&limit=200");
+    $("#leads-count").textContent = rows.length + " всего";
+    $("#leads-warn").hidden = !rows.some(r => r.mail_state === "not_connected");
+    const box = $("#leads-list");
+    box.textContent = "";
+    if (!rows.length) { box.innerHTML = '<div class="trow"><span></span><span class="sub">Заявок пока нет.</span><span></span><span></span></div>'; return; }
+    rows.forEach(r => {
+      const row = document.createElement("div");
+      row.className = "trow";
+      row.style.gridTemplateColumns = "1fr auto auto";
+      row.innerHTML = `<div><h3></h3><div class="sub"></div></div><span class="tag"></span><span class="tag"></span>`;
+      row.querySelector("h3").textContent = (r.name || "") + " · " + (r.phone || "");
+      row.querySelector(".sub").textContent = [r.service, r.message, new Date(r.created_at).toLocaleString("ru-RU")].filter(Boolean).join(" — ");
+      const tags = row.querySelectorAll(".tag");
+      tags[0].textContent = r.status === "done" ? "обработана" : "новая";
+      tags[1].textContent = ({ sent: "письмо ушло", pending: "письмо в очереди", not_connected: "почта не подключена", error: "ошибка письма", no_recipients: "нет адресов" })[r.mail_state] || r.mail_state || "";
+      row.addEventListener("click", async () => {
+        const next = r.status === "done" ? "new" : "done";
+        await api("/rest/v1/nxt_leads?id=eq." + r.id, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ status: next }) });
+        loadLeads();
+      });
+      box.appendChild(row);
+    });
+  }
+
   /* ---------- старт ---------- */
   async function start() {
     if (recovering && token) { document.querySelectorAll("section.center, #panel").forEach(s => (s.hidden = true)); $("#newpass").hidden = false; return; }
@@ -378,7 +405,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadStats(); loadData().then(renderServiceEditors);
+    loadWorks(); loadHoliday(); loadStats(); loadLeads(); loadData().then(renderServiceEditors);
   }
   start();
 })();

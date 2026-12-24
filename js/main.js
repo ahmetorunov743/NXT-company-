@@ -523,3 +523,35 @@
     const i = document.getElementById("intro"); if (i) i.remove();
   }
 })();
+
+  /* ---------- форма заявки: отправка на серверную функцию ---------- */
+  (function () {
+    const form = document.getElementById("lead-form");
+    if (!form) return;
+    const T = {
+      ru: { title: "Оставить заявку", name: "Имя", phone: "Телефон", message: "Коротко о работе", send: "Отправить", ok: "Спасибо! Мы свяжемся с вами.", err: "Не получилось отправить. Напишите нам в WhatsApp.", wait: "Отправляем…", s: ["Услуга", "Мрамор", "Камень и керамогранит", "Столярка и шпон", "Гипс и потолки", "Снаггинг и сдача", "Другое"] },
+      en: { title: "Send a request", name: "Name", phone: "Phone", message: "A few words about the job", send: "Send", ok: "Thank you! We will contact you.", err: "Could not send. Please message us on WhatsApp.", wait: "Sending…", s: ["Service", "Marble", "Stone & porcelain", "Joinery & veneer", "Gypsum & ceilings", "Snagging & handover", "Other"] },
+    };
+    const lang = document.documentElement.lang === "ru" ? "ru" : "en";
+    const L = T[lang];
+    form.closest(".lead").querySelector("[data-lead=title]").textContent = L.title;
+    form.name.placeholder = L.name; form.phone.placeholder = L.phone; form.message.placeholder = L.message;
+    form.querySelector("[data-lead=send]").textContent = L.send;
+    form.service.textContent = "";
+    L.s.forEach(x => { const o = document.createElement("option"); o.textContent = x; form.service.appendChild(o); });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const msg = document.getElementById("lead-msg");
+      msg.textContent = L.wait;
+      try {
+        const r = await fetch("https://wcihwbgmrfdvwnjlvyal.supabase.co/functions/v1/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: form.name.value, phone: form.phone.value, service: form.service.value, message: form.message.value, website: form.website.value, lang }),
+        });
+        if (!r.ok) throw new Error(String(r.status));
+        form.reset();
+        msg.textContent = L.ok;
+      } catch (err) { msg.textContent = L.err; }
+    });
+  })();

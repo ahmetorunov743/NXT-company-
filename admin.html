@@ -63,6 +63,7 @@
         <button class="nav" data-tab="ba" type="button">До и после</button>
         <button class="nav" data-tab="holiday" type="button">Праздники</button>
         <button class="nav" data-tab="header" type="button">Шапка</button>
+        <button class="nav" data-tab="leads" type="button">Заявки</button>
         <button class="nav" data-tab="stats" type="button">Статистика</button>
       </nav>
 
@@ -160,6 +161,13 @@
           <div id="sv-list" class="svlist"></div>
         </section>
 
+        </section>
+
+        <!-- ЗАЯВКИ С САЙТА -->
+        <section class="tab" id="tab-leads">
+          <div class="head"><h2>Заявки</h2><span class="msg" id="leads-count"></span></div>
+          <div id="leads-warn" class="box" hidden><b>Почта не подключена.</b> Заявки сохраняются, но письма не уходят. Добавь ключ Resend в Supabase (секрет RESEND_API_KEY).</div>
+          <div class="table" id="leads-list"></div>
         </section>
 
         <!-- СТАТИСТИКА: нажатия на контакты, по одному на посетителя в день -->

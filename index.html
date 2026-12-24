@@ -81,6 +81,18 @@
       </div>
       <p class="services__hint" id="services-hint"></p>
 
+      <section class="lead" id="lead">
+        <p class="eyebrow" data-lead="title">Оставить заявку</p>
+        <form id="lead-form" class="lead__form" autocomplete="on">
+          <input name="name" required maxlength="80" placeholder="Имя" data-lead-ph="name">
+          <input name="phone" required maxlength="40" placeholder="Телефон" data-lead-ph="phone">
+          <select name="service" data-lead-ph="service"></select>
+          <textarea name="message" maxlength="2000" rows="3" placeholder="Коротко о работе" data-lead-ph="message"></textarea>
+          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn--gold" type="submit" data-lead="send">Отправить</button>
+          <p class="lead__msg" id="lead-msg" role="status"></p>
+        </form>
+      </section>
       <footer class="footer" id="footer">
         <nav class="footer__contacts" aria-label="Контакты">
           <a class="js-track" data-kind="call" href="#" data-t-phone="1"></a>
