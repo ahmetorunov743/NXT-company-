@@ -42,8 +42,9 @@
 .lite.holiday--snow .hero::after { animation: none; }
 
 /* ёлочка рядом с логотипом в шапке: только в новогодний режим */
-.xmas-tree { display: none; width: 14px; height: 18px; margin-left: 6px; vertical-align: middle; }
-.holiday--garland .xmas-tree { display: inline-block; }
+.header__logo.has-tree { display: inline-flex; align-items: center; }
+.xmas-tree { display: none; width: 14px; height: 18px; margin-left: 6px; flex: 0 0 auto; }
+.holiday--garland .xmas-tree { display: block; }
 
 /* снег за логотипом: падает по одному слою, только transform */
 .holiday--snow .header__logo { position: relative; isolation: isolate; }
