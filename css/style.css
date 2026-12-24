@@ -515,3 +515,14 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 /* слабые телефоны (мало памяти или ядер): без мерцания и с меньшей нагрузкой */
 .lite .hero__media { animation: none; }
 .lite .ba.is-open .ba__pair { transition: none; }
+
+/* фото вываливаются из фуры, отскакивают от пола и ложатся в ряд: всё за 2 секунды */
+.works.is-run .wcard { opacity: 0; animation: drop .9s calc(.5s + var(--k) * .12s) cubic-bezier(.3,.6,.4,1) forwards; }
+@keyframes drop {
+  0%   { opacity: 0; transform: translate(-30px, -180px) rotate(-14deg); }
+  30%  { opacity: 1; }
+  60%  { transform: translate(0, 0) rotate(3deg); }
+  78%  { transform: translate(0, -16px) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .works.is-run .wcard { animation: none; opacity: 1; transform: none; } }
