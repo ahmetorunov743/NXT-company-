@@ -370,6 +370,19 @@
     });
   }
 
+  /* ---------- почты получателей заявок (nxt_private.lead_emails) ---------- */
+  async function loadLeadEmails() {
+    const [p] = (await api("/rest/v1/nxt_private?select=lead_emails&id=eq.1")) || [];
+    $("#le-emails").value = ((p && p.lead_emails) || []).join(", ");
+  }
+  $("#f-lead-emails").addEventListener("submit", async e => {
+    e.preventDefault();
+    const list = $("#le-emails").value.split(",").map(s => s.trim()).filter(s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s));
+    if (!list.length) { $("#le-msg").textContent = "Введи хотя бы одну правильную почту"; return; }
+    await api("/rest/v1/nxt_private?id=eq.1", { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ lead_emails: list, updated_at: new Date().toISOString() }) });
+    $("#le-msg").textContent = "Сохранено";
+  });
+
   /* ---------- заявки с сайта ---------- */
   async function loadLeads() {
     const rows = await api("/rest/v1/nxt_leads?select=*&deleted_at=is.null&order=created_at.desc&limit=200");
@@ -419,7 +432,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadStats(); loadLeads(); loadData().then(() => { renderServiceEditors(); loadLangs(); });
+    loadWorks(); loadHoliday(); loadStats(); loadLeads(); loadLeadEmails(); loadData().then(() => { renderServiceEditors(); loadLangs(); });
   }
   start();
 })();
