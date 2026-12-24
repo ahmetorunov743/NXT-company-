@@ -370,46 +370,6 @@
     });
   }
 
-  /* ---------- почты получателей заявок (nxt_private.lead_emails) ---------- */
-  async function loadLeadEmails() {
-    const [p] = (await api("/rest/v1/nxt_private?select=lead_emails&id=eq.1")) || [];
-    $("#le-emails").value = ((p && p.lead_emails) || []).join(", ");
-  }
-  $("#f-lead-emails").addEventListener("submit", async e => {
-    e.preventDefault();
-    const list = $("#le-emails").value.split(",").map(s => s.trim()).filter(s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s));
-    if (!list.length) { $("#le-msg").textContent = "Введи хотя бы одну правильную почту"; return; }
-    await api("/rest/v1/nxt_private?id=eq.1", { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ lead_emails: list, updated_at: new Date().toISOString() }) });
-    $("#le-msg").textContent = "Сохранено";
-  });
-
-  /* ---------- заявки с сайта ---------- */
-  async function loadLeads() {
-    const rows = await api("/rest/v1/nxt_leads?select=*&deleted_at=is.null&order=created_at.desc&limit=200");
-    $("#leads-count").textContent = rows.length + " всего";
-    $("#leads-warn").hidden = !rows.some(r => r.mail_state === "not_connected");
-    const box = $("#leads-list");
-    box.textContent = "";
-    if (!rows.length) { box.innerHTML = '<div class="trow"><span></span><span class="sub">Заявок пока нет.</span><span></span><span></span></div>'; return; }
-    rows.forEach(r => {
-      const row = document.createElement("div");
-      row.className = "trow";
-      row.style.gridTemplateColumns = "1fr auto auto";
-      row.innerHTML = `<div><h3></h3><div class="sub"></div></div><span class="tag"></span><span class="tag"></span>`;
-      row.querySelector("h3").textContent = (r.name || "") + " · " + (r.phone || "");
-      row.querySelector(".sub").textContent = [r.service, r.message, new Date(r.created_at).toLocaleString("ru-RU")].filter(Boolean).join(" — ");
-      const tags = row.querySelectorAll(".tag");
-      tags[0].textContent = r.status === "done" ? "обработана" : "новая";
-      tags[1].textContent = ({ sent: "письмо ушло", pending: "письмо в очереди", not_connected: "почта не подключена", error: "ошибка письма", no_recipients: "нет адресов" })[r.mail_state] || r.mail_state || "";
-      row.addEventListener("click", async () => {
-        const next = r.status === "done" ? "new" : "done";
-        await api("/rest/v1/nxt_leads?id=eq." + r.id, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ status: next }) });
-        loadLeads();
-      });
-      box.appendChild(row);
-    });
-  }
-
   /* ---------- языки сайта ---------- */
   function loadLangs() {
     const on = (D.langs || ["ru", "en"]);
@@ -432,7 +392,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadStats(); loadLeads(); loadLeadEmails(); loadData().then(() => { renderServiceEditors(); loadLangs(); });
+    loadWorks(); loadHoliday(); loadStats(); loadData().then(() => { renderServiceEditors(); loadLangs(); });
   }
   start();
 })();

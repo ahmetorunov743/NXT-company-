@@ -549,14 +549,6 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 /* свой фон главного экрана (картинка, гифка, видео) */
 .hero__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 
-/* форма заявки */
-.lead { padding: 36px 0 8px; max-width: 520px; }
-.lead .eyebrow { margin-bottom: 14px; }
-.lead__form { display: grid; gap: 10px; }
-.lead__form input, .lead__form select, .lead__form textarea { font: inherit; padding: 10px 12px; background: #0f0d0c; color: var(--ivory); border: 1px solid rgba(224,178,122,.3); border-radius: 4px; width: 100%; box-sizing: border-box; }
-.lead__form input:focus, .lead__form textarea:focus, .lead__form select:focus { outline: 2px solid #CD853F; outline-offset: -1px; }
-.lead__form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.lead__msg { min-height: 1.2em; color: var(--ivory-soft); margin: 0; }
 
 /* коробка сверху: две крышки открываются в стороны, камера заходит внутрь */
 .ba__lid { width: 50%; height: 100%; top: 0; border-radius: 0; }
