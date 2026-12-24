@@ -575,3 +575,8 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 
 /* пока идёт заставка, сайт под ней не виден (заставка непрозрачная) */
 html.is-loading .hero, html.is-loading .header { visibility: hidden; }
+
+/* экран-хромакей: чистый зелёный (#00FF00), сюда потом наложится сайт или видео */
+.lap__screen { background: #00FF00; border-color: #1a1a1a; }
+.lap__site.chroma { background: #00FF00; color: transparent; }
+.lap__site.chroma img, .lap__site.chroma .lap__title, .lap__site.chroma .lap__line { display: none; }
