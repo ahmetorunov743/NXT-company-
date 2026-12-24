@@ -567,3 +567,7 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .ba__box { transition: transform 1.8s cubic-bezier(.3,.6,.2,1) .2s; }
 .ba.is-open .ba__box { transform: rotateX(52deg) scale(1.35); }
 .ba__lid { backface-visibility: visible; }
+
+/* слабые телефоны (мало памяти или ядер): без мерцания и с меньшей нагрузкой */
+.lite .hero__media { animation: none; }
+.lite .ba.is-open .ba__pair { transition: none; }

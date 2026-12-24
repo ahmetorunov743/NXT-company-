@@ -31,3 +31,12 @@
   .holiday--garland .xm-bulb, .holiday--garland .xm-halo { animation: none; }
   .holiday--garland .xm-wire, .holiday--garland .xm-hang { animation: none; opacity: 1; }
 }
+
+/* снег: лёгкие точки, падают медленно; только transform и opacity */
+.holiday--snow .hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background-image: radial-gradient(2px 2px at 20% 30%, #fff 60%, transparent 62%), radial-gradient(2px 2px at 70% 60%, #fff 60%, transparent 62%), radial-gradient(3px 3px at 45% 80%, #fff 60%, transparent 62%);
+  background-size: 260px 260px; opacity: .6; animation: xm-snow 12s linear infinite;
+}
+@keyframes xm-snow { from { transform: translateY(-260px); } to { transform: translateY(0); } }
+.lite.holiday--snow .hero::after { animation: none; }

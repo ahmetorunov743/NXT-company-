@@ -109,7 +109,9 @@
   // при возврате создаём его заново, иначе фон становится чёрным/пустым.
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); }, false);
   canvas.addEventListener("webglcontextrestored", () => { init(); resize(SCALE); draw(time()); }, false);
-  const SCALE = window.matchMedia("(max-width: 820px)").matches ? 0.5 : 0.65;
+  const weak = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  if (weak) document.documentElement.classList.add("lite");
+  const SCALE = weak ? 0.38 : (window.matchMedia("(max-width: 820px)").matches ? 0.5 : 0.65);
   function resize(scale) {
     const w = Math.max(1, Math.round(canvas.clientWidth * scale));
     const h = Math.max(1, Math.round(canvas.clientHeight * scale));

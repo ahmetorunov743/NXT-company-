@@ -55,6 +55,10 @@
     el("stop", { offset: "0%", "stop-color": "#fffaf0" }, rg);
     el("stop", { offset: "55%", "stop-color": "#f4dfae" }, rg);
     el("stop", { offset: "100%", "stop-color": "#c99a4e" }, rg);
+    const rr = el("radialGradient", { id: "xm-bulb-red", cx: "40%", cy: "35%", r: "65%" }, defs);
+    el("stop", { offset: "0%", "stop-color": "#ffd0c8" }, rr); el("stop", { offset: "55%", "stop-color": "#e5483c" }, rr); el("stop", { offset: "100%", "stop-color": "#8a1a14" }, rr);
+    const rb = el("radialGradient", { id: "xm-bulb-blue", cx: "40%", cy: "35%", r: "65%" }, defs);
+    el("stop", { offset: "0%", "stop-color": "#d4e6ff" }, rb); el("stop", { offset: "55%", "stop-color": "#3a7bd5" }, rb); el("stop", { offset: "100%", "stop-color": "#143a7a" }, rb);
     const gl = el("radialGradient", { id: "xm-glow" }, defs);
     el("stop", { offset: "0%", "stop-color": "#ffe9b8", "stop-opacity": ".55" }, gl);
     el("stop", { offset: "100%", "stop-color": "#ffe9b8", "stop-opacity": "0" }, gl);
@@ -86,6 +90,7 @@
         // внешняя группа — появление (спуск), внутренняя — мерцание: они не конфликтуют
         const hang = el("g", { class: "xm-hang", style: `--k:${idx}` }, bulbs);
         const g = el("g", { class: "xm-bulb", style: `--t:${dur};--d:${delay}` }, hang);
+        const colour = ["url(#xm-bulb)", "url(#xm-bulb-red)", "url(#xm-bulb-blue)"][idx % 3];
         // шнур от провода к цоколю
         el("line", { x1: p.x, y1: p.y, x2: p.x, y2: by - r - r * 0.62, stroke: "#8a6a3a", "stroke-width": "0.8", "stroke-opacity": ".8" }, g);
         // цоколь
@@ -93,7 +98,7 @@
         // ореол
         el("circle", { cx: p.x, cy: by, r: r * 3.2, fill: "url(#xm-glow)", class: "xm-halo" }, g);
         // стеклянная колба
-        el("circle", { cx: p.x, cy: by, r: r, fill: "url(#xm-bulb)", stroke: "#8a6a3a", "stroke-opacity": ".55", "stroke-width": "0.6" }, g);
+        el("circle", { cx: p.x, cy: by, r: r, fill: colour, stroke: "#8a6a3a", "stroke-opacity": ".55", "stroke-width": "0.6" }, g);
         // блик
         el("ellipse", { cx: p.x - r * 0.35, cy: by - r * 0.35, rx: r * 0.18, ry: r * 0.12, fill: "#ffffff", "fill-opacity": ".85" }, g);
       }

@@ -46,6 +46,7 @@ window.NXT_DB = {
       // гирлянда включается из админки и сама выключается после 14 января 2027
       const until = new Date("2027-01-15T00:00:00");
       if (h.garland && new Date() < until) document.documentElement.classList.add("holiday--garland");
+      if (h.snow && new Date() < until) document.documentElement.classList.add("holiday--snow");
     } catch (e) {}
   }
 
