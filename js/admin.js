@@ -199,7 +199,8 @@
 
   /* ---------- праздники ---------- */
   async function loadHoliday() {
-    const [h] = await api("/rest/v1/nxt_holiday?id=eq.1&select=*");
+    const [h] = (await api("/rest/v1/nxt_holiday?id=eq.1&select=*")) || [];
+    if (!h) return;
     $("#h-active").checked = h.active;
     $("#h-name").value = h.name;
     $("#h-garland").checked = h.garland;
