@@ -448,7 +448,14 @@
       if (reduce) { setTimeout(finish, 200); return; }
       root.classList.add("intro-card");
       intro.addEventListener("click", finish);
-      setTimeout(finish, (window.NXT_CFG?.intro_ms?.done) || 3300);
+      const vid = document.getElementById("intro-video");
+      if (vid) {
+        vid.muted = true;
+        vid.addEventListener("ended", finish);
+        vid.addEventListener("error", finish);
+        const p = vid.play(); if (p && p.catch) p.catch(finish);
+      }
+      setTimeout(finish, (window.NXT_CFG?.intro_ms?.done) || 4200);   // запасной выход, если видео не доиграло
       return;
     }
     if (!intro || !box || reduce || !box.animate) { setTimeout(finish, 200); return; }
