@@ -285,6 +285,8 @@
 
   /* ---------- Блок «До и после»: пары фото ---------- */
   function renderBeforeAfter() {
+    window.NXT_OPEN_CASE = openCase;   // полку «До и после» рисует js/ba-strip.js
+    return;
     const g = document.getElementById("ba-grid");
     if (!g || !window.NXT_CASES) return;
     g.textContent = "";
