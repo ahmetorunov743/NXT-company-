@@ -474,3 +474,8 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 /* пары «До и после»: без анимаций; на компьютере клик открывает окно с подробностями, на телефоне нет */
 .ba__pair { cursor: default; }
 @media (hover: hover) and (min-width: 821px) { .ba__pair { cursor: pointer; } }
+
+/* «До и после»: пара плавно вырастает из маленькой при появлении на экране, один раз */
+.ba__pair { opacity: 0; transform: scale(.6); }
+.ba__pair.is-in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * .06s); }
+@media (prefers-reduced-motion: reduce) { .ba__pair { opacity: 1; transform: none; } }

@@ -299,9 +299,22 @@
       a.querySelector(".ba__t").textContent = L(c.title);
       // окно с подробностями — только на компьютере (на телефоне фото и так крупные)
       a.addEventListener("click", () => { if (window.matchMedia("(hover: hover) and (min-width: 821px)").matches) openCase(c); });
+      a.style.setProperty("--i", String(g.children.length));
       g.appendChild(a);
     });
   }
+
+  // пары «До и после» вырастают один раз, когда появляются на экране
+  (function watchPairs() {
+    const pairs = () => document.querySelectorAll(".ba__pair:not(.is-in)");
+    if (!("IntersectionObserver" in window)) { pairs().forEach(p => p.classList.add("is-in")); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { threshold: 0.25 });
+    const scan = () => pairs().forEach(p => io.observe(p));
+    scan();
+    new MutationObserver(scan).observe(document.getElementById("ba-grid") || document.body, { childList: true, subtree: true });
+  })();
 
   /* окно «до / после» */
   function openCase(c) {
