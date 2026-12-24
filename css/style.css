@@ -326,23 +326,6 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .works__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 
 /* дорога и фура */
-.road { position: relative; height: 96px; margin: 26px 0 6px; overflow: hidden; }
-.road::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #111; border-top: 2px dashed rgba(255,255,255,.25); }
-.truck { position: absolute; bottom: 14px; left: 0; width: 180px; height: 80px; transform: translateX(-260px); opacity: 0; }
-.works.is-run .truck { animation: drive 1.7s cubic-bezier(.45, 0, .3, 1) .2s forwards; }
-@keyframes drive {
-  0%   { transform: translateX(-260px); opacity: 1; }
-  100% { transform: translateX(calc(100vw + 60px)); opacity: 1; }
-}
-.dust { position: absolute; bottom: 20px; left: 0; width: 46px; height: 26px; border-radius: 50%; background: radial-gradient(circle, rgba(220,200,180,.55), transparent 70%); opacity: 0; }
-.works.is-run .dust { animation: puff 1.7s ease-out .2s forwards; }
-.works.is-run .dust.d2 { animation-delay: .5s; }
-.works.is-run .dust.d3 { animation-delay: .9s; }
-@keyframes puff {
-  0%   { transform: translateX(-30px) scale(.4); opacity: 0; }
-  20%  { opacity: .9; }
-  100% { transform: translateX(calc(100vw * .6)) scale(2.2); opacity: 0; }
-}
 
 /* рулетки */
 .rollers { display: grid; gap: 34px; margin-top: 10px; }
