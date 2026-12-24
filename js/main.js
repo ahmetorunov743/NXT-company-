@@ -454,12 +454,10 @@
         if (reduce || (cfg.intro && cfg.intro.enabled === false)) { finish(); return; }
         root.classList.add("intro-card");
         intro.addEventListener("click", finish);
-        // компьютер: ноутбук открывается и камера входит в экран; телефон: видео
-        if (window.matchMedia("(min-width: 821px)").matches) {
-          root.classList.add("intro-desk");
-          setTimeout(finish, 3600);
-          return;
-        }
+        // одна заставка на всех устройствах: ноутбук открывается и камера входит в экран
+        root.classList.add("intro-desk");
+        setTimeout(finish, 3600);
+        return;
         const vid = document.getElementById("intro-video");
         if (vid) {
           if (cfg.intro && cfg.intro.video_url) { vid.src = cfg.intro.video_url; vid.load(); }   // своё видео из админки
