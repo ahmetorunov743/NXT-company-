@@ -566,4 +566,4 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .ba.is-open .ba__lid--r { transform: rotateY(110deg); box-shadow: none; }
 .ba__box { transition: transform 1.8s cubic-bezier(.3,.6,.2,1) .2s; }
 .ba.is-open .ba__box { transform: rotateX(52deg) scale(1.35); }
-.ba__lid { backface-visibility: hidden; }
+.ba__lid { backface-visibility: visible; }
