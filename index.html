@@ -107,7 +107,18 @@
         </div>
         <a class="btn btn--gold js-wa" href="#" target="_blank" rel="noopener" data-t="works.cta"></a>
       </div>
-      <div class="rollers" id="rollers"></div>
+      <div class="wsh" id="wshelf" hidden aria-label="Работы">
+        <div class="wsh__shelf"><div class="wsh__floor" aria-hidden="true"></div><div class="wsh__stage" id="wsh-stage"></div></div>
+        <button class="wsh__play" id="wsh-play" type="button" aria-label="Open"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z" fill="currentColor"/></svg></button>
+        <div class="wsh__cap">
+          <span class="wsh__ln wsh__capt"><span id="wsh-t"></span></span>
+          <span class="wsh__ln wsh__caps lbl"><span id="wsh-s"></span></span>
+          <span class="wsh__rule"></span>
+          <span class="wsh__ln wsh__capn"><span id="wsh-n"></span></span>
+        </div>
+        <button class="wsh__arrow l" id="wsh-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <button class="wsh__arrow r" id="wsh-next" type="button" aria-label="Next"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </div>
       <div class="works__foot">
         <p class="services__hint" data-t="works.hint"></p>
         <a class="btn btn--ghost" href="gallery.html" data-t="works.more"></a>
@@ -144,5 +155,6 @@
   <script src="js/holiday.js?v=0.0.27"></script>
   <script src="js/bg.js?v=0.0.27"></script>
   <script src="js/main.js?v=0.0.27"></script>
+  <script src="js/shelf.js?v=1"></script>
 </body>
 </html>
