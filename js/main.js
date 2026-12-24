@@ -99,11 +99,11 @@
     document.querySelectorAll(".js-rating").forEach(el => (el.textContent = C.rating));
     document.querySelectorAll(".js-version").forEach(el => (el.textContent = "v" + C.version));
     document.querySelectorAll(".js-year").forEach(el => (el.textContent = new Date().getFullYear()));
-    document.querySelectorAll(".js-wa").forEach(a => (a.href = "https://wa.me/" + C.whatsapp));
-    document.querySelectorAll(".js-ig").forEach(a => (a.href = "https://instagram.com/" + C.instagram));
-    document.querySelectorAll(".js-phone-link, a[data-kind=call]").forEach(a => (a.href = "tel:+" + C.phone.replace(/[^\d]/g, "")));
+    document.querySelectorAll(".js-wa:not([data-custom])").forEach(a => (a.href = "https://wa.me/" + C.whatsapp));
+    document.querySelectorAll(".js-ig:not([data-custom])").forEach(a => (a.href = "https://instagram.com/" + C.instagram));
+    document.querySelectorAll(".js-phone-link:not([data-custom]), a[data-kind=call]:not([data-custom])").forEach(a => (a.href = "tel:+" + C.phone.replace(/[^\d]/g, "")));
     document.querySelectorAll("a[data-kind=call]").forEach(a => (a.textContent = C.phone));
-    document.querySelectorAll("a[data-kind=email]").forEach(a => { if (C.email) { a.href = "mailto:" + C.email; a.textContent = C.email; } else a.hidden = true; });
+    document.querySelectorAll("a[data-kind=email]:not([data-custom])").forEach(a => { if (C.email) { a.href = "mailto:" + C.email; a.textContent = C.email; } else a.hidden = true; });
     const hint = document.getElementById("services-hint");
     if (hint) hint.textContent = t(touch ? "services.hintTouch" : "services.hint");
   }

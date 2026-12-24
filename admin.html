@@ -63,6 +63,7 @@
         <button class="nav" data-tab="ba" type="button">До и после</button>
         <button class="nav" data-tab="holiday" type="button">Праздники</button>
         <button class="nav" data-tab="header" type="button">Шапка</button>
+        <button class="nav" data-tab="footer" type="button">Подвал</button>
         <button class="nav" data-tab="stats" type="button">Статистика</button>
       </nav>
 
@@ -177,8 +178,18 @@
         </section>
 
         <!-- СТАТИСТИКА: нажатия на контакты, по одному на посетителя в день -->
+        <section class="tab" id="tab-footer">
+          <div class="head"><h2>Подвал</h2><span class="msg">контакты внизу сайта</span></div>
+          <form id="f-footer" class="box">
+            <label>Телефоны (через запятую)<input id="ft-phones" placeholder="+971 55 820 8753, +971 50 000 0000"></label>
+            <label>WhatsApp, номера без плюса (через запятую)<input id="ft-wa" placeholder="971558208753"></label>
+            <label>Instagram (через запятую)<input id="ft-ig" placeholder="nxt_company_uae"></label>
+            <label>E-mail (через запятую)<input id="ft-mail" placeholder="info@example.com"></label>
+            <div class="row-end"><button class="btn btn-primary" type="submit">Сохранить</button><span id="ft-msg" class="msg"></span></div>
+          </form>
+        </section>
         <section class="tab" id="tab-stats">
-          <div class="head"><h2>Статистика</h2><span class="msg">за последние 30 дней</span></div>
+          <div class="head"><h2>Статистика</h2><span class="msg"><select id="st-period"><option value="1">за 1 день</option><option value="7">за 7 дней</option><option value="30" selected>за 30 дней</option></select></span></div>
           <div class="table" id="stats-table"></div>
           <p class="msg">Считается один раз в день с одного браузера. Посетитель с другого телефона засчитывается как новый.</p>
         </section>

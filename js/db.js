@@ -82,6 +82,20 @@ window.NXT_DB = {
       if (!window.NXT_TEXT[lg]) window.NXT_TEXT[lg] = {};
       Object.entries(dict || {}).forEach(([k, v]) => { if (v) window.NXT_TEXT[lg][k] = v; });
     });
+    // подвал: контакты из админки (несколько телефонов, WhatsApp, Instagram, e-mail)
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const ft = cfg.footer;
+    const renderFooter = () => {
+      const nav = document.querySelector(".footer__contacts");
+      if (!nav) return;
+      const items = [];
+      (ft.phones || []).forEach(p => items.push(`<a class="js-track" data-custom="1" data-kind="call" href="tel:+${esc(p.replace(/\D/g, ""))}">${esc(p)}</a>`));
+      (ft.whatsapp || []).forEach(n => items.push(`<a class="js-track" data-custom="1" data-kind="whatsapp" href="https://wa.me/${esc(n.replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp ${esc(n)}</a>`));
+      (ft.instagram || []).forEach(h => { const u = h.replace(/^@/, ""); items.push(`<a class="js-track" data-custom="1" data-kind="instagram" href="https://instagram.com/${encodeURIComponent(u)}" target="_blank" rel="noopener">Instagram @${esc(u)}</a>`); });
+      (ft.emails || []).forEach(m => items.push(`<a class="js-track" data-custom="1" data-kind="email" href="mailto:${encodeURI(m)}">${esc(m)}</a>`));
+      if (items.length) nav.innerHTML = items.join("");
+    };
+    if (ft) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderFooter); else renderFooter(); }
     document.addEventListener("DOMContentLoaded", () => {
       const bar = document.querySelector(".lang");
       const en = document.querySelector('.lang__btn[data-lang="en"]');

@@ -217,7 +217,8 @@
 
   /* ---------- статистика нажатий: числа и график по дням ---------- */
   async function loadStats() {
-    const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    const days = +($("#st-period") ? $("#st-period").value : 30) || 30;
+    const since = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
     const rows = await api("/rest/v1/nxt_events?select=kind,visitor,day&day=gte." + since);
     const names = { call: "Позвонить", whatsapp: "WhatsApp", instagram: "Instagram", email: "E-mail" };
     const box = $("#stats-table");
@@ -235,21 +236,21 @@
       box.appendChild(row);
     });
     // график: по дням, звонки и все нажатия
-    const days = [];
-    for (let i = 29; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
-    const callBy = Object.fromEntries(days.map(d => [d, 0]));
-    const allBy = Object.fromEntries(days.map(d => [d, 0]));
+    const series = [];
+    for (let i = days - 1; i >= 0; i--) series.push(new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
+    const callBy = Object.fromEntries(series.map(d => [d, 0]));
+    const allBy = Object.fromEntries(series.map(d => [d, 0]));
     rows.forEach(r => { if (r.day in allBy) { allBy[r.day]++; if (r.kind === "call") callBy[r.day]++; } });
-    const max = Math.max(1, ...days.map(d => allBy[d]));
-    const W = 720, H = 180, pad = 24, bw = (W - pad * 2) / days.length;
+    const max = Math.max(1, ...series.map(d => allBy[d]));
+    const W = 720, H = 180, pad = 24, bw = (W - pad * 2) / series.length;
     let svg = `<svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img" aria-label="Нажатия по дням">`;
-    days.forEach((d, i) => {
+    series.forEach((d, i) => {
       const x = pad + i * bw;
       const hAll = (allBy[d] / max) * H, hCall = (callBy[d] / max) * H;
       svg += `<rect x="${x + 2}" y="${H - hAll}" width="${bw - 4}" height="${hAll}" fill="#3a2d22"/>`;
       svg += `<rect x="${x + 2}" y="${H - hCall}" width="${bw - 4}" height="${hCall}" fill="#CD853F"/>`;
     });
-    [0, 7, 14, 21, 29].forEach(i => { svg += `<text x="${pad + i * bw}" y="${H + 20}" font-size="11" fill="#8b949e">${days[i].slice(5)}</text>`; });
+    [0, Math.floor((series.length - 1) / 2), series.length - 1].forEach(i => { svg += `<text x="${pad + i * bw}" y="${H + 20}" font-size="11" fill="#8b949e">${series[i].slice(5)}</text>`; });
     svg += `</svg>`;
     let chart = document.getElementById("stats-chart");
     if (!chart) { chart = document.createElement("div"); chart.id = "stats-chart"; chart.className = "box"; box.parentElement.insertBefore(chart, box.nextSibling); }
@@ -268,6 +269,22 @@
     });
   }
   function copyTr() { return JSON.parse(JSON.stringify(D.tr || {})); }
+
+  /* ---------- подвал: контакты ---------- */
+  function splitList(v) { return v.split(",").map(s => s.trim()).filter(Boolean); }
+  function loadFooter() {
+    const f = D.footer || {};
+    $("#ft-phones").value = (f.phones || []).join(", ");
+    $("#ft-wa").value = (f.whatsapp || []).join(", ");
+    $("#ft-ig").value = (f.instagram || []).join(", ");
+    $("#ft-mail").value = (f.emails || []).join(", ");
+  }
+  $("#f-footer").addEventListener("submit", async e => {
+    e.preventDefault();
+    await saveData({ footer: { phones: splitList($("#ft-phones").value), whatsapp: splitList($("#ft-wa").value).map(s => s.replace(/\D/g, "")), instagram: splitList($("#ft-ig").value), emails: splitList($("#ft-mail").value) } });
+    $("#ft-msg").textContent = "Сохранено";
+  });
+  $("#st-period").addEventListener("change", () => loadStats());
 
   /* ---------- блоки сайта: шапка, главный экран, услуги (хранятся в nxt_settings.data) ---------- */
   let D = {};
@@ -432,7 +449,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadStats(); loadData().then(() => { renderServiceEditors(); loadLangs(); });
+    loadWorks(); loadHoliday(); loadStats(); loadData().then(() => { renderServiceEditors(); loadLangs(); loadFooter(); });
   }
   start();
 })();
