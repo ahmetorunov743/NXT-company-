@@ -230,15 +230,19 @@
   /* ---------- Шапка: светлая/тёмная в зависимости от блока ---------- */
   function bindHeader() {
     const header = document.querySelector(".header");
-    const light = document.querySelectorAll("[data-header='dark']");
-    if (!("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => {
-        // шапка тёмная только пока под ней светлый блок услуг
-        header.classList.toggle("on-light", e.isIntersecting);
+    if (!header) return;
+    // шапка тёмная, когда под ней светлый блок (data-header="dark"); проверяем при каждой прокрутке
+    const check = () => {
+      const y = 60;
+      const on = [...document.querySelectorAll("[data-header='dark']")].some(el => {
+        const r = el.getBoundingClientRect();
+        return r.top <= y && r.bottom > y;
       });
-    }, { rootMargin: "-40px 0px -90% 0px" });
-    light.forEach(el => io.observe(el));
+      header.classList.toggle("on-light", on);
+    };
+    addEventListener("scroll", check, { passive: true });
+    addEventListener("resize", check);
+    check();
   }
 
 
@@ -450,6 +454,12 @@
         if (reduce || (cfg.intro && cfg.intro.enabled === false)) { finish(); return; }
         root.classList.add("intro-card");
         intro.addEventListener("click", finish);
+        // компьютер: ноутбук открывается и камера входит в экран; телефон: видео
+        if (window.matchMedia("(min-width: 821px)").matches) {
+          root.classList.add("intro-desk");
+          setTimeout(finish, 3600);
+          return;
+        }
         const vid = document.getElementById("intro-video");
         if (vid) {
           if (cfg.intro && cfg.intro.video_url) { vid.src = cfg.intro.video_url; vid.load(); }   // своё видео из админки
@@ -460,6 +470,8 @@
         }
         setTimeout(finish, 6000);   // запасной выход
       };
+      // запасной выход сразу: если база молчит, сайт всё равно открывается
+      setTimeout(finish, 6000);
       if (window.NXT_READY) window.NXT_READY.then(go); else go();
       return;
     }

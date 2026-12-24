@@ -19,7 +19,7 @@
       el.type = "button"; el.className = "bas__card";
       const title = (c.title && (c.title[lang()] || c.title.en)) || "";
       el.innerHTML = `<span class="bas__half">${c.before ? `<img src="${esc(c.before)}" alt="">` : ""}<i>BEFORE</i></span><span class="bas__half">${c.after ? `<img src="${esc(c.after)}" alt="">` : ""}<i>AFTER</i></span><span class="bas__t">${esc(title)}</span>`;
-      el.addEventListener("click", () => { if (!moved && window.matchMedia("(hover: hover) and (min-width: 821px)").matches && window.NXT_OPEN_CASE) window.NXT_OPEN_CASE(c); });
+      el.addEventListener("click", () => { if (!moved && window.NXT_OPEN_CASE) window.NXT_OPEN_CASE(c); });
       grid.appendChild(el);
       return { el, c };
     });
@@ -27,7 +27,7 @@
   }
   function measure() {
     W = grid.clientWidth || innerWidth;
-    pitch = Math.min(200, Math.max(120, W * 0.16));
+    pitch = Math.min(260, Math.max(120, W * 0.2));
     L = Math.max(1, items.length) * pitch;
   }
   function frame(now) {
@@ -39,8 +39,9 @@
     items.forEach((it, i) => {
       let t = ((i * pitch - offset) % L + L) % L; if (t > L / 2) t -= L;   // позиция от центра
       const d = Math.min(1, Math.abs(t) / half);
-      const cw = Math.min(170, W * 0.13) * (1 - 0.05 * d);
-      const ch = Math.min(H * 0.92, 240 + 90 * Math.pow(d, 2.6));
+      const k = W > 820 ? 1.7 : 1;   // на компьютере карточки крупнее
+      const cw = Math.min(170, W * 0.13) * k * (1 - 0.05 * d);
+      const ch = Math.min(H * 0.92, (240 + 90 * Math.pow(d, 2.6)) * k);
       const y = H / 2 - 12 * d * d - ch / 2;
       const rot = Math.sign(t) * d * 18;
       it.el.style.width = cw + "px"; it.el.style.height = ch + "px";

@@ -592,3 +592,18 @@ html.is-loading .hero, html.is-loading .header { visibility: hidden; }
 .ba.theme-dark .eyebrow { color: #e0b27a; }
 .ba.theme-dark .services__title { color: var(--ivory); }
 .ba.theme-dark .services__hint { color: var(--ivory-soft); }
+
+/* заставка: на компьютере — ноутбук (горизонтально), на телефоне — видео */
+.lap { display: none; }
+html.intro-desk .lap { display: block; }
+html.intro-desk #intro-video { display: none; }
+html.intro-desk .intro__stage .lap { width: min(56vw, 760px); height: min(52vh, 420px); }
+/* логотип на светлом фоне — чёрный */
+.header.on-light .header__logo img { filter: brightness(0); }
+/* пустые места на компьютере: блоки на всю высоту, содержимое по центру */
+@media (min-width: 821px) {
+  .works, .ba { min-height: 100vh; min-height: 100svh; }
+  .works { display: flex; flex-direction: column; justify-content: center; }
+  .ba__grid.bas { height: 74vh; }
+  .wsh { height: calc(var(--wH, 300px) + 260px); }
+}
