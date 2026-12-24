@@ -551,9 +551,17 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 @media (prefers-reduced-motion: reduce) { .bas__card { transition: none; } }
 
 /* заставка: ноутбук на камне открывается, наш сайт выходит с экрана, камера входит в него (плоская проекция) */
-.intro__stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.intro__stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(60% 45% at 50% 30%, rgba(160,205,120,.22), transparent 70%),
+    radial-gradient(120% 80% at 50% 100%, #1d3a16, #0c1a09 70%),
+    linear-gradient(#2c4a25, #0b1507); }
 .lap { position: relative; width: min(60vw, 560px); height: min(50vh, 340px); animation: lap-in 1.1s ease-out forwards, lap-enter 1s cubic-bezier(.7,0,.2,1) 2.3s forwards; }
-.lap__stone { position: absolute; left: -10%; right: -10%; bottom: -12%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, #7a6f62, #3d372f 70%, #1d1914); }
+.lap__stone { position: absolute; left: -14%; right: -14%; bottom: -14%; height: 40%; border-radius: 50%;
+  background:
+    radial-gradient(60% 55% at 45% 35%, #7fbf4a 0 30%, rgba(90,150,50,0) 62%),
+    radial-gradient(closest-side, #4f7a33, #2c4a22 75%, #15260f);
+  box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 -18px 30px rgba(0,0,0,.35); }
 .lap__base { position: absolute; left: 0; right: 0; bottom: 14%; height: 8%; border-radius: 6px 6px 12px 12px; background: linear-gradient(#c3c0ba, #8a867f); }
 .lap__lid { position: absolute; left: 0; right: 0; bottom: 22%; height: 72%; transform-origin: 50% 100%; transform: scaleY(.04); animation: lid-open 1s cubic-bezier(.3,.7,.2,1) .3s forwards; }
 .lap__screen { position: absolute; inset: 0; border-radius: 10px; background: #0b0a09; border: 6px solid #2a2724; padding: 6%; display: grid; place-items: center; overflow: hidden; }
