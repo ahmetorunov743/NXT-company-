@@ -117,3 +117,30 @@ input[type=color] { height:36px; padding:2px; width:80px; }
 .sect + .box { margin-top: 8px; }
 
 .logo-prev { height: 40px; width: auto; margin-top: 6px; background: #0b0305; padding: 6px; }
+
+/* ===== Стиль как у motionsites: тёмные скруглённые карточки, светлые кнопки-таблетки ===== */
+:root { --bg:#0b0b0c; --panel:#1b1b1d; --line:rgba(255,255,255,.08); --ink:#f4f4f5; --muted:#9a9aa0; --green:#f4f4f5; --blue:#8ab4ff; --red:#ff6b6b; }
+body { background:var(--bg); }
+.topbar { background:transparent; border-bottom:0; padding:14px 20px; }
+.brand { font-size:17px; }
+.brand b { color:var(--muted); }
+.side { background:transparent; border-right:0; padding:8px 12px; gap:6px; }
+.nav { border-radius:999px; padding:8px 16px; color:var(--muted); }
+.nav:hover { background:rgba(255,255,255,.06); color:var(--ink); }
+.nav.is-on { background:#f4f4f5; color:#0b0b0c; font-weight:600; box-shadow:none; }
+.content { padding:20px 28px 40px; }
+.box, .card-box, .modal__box { background:var(--panel); border:1px solid var(--line); border-radius:24px; }
+.box { padding:22px; }
+.table { border:1px solid var(--line); border-radius:22px; background:var(--panel); }
+.trow { border-top:1px solid var(--line); background:transparent; }
+.trow img { border-radius:14px; }
+.btn { border-radius:999px; padding:8px 18px; background:rgba(255,255,255,.08); border-color:transparent; color:var(--ink); }
+.btn:hover { background:rgba(255,255,255,.14); }
+.btn-primary { background:#f4f4f5; color:#0b0b0c; border-color:transparent; }
+.btn-primary:hover { background:#ffffff; }
+.btn-ghost { background:none; }
+input[type=text], input:not([type]), input[type=email], input[type=password], select, textarea { background:#0f0f10; border:1px solid var(--line); border-radius:14px; }
+.tag { border-radius:999px; border-color:var(--line); }
+.drop { border-radius:20px; border-color:rgba(255,255,255,.14); }
+.lt.is-on { border-bottom-color:#f4f4f5; }
+.msg { color:var(--muted); }
