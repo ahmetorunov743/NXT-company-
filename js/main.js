@@ -331,28 +331,6 @@
   }
 
   /* коробка «До и после»: крышка открывается, фото вылетают по очереди */
-  function bindBox() {
-    const sec = document.getElementById("before-after");
-    if (!sec) return;
-    const open = () => {
-      placeFrom(); sec.classList.add("is-open");
-      setTimeout(() => sec.classList.add("settled"), 3600);   // после выхода — обычная прокрутка сетки
-    };
-    // фото вылетают из центра коробки: считаем расстояние от коробки до сетки
-    const placeFrom = () => {
-      const box = sec.querySelector(".ba__box"), grid = document.getElementById("ba-grid");
-      if (!box || !grid) return;
-      const r = box.getBoundingClientRect(), g = grid.getBoundingClientRect();
-      const d = (r.top + r.height / 2) - g.top;          // от центра коробки до начала сетки
-      grid.style.setProperty("--from", d.toFixed(0) + "px");
-    };
-    window.addEventListener("resize", placeFrom);
-    if (!("IntersectionObserver" in window)) return open();
-    const io = new IntersectionObserver(es => {
-      if (es[0].isIntersecting) { open(); io.disconnect(); }
-    }, { threshold: 0.4 });
-    io.observe(sec);
-  }
 
   /* фура выезжает, когда блок работ появился на экране */
   function bindTruck() {
@@ -514,7 +492,6 @@
   document.addEventListener("nxt-data", () => { renderStatic(); renderServices(); renderWorks(); renderBeforeAfter(); });
   bindLightbox();
   bindTruck();
-  bindBox();
   bindTitleMove();
   try { runIntro(); }
   catch (e) {  // что бы ни случилось — показываем сайт
