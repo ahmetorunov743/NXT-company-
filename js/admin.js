@@ -256,6 +256,19 @@
     chart.innerHTML = `<div class="msg">Золотым — «Позвонить», тёмным — все нажатия. Максимум в день: ${max}.</div>` + svg;
   }
 
+  /* ---------- автоперевод с русского на включённые языки (через функцию translate) ---------- */
+  const DEEPL_CODE = { en: "EN-US", ar: "AR", hi: "HI", it: "IT", de: "DE", tr: "TR" };
+  async function translateInto(tr, key, ruText) {
+    const targets = (D.langs || []).filter(l => DEEPL_CODE[l]).map(l => DEEPL_CODE[l]);
+    if (!ruText || !targets.length) return;
+    const res = await api("/functions/v1/translate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: ruText, targets }) });
+    const out = (res && res.result) || {};
+    Object.entries(DEEPL_CODE).forEach(([lg, code]) => {
+      if (out[code]) { tr[lg] = Object.assign({}, tr[lg] || {}, { [key]: out[code] }); }
+    });
+  }
+  function copyTr() { return JSON.parse(JSON.stringify(D.tr || {})); }
+
   /* ---------- блоки сайта: шапка, главный экран, услуги (хранятся в nxt_settings.data) ---------- */
   let D = {};
   async function loadData() {
@@ -322,7 +335,12 @@
           const v = common && !["step", "letter"].includes(k) ? intro.common_value : ms($(id).value);
           if (v !== undefined) intro[k] = v; else delete intro[k];
         });
+      const tr = copyTr();
+      await translateInto(tr, "brand.name", $("#hr-title-ru").value.trim());
+      await translateInto(tr, "brand.sub", $("#hr-sub-ru").value.trim());
+      await translateInto(tr, "hero.small", $("#hr-small-ru").value.trim());
       await saveData({
+        tr,
         hero: Object.assign({}, D.hero || {}, {
           size: +$("#hr-size").value, bar_w: +$("#hr-bar-w").value, bar_h: +$("#hr-bar-h").value,
           bar_color: $("#hr-bar-c").value, bar_fade: $("#hr-bar-fade").checked,
@@ -339,7 +357,9 @@
   });
   $("#f-services").addEventListener("submit", async e => {
     e.preventDefault();
-    await saveData({ services: Object.assign({}, D.services || {}, { title_ru: $("#sv-title-ru").value.trim(), title_en: $("#sv-title-en").value.trim() }) });
+    const tr = copyTr();
+    await translateInto(tr, "services.title", $("#sv-title-ru").value.trim());
+    await saveData({ tr, services: Object.assign({}, D.services || {}, { title_ru: $("#sv-title-ru").value.trim(), title_en: $("#sv-title-en").value.trim() }) });
     $("#f-services-msg").textContent = "Сохранено";
   });
 

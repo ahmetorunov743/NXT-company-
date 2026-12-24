@@ -73,9 +73,23 @@ window.NXT_DB = {
       window.NXT_TEXT.en["brand.sub"] = hr.sub_en || window.NXT_TEXT.en["brand.sub"];
     }
     // языки: переключатель показывает только включённые и уже переведённые (ru, en)
-    const enabled = (cfg.langs || ["ru", "en"]).filter(l => l === "ru" || l === "en");
+    // языки из админки: только одобренные; по умолчанию English
+    const APPROVED = { ru: "RU", en: "EN", ar: "AR", hi: "HI", it: "IT", de: "DE", tr: "TR" };
+    const enabled = (cfg.langs || ["ru", "en"]).filter(l => APPROVED[l]);
+    window.NXT_LANGS = enabled;
+    // переводы, которые сделала админка (ключ → текст), подкладываем в словарь языка
+    Object.entries(cfg.tr || {}).forEach(([lg, dict]) => {
+      if (!window.NXT_TEXT[lg]) window.NXT_TEXT[lg] = {};
+      Object.entries(dict || {}).forEach(([k, v]) => { if (v) window.NXT_TEXT[lg][k] = v; });
+    });
     document.addEventListener("DOMContentLoaded", () => {
+      const bar = document.querySelector(".lang");
+      const en = document.querySelector('.lang__btn[data-lang="en"]');
       document.querySelectorAll(".lang__btn").forEach(b => { b.hidden = !enabled.includes(b.dataset.lang); });
+      if (bar && en) enabled.filter(l => !document.querySelector('.lang__btn[data-lang="' + l + '"]')).forEach(l => {
+        const b = en.cloneNode(true); b.dataset.lang = l; b.textContent = APPROVED[l]; b.hidden = false; b.setAttribute("aria-pressed", "false");
+        bar.appendChild(b);
+      });
     });
     if (hr.text_color) st.setProperty("--hero-text", hr.text_color);
     if (hr.bg_color) st.setProperty("--hero-bg", hr.bg_color);
@@ -103,14 +117,14 @@ window.NXT_DB = {
     document.addEventListener("DOMContentLoaded", () => {
       const small = document.getElementById("hero-small");
       if (small) {
-        const lang = document.documentElement.lang === "ru" ? "ru" : "en";
-        const txt = (lang === "ru" ? hr.small_ru : hr.small_en) || "";
+        const lang = document.documentElement.lang || "en";
+        const txt = ((cfg.tr || {})[lang] || {})["hero.small"] || (lang === "ru" ? hr.small_ru : hr.small_en) || "";
         small.textContent = txt; small.hidden = !txt;
       }
       if (sv.title_ru || sv.title_en) {
-        const lang = document.documentElement.lang === "ru" ? "ru" : "en";
+        const lang = document.documentElement.lang || "en";
         const el = document.querySelector("#services .services__title");
-        const v = lang === "ru" ? sv.title_ru : sv.title_en;
+        const v = ((cfg.tr || {})[lang] || {})["services.title"] || (lang === "ru" ? sv.title_ru : sv.title_en);
         if (el && v) el.textContent = v;
       }
     });

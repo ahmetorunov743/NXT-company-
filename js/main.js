@@ -36,7 +36,7 @@
 
   /* ---------- Язык ---------- */
   let lang = "en";
-  try { if (localStorage.getItem("nxt-lang") === "ru") lang = "ru"; } catch (e) {}
+  try { const s = localStorage.getItem("nxt-lang"); if (s && ["ru", "en", "ar", "hi", "it", "de", "tr"].includes(s)) lang = s; } catch (e) {}
   const t = k => (TXT[lang] && TXT[lang][k]) || TXT.en[k] || k;
   const L = o => (o && (o[lang] || o.en)) || "";
 
@@ -90,6 +90,7 @@
 
   function renderStatic() {
     root.lang = lang;
+    root.dir = lang === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll("[data-t-label]").forEach(el => el.setAttribute("aria-label", t(el.dataset.tLabel)));
     document.querySelectorAll(".lang__btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
@@ -494,7 +495,10 @@
     renderServices();
     renderStatic();  // ссылки WhatsApp в новых панелях
   }
-  document.querySelectorAll(".lang__btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest(".lang__btn");
+    if (b && b.dataset.lang) setLang(b.dataset.lang);
+  });
 
   try {
     renderStatic();
