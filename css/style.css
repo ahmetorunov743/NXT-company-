@@ -96,6 +96,7 @@ h1, h2, h3, p { margin: 0; }
 .hero__loop.is-ready { visibility: visible; }
 .hero__loop { transition: opacity .9s linear; }
 .hero__loop.is-hidden { opacity: 0; transition: none; }
+.hero-custom .hero__bg, .hero-custom .hero__poster, .hero-custom .hero__loop { display: none !important; }   /* свой фон из админки */
 .mode-video .hero__bg, .mode-classic .hero__poster, .mode-classic .hero__shade { display: none; }
 .mode-video .hero__title, .mode-video .hero__tag { text-shadow: none; }   /* читаемость даёт .hero__shade; тень обрезалась по словам */
 .mode-video .intro.is-out { transition-duration: .3s; }
@@ -290,6 +291,7 @@ html.is-loaded .ch > span, html.is-loaded .wd > span { transform: none; transiti
   font-size: 13px; color: #5b4a3a;
 }
 .footer a { color: #3a2a1c; }
+.footer__contacts, .footer__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .footer__version { font-weight: 600; letter-spacing: .14em; color: var(--saddle); }
 
 /* ---------- Планшет / телефон ---------- */
@@ -405,14 +407,14 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .ba {
   height: 100vh; height: 100svh; min-height: 560px;
   padding: calc(var(--header-h) + 16px) var(--pad) 20px;
-  background: #F6F2EA; color: #1c120a;
+  background: #E2D1BA; color: #1c120a;
   display: grid; grid-template-rows: auto 1fr; gap: 18px;
   overflow: hidden;
 }
-.ba .eyebrow { color: #8a5a2b; }
+.ba .eyebrow { color: #6f4219; }
 .ba .services__title { color: #1c120a; font-size: clamp(26px, 3vw, 40px); }
 .ba__head { display: grid; gap: 6px; }
-.ba .services__hint { color: #6b5a4a; text-align: left; padding: 0; }
+.ba .services__hint { color: #54402e; text-align: left; padding: 0; }
 .ba__grid {
   min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; align-content: start;
@@ -580,6 +582,7 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 .bas__card:hover { border-color: #CD853F; }
 .bas__half { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 8px; background: #EFE8DC; }
 .bas__half img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bas__half em { position: absolute; inset: 0; display: grid; place-items: center; font: italic 400 15px/1.3 var(--serif); color: #7a6249; }
 .bas__half i { position: absolute; left: 6px; top: 6px; font: 600 9px/1 var(--sans); letter-spacing: .14em; color: #f6efe4; background: rgba(15,13,12,.6); padding: 3px 5px; border-radius: 3px; font-style: normal; }
 .bas__t { font: 600 12px/1.25 var(--sans); padding: 2px 4px 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 @media (prefers-reduced-motion: reduce) { .bas__card { transition: none; } }

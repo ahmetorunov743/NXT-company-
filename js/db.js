@@ -23,16 +23,18 @@ window.NXT_DB = {
       const rows = await r.json();
       // фото берём только из нашего хранилища: защита, если в базе окажется чужой адрес
       const ok = u => (u && u.startsWith(DB.url + "/storage/v1/object/public/cases/") && !/["'<>\s]/.test(u)) ? u : null;
+      const ids = new Set(rows.map(x => x.id));
       window.NXT_CASES = rows.map(x => ({
         id: x.id,
+        kind: window.NXT_KIND ? window.NXT_KIND(x) : x.kind,
         cat: x.cat,
         before: ok(x.before_url),
         after: ok(x.after_url),
         work: ok(x.work_photo_url),
-        title: { en: x.title_en || "", ru: x.title_ru || x.title_en || "" },
-        text: { en: x.text_en || "", ru: x.text_ru || x.text_en || "" },
-      }));
-    } catch (e) { /* остаёмся на данных из cases.js */ }
+        title: { en: x.title_en || x.title_ru || "", ru: x.title_ru || x.title_en || "" },
+        text: { en: x.text_en || x.text_ru || "", ru: x.text_ru || x.text_en || "" },
+      })).concat((window.NXT_SLOTS || []).filter(c => !ids.has(c.id)));   // незаменённые заглушки — в конце
+    } catch (e) { /* остаёмся на заглушках из cases.js */ }
   }
 
   /* Праздничный режим */
@@ -55,6 +57,13 @@ window.NXT_DB = {
     const st = document.documentElement.style;
     const hd = cfg.header || {}, hr = cfg.hero || {}, sv = cfg.services || {};
     if (!window.NXT_TEXT) window.NXT_TEXT = { en: {}, ru: {} };
+    // переводы, которые сделала админка (ключ → текст), подкладываем в словарь языка
+    Object.entries(cfg.tr || {}).forEach(([lg, dict]) => {
+      if (!window.NXT_TEXT[lg]) window.NXT_TEXT[lg] = {};
+      Object.entries(dict || {}).forEach(([k, v]) => { if (v) window.NXT_TEXT[lg][k] = v; });
+    });
+    // настройки приходят из сети уже после загрузки страницы, поэтому DOMContentLoaded мог пройти
+    const onReady = fn => { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); };
     if (hd.menu_services) { if (hd.menu_services.ru) window.NXT_TEXT.ru["nav.services"] = hd.menu_services.ru; if (hd.menu_services.en) window.NXT_TEXT.en["nav.services"] = hd.menu_services.en; }
     if (hd.menu_contact) { if (hd.menu_contact.ru) window.NXT_TEXT.ru["nav.contact"] = hd.menu_contact.ru; if (hd.menu_contact.en) window.NXT_TEXT.en["nav.contact"] = hd.menu_contact.en; }
     if (hd.logo) document.querySelectorAll(".header__logo img").forEach(i => (i.src = hd.logo));
@@ -72,6 +81,10 @@ window.NXT_DB = {
       window.NXT_TEXT.ru["brand.sub"] = hr.sub_ru || window.NXT_TEXT.ru["brand.sub"];
       window.NXT_TEXT.en["brand.sub"] = hr.sub_en || window.NXT_TEXT.en["brand.sub"];
     }
+    [["hero.small", hr.small_ru, hr.small_en], ["services.title", sv.title_ru, sv.title_en]].forEach(([k, ru, en]) => {
+      if (ru) window.NXT_TEXT.ru[k] = ru;
+      if (en) window.NXT_TEXT.en[k] = en;
+    });
     // языки: переключатель показывает только включённые и уже переведённые (ru, en)
     // фон блоков «Сделанные работы» и «До и после»: светлый по умолчанию, тёмный из админки
     const applyTheme = () => {
@@ -85,11 +98,6 @@ window.NXT_DB = {
     const APPROVED = { ru: "RU", en: "EN", ar: "AR", hi: "HI", it: "IT", de: "DE", tr: "TR" };
     const enabled = (cfg.langs || ["ru", "en"]).filter(l => APPROVED[l]);
     window.NXT_LANGS = enabled;
-    // переводы, которые сделала админка (ключ → текст), подкладываем в словарь языка
-    Object.entries(cfg.tr || {}).forEach(([lg, dict]) => {
-      if (!window.NXT_TEXT[lg]) window.NXT_TEXT[lg] = {};
-      Object.entries(dict || {}).forEach(([k, v]) => { if (v) window.NXT_TEXT[lg][k] = v; });
-    });
     // подвал: контакты из админки (несколько телефонов, WhatsApp, Instagram, e-mail)
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const ft = cfg.footer;
@@ -109,7 +117,7 @@ window.NXT_DB = {
       if (items.length) nav.innerHTML = items.join("");
     };
     if (ft) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderFooter); else renderFooter(); }
-    document.addEventListener("DOMContentLoaded", () => {
+    onReady(() => {
       const bar = document.querySelector(".lang");
       const en = document.querySelector('.lang__btn[data-lang="en"]');
       document.querySelectorAll(".lang__btn").forEach(b => { b.hidden = !enabled.includes(b.dataset.lang); });
@@ -121,14 +129,14 @@ window.NXT_DB = {
     if (hr.text_color) st.setProperty("--hero-text", hr.text_color);
     if (hr.bg_color) st.setProperty("--hero-bg", hr.bg_color);
     const heroBg = () => {
-      const hero = document.querySelector(".hero"), canvas = document.getElementById("bg");
+      const hero = document.querySelector(".hero");
       if (!hero) return;
       if (hr.text_color) hero.style.color = hr.text_color;
       if (hr.bg_type === "color" || (hr.bg_type && hr.bg_type !== "marble" && !hr.bg_url)) {
-        if (canvas) canvas.style.display = "none";
+        document.documentElement.classList.add("hero-custom");
         hero.style.background = hr.bg_color || "#0b0305";
       } else if ((hr.bg_type === "image" || hr.bg_type === "video") && hr.bg_url && /^https:\/\/[^"'<> ]+$/.test(hr.bg_url)) {
-        if (canvas) canvas.style.display = "none";
+        document.documentElement.classList.add("hero-custom");
         let el;
         if (hr.bg_type === "video") {
           el = document.createElement("video"); el.src = hr.bg_url; el.autoplay = true; el.muted = true; el.loop = true; el.playsInline = true;
@@ -139,22 +147,7 @@ window.NXT_DB = {
         hero.insertBefore(el, hero.firstChild);
       }
     };
-    document.addEventListener("DOMContentLoaded", heroBg);
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const small = document.getElementById("hero-small");
-      if (small) {
-        const lang = document.documentElement.lang || "en";
-        const txt = ((cfg.tr || {})[lang] || {})["hero.small"] || (lang === "ru" ? hr.small_ru : hr.small_en) || "";
-        small.textContent = txt; small.hidden = !txt;
-      }
-      if (sv.title_ru || sv.title_en) {
-        const lang = document.documentElement.lang || "en";
-        const el = document.querySelector("#services .services__title");
-        const v = ((cfg.tr || {})[lang] || {})["services.title"] || (lang === "ru" ? sv.title_ru : sv.title_en);
-        if (el && v) el.textContent = v;
-      }
-    });
+    onReady(heroBg);
   }
 
   /* Внешний вид из админки: размеры карточек, цвет, что показывать */
@@ -193,6 +186,8 @@ window.NXT_DB = {
   }
 
   window.NXT_READY = Promise.all([loadCases(), loadHoliday(), (window.NXT_SETTINGS_READY = loadSettings()), loadPages()]).then(() => {
+    const off = (window.NXT_CFG && window.NXT_CFG.slots_off) || [];   // заглушки, удалённые в админке
+    if (window.NXT_CASES) window.NXT_CASES = window.NXT_CASES.filter(c => !(c.slot && off.includes(c.id)));
     document.dispatchEvent(new Event("nxt-data"));
   });
   window.NXT_DB_HDR = hdr;

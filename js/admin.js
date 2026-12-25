@@ -104,8 +104,16 @@
   const ALL_DATA = { rows: [] };
   async function loadWorks() {
     ALL_DATA.rows = await api("/rest/v1/nxt_cases?select=*&order=sort.asc,created_at.desc");
-    renderList("#works-list", ALL_DATA.rows.filter(c => c.work_photo_url || (!c.before_url && c.after_url)), "work");
-    renderList("#ba-list", ALL_DATA.rows.filter(c => c.before_url && c.after_url), "ba");
+    renderList("#works-list", withSlots("work"), "work");
+    renderList("#ba-list", withSlots("ba"), "ba");
+  }
+  /* записи базы и ещё не заменённые заглушки (js/cases.js) — в том же порядке, что на сайте */
+  function withSlots(kind) {
+    const rows = ALL_DATA.rows.filter(c => window.NXT_KIND(c) === kind);
+    const ids = new Set(ALL_DATA.rows.map(c => c.id)), off = D.slots_off || [];
+    const slots = window.NXT_SLOTS.filter(c => c.kind === kind && !ids.has(c.id) && !off.includes(c.id))
+      .map(c => ({ id: c.id, slot: true, cat: c.cat, title_ru: c.title.ru, title_en: c.title.en, text_ru: c.text.ru, text_en: c.text.en }));
+    return rows.concat(slots);
   }
   function renderList(sel, rows, kind) {
     const box = $(sel);
@@ -114,15 +122,18 @@
     rows.forEach(c => {
       const row = document.createElement("div");
       row.className = "trow";
-      row.innerHTML = `<img alt=""><div><h3></h3><div class="sub"></div></div><span class="tag"></span><button class="btn" type="button">Удалить</button>`;
+      row.innerHTML = `<img alt=""><div><h3></h3><div class="sub"></div></div><span class="tag"></span><div class="trow__act"><button class="btn btn-primary" type="button" data-act="edit">Изменить</button><button class="btn" type="button" data-act="del">Удалить</button></div>`;
       const src = c.work_photo_url || c.after_url || c.before_url;
-      if (src) row.querySelector("img").src = src;
+      if (src) row.querySelector("img").src = src; else row.querySelector("img").replaceWith(Object.assign(document.createElement("span"), { className: "trow__no", textContent: "Нет фото" }));
       row.querySelector("h3").textContent = c.title_ru || c.title_en || "(без названия)";
       row.querySelector(".sub").textContent = c.text_ru || c.text_en || "";
-      row.querySelector(".tag").textContent = c.cat;
-      row.querySelector(".btn").addEventListener("click", async () => {
-        if (!confirm("Удалить?")) return;
-        await api("/rest/v1/nxt_cases?id=eq." + c.id, { method: "DELETE" });
+      row.querySelector(".tag").textContent = c.slot ? "заглушка" : c.cat;
+      row.querySelector("[data-act=edit]").addEventListener("click", () => openForm(kind, c));
+      row.querySelector("[data-act=del]").addEventListener("click", async () => {
+        const wasSlot = !c.slot && window.NXT_SLOTS.some(x => x.id === c.id);
+        if (!confirm(c.slot ? "Убрать заглушку с сайта?" : wasSlot ? "Удалить? На это место вернётся заглушка." : "Удалить?")) return;
+        if (c.slot) await saveData({ slots_off: (D.slots_off || []).concat(c.id) });
+        else await api("/rest/v1/nxt_cases?id=eq." + c.id, { method: "DELETE" });
         loadWorks();
       });
       box.appendChild(row);
@@ -132,8 +143,28 @@
   /* окна */
   const openModal = id => { document.getElementById(id).hidden = false; };
   const closeModal = id => { document.getElementById(id).hidden = true; };
-  $("#new-work").addEventListener("click", () => openModal("modal-work"));
-  $("#new-ba").addEventListener("click", () => openModal("modal-ba"));
+  /* одна форма и для новой записи, и для правки (rec — строка базы или заглушка) */
+  const editing = { work: null, ba: null };
+  function openForm(kind, rec) {
+    const f = $(kind === "ba" ? "#ba-form" : "#work-form");
+    f.reset();
+    editing[kind] = rec || null;
+    const c = rec || {};
+    if (c.cat && ![...f.cat.options].some(o => o.value === c.cat)) f.cat.add(new Option(c.cat, c.cat));
+    if (c.cat) f.cat.value = c.cat;
+    ["title_ru", "title_en", "text_ru", "text_en"].forEach(k => { f[k].value = c[k] || ""; });
+    const pics = kind === "ba" ? { before: c.before_url, after: c.after_url } : { work: c.work_photo_url || c.after_url };
+    Object.entries(pics).forEach(([k, url]) => {
+      const img = f[k].parentElement.querySelector("img");
+      if (url) img.src = url; else img.removeAttribute("src");
+      img.hidden = !url;
+    });
+    f.querySelector("[type=submit]").textContent = rec ? "Сохранить" : "Опубликовать";
+    f.querySelector(".msg").textContent = "";
+    openModal("modal-" + kind);
+  }
+  $("#new-work").addEventListener("click", () => openForm("work"));
+  $("#new-ba").addEventListener("click", () => openForm("ba"));
   document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
   document.querySelectorAll(".lt").forEach(b => b.addEventListener("click", () => {
     const g = b.dataset.group;
@@ -154,44 +185,48 @@
     });
     return DB.url + "/storage/v1/object/public/cases/" + name;
   }
-  async function saveCase(f, extra) {
-    await api("/rest/v1/nxt_cases", {
-      method: "POST",
+  async function saveCase(f, kind, extra) {
+    const rec = editing[kind], isRow = rec && !rec.slot;
+    const body = Object.assign({
+      kind, cat: f.cat.value, title_ru: f.title_ru.value.trim(), title_en: f.title_en.value.trim(),
+      text_ru: f.text_ru.value.trim(), text_en: f.text_en.value.trim(),
+    }, extra);
+    if (rec && rec.slot) body.id = rec.id;   // запись встаёт на место заглушки
+    await api("/rest/v1/nxt_cases" + (isRow ? "?id=eq." + rec.id : ""), {
+      method: isRow ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify(Object.assign({
-        cat: f.cat.value, title_ru: f.title_ru.value.trim(), title_en: f.title_en.value.trim(),
-        text_ru: f.text_ru.value.trim(), text_en: f.text_en.value.trim(),
-      }, extra)),
+      body: JSON.stringify(body),
     });
   }
 
-  /* сделанная работа: одна фотография, обязательна */
+  /* сделанная работа: у новой фото обязательно; при правке можно менять только текст */
   $("#work-form").addEventListener("submit", async e => {
     e.preventDefault();
     const f = e.target, msg = $("#work-msg");
     if (!f.title_ru.value.trim()) { msg.textContent = "Напиши название на русском."; return; }
-    if (!f.work.files[0]) { msg.textContent = "Нужна фотография работы."; return; }
+    if (!editing.work && !f.work.files[0]) { msg.textContent = "Нужна фотография работы."; return; }
     msg.textContent = "Публикую…";
     try {
-      const url = await upload(f.work.files[0], "w-" + Date.now(), "work");
-      await saveCase(f, { work_photo_url: url });
+      const file = f.work.files[0];
+      await saveCase(f, "work", file ? { work_photo_url: await upload(file, "w-" + Date.now(), "work") } : {});
       f.reset(); document.querySelectorAll("#modal-work .drop img").forEach(i => (i.hidden = true));
       msg.textContent = ""; closeModal("modal-work"); loadWorks();
     } catch (err) { msg.textContent = "Ошибка: " + err.message; }
   });
 
-  /* до и после: обе фотографии обязательны, без них не сохраняем */
+  /* до и после: у новой пары обе фотографии обязательны; при правке — только те, что меняешь */
   $("#ba-form").addEventListener("submit", async e => {
     e.preventDefault();
     const f = e.target, msg = $("#ba-msg");
     if (!f.title_ru.value.trim()) { msg.textContent = "Напиши название на русском."; return; }
-    if (!f.before.files[0] || !f.after.files[0]) { msg.textContent = "Без фото «До» или «После» не сохраняется. Выбери обе."; return; }
+    if (!editing.ba && (!f.before.files[0] || !f.after.files[0])) { msg.textContent = "Без фото «До» или «После» не сохраняется. Выбери обе."; return; }
     msg.textContent = "Публикую…";
     try {
       const folder = "b-" + Date.now();
-      const before = await upload(f.before.files[0], folder, "before");
-      const after = await upload(f.after.files[0], folder, "after");
-      await saveCase(f, { before_url: before, after_url: after });
+      const urls = {};
+      if (f.before.files[0]) urls.before_url = await upload(f.before.files[0], folder, "before");
+      if (f.after.files[0]) urls.after_url = await upload(f.after.files[0], folder, "after");
+      await saveCase(f, "ba", urls);
       f.reset(); document.querySelectorAll("#modal-ba .drop img").forEach(i => (i.hidden = true));
       msg.textContent = ""; closeModal("modal-ba"); loadWorks();
     } catch (err) { msg.textContent = "Ошибка: " + err.message; }
@@ -482,7 +517,7 @@
       if (!adm) return show("denied");
     } catch (e) { return show("login"); }
     show("panel");
-    loadWorks(); loadHoliday(); loadStats(); loadData().then(() => { renderServiceEditors(); loadLangs(); loadFooter(); loadIntroForm(); });
+    loadHoliday(); loadStats(); loadData().then(() => { loadWorks(); renderServiceEditors(); loadLangs(); loadFooter(); loadIntroForm(); });
   }
   start();
 })();

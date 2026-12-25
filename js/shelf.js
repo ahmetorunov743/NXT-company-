@@ -39,7 +39,7 @@
 
   function sameText(v) { return (v && (v[lang()] || v.en)) || ""; }
   function build() {
-    const cases = window.NXT_CASES || [];
+    const cases = (window.NXT_CASES || []).filter(c => c.kind !== "ba");
     list = cases.map(c => ({
       title: sameText(c.title), text: sameText(c.text), cat: c.cat || "",
       img: c.work || c.after || c.before || "",
@@ -60,7 +60,7 @@
       stage.appendChild(el);
       tapes.push({ el, sp: el.children[0], cv: el.children[1], v, lift: 0 });
     });
-    s = T = N + Math.floor(N / 2);
+    s = T = N;   // открываемся на первой работе: настоящие идут раньше заглушек
     active = -1;
   }
 
@@ -217,5 +217,6 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && shelfInView && !shelfLooping) { shelfLooping = true; requestAnimationFrame(frame); } });
   function init() { measure(); build(); if (!shelfLooping) { shelfLooping = true; requestAnimationFrame(frame); } }
   addEventListener("resize", () => { measure(); });
+  document.addEventListener("nxt-lang", () => { if (tapes.length) build(); });
   if (window.NXT_READY) window.NXT_READY.then(init); else document.addEventListener("DOMContentLoaded", init);
 })();

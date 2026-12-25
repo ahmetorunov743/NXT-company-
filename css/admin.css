@@ -144,3 +144,8 @@ input[type=text], input:not([type]), input[type=email], input[type=password], se
 .drop { border-radius:20px; border-color:rgba(255,255,255,.14); }
 .lt.is-on { border-bottom-color:#f4f4f5; }
 .msg { color:var(--muted); }
+
+/* строка работы: заглушка без фото и кнопки «Изменить / Удалить» */
+.trow__no { width:72px; height:72px; display:grid; place-items:center; text-align:center; font-size:11px; line-height:1.2; color:var(--muted); border:1px dashed rgba(255,255,255,.22); border-radius:14px; }
+.trow__act { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+@media (max-width:700px) { .trow__no { width:56px; height:56px; } .trow__act { grid-column:1 / -1; justify-content:flex-start; } }

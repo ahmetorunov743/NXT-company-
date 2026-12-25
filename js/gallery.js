@@ -2,7 +2,8 @@
 (function () {
   "use strict";
   const C = window.NXT, TXT = window.NXT_TEXT;
-  let CASES = window.NXT_CASES || [];
+  const real = () => (window.NXT_CASES || []).filter(c => !c.slot);   // без заглушек
+  let CASES = real();
   let lang = "en";
   try { if (localStorage.getItem("nxt-lang") === "ru") lang = "ru"; } catch (e) {}
   const t = k => (TXT[lang] && TXT[lang][k]) || TXT.en[k] || k;
@@ -55,7 +56,7 @@
       b.type = "button";
       b.className = "gal__card";
       b.innerHTML = `
-        <span class="gal__ph">${c.after ? `<img src="${c.after}" alt="">` : `<em>${lang === "ru" ? "Фото скоро появится" : "Photo coming soon"}</em>`}</span>
+        <span class="gal__ph">${c.work || c.after ? `<img src="${c.work || c.after}" alt="">` : `<em>${lang === "ru" ? "Фото скоро появится" : "Photo coming soon"}</em>`}</span>
         <span class="gal__cat"></span>
         <span class="gal__name"></span>`;
       b.querySelector(".gal__cat").textContent = CATS[c.cat] ? CATS[c.cat][lang] : c.cat;
@@ -71,7 +72,7 @@
   function fill(el, src) { el.innerHTML = src ? `<img src="${src}" alt="">` : `<em>${lang === "ru" ? "Фото скоро появится" : "Photo coming soon"}</em>`; }
   function open(c) {
     fill(document.getElementById("lb-b"), c.before);
-    fill(document.getElementById("lb-a"), c.after);
+    fill(document.getElementById("lb-a"), c.work || c.after);
     document.getElementById("lb-title").textContent = L(c.title);
     document.getElementById("lb-text").textContent = L(c.text);
     document.getElementById("lb").hidden = false;
@@ -83,5 +84,5 @@
 
   q.addEventListener("input", render);
   applyStatic(); renderChips(); render();
-  document.addEventListener("nxt-data", () => { CASES = window.NXT_CASES || []; render(); });
+  document.addEventListener("nxt-data", () => { CASES = real(); render(); });
 })();

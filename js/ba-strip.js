@@ -11,14 +11,19 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function build() {
-    const cases = window.NXT_CASES || [];
+    let cases = (window.NXT_CASES || []).filter(c => c.kind === "ba");
+    const RU = lang() === "ru", soon = `<em>${RU ? "Фото скоро" : "Photo soon"}</em>`;
+    // мало пар — повторяем их, чтобы лента была без дыр на любой ширине
+    W = grid.clientWidth || innerWidth;
+    const need = Math.ceil(Math.max(W, screen.width) / (cardW() * 1.12)) + 1, base = cases;
+    while (base.length && cases.length < need) cases = cases.concat(base);
     grid.textContent = "";
     grid.classList.add("bas");
     items = cases.map(c => {
       const el = document.createElement("button");
       el.type = "button"; el.className = "bas__card";
       const title = (c.title && (c.title[lang()] || c.title.en)) || "";
-      el.innerHTML = `<span class="bas__half">${c.before ? `<img src="${esc(c.before)}" alt="">` : ""}<i>BEFORE</i></span><span class="bas__half">${c.after ? `<img src="${esc(c.after)}" alt="">` : ""}<i>AFTER</i></span><span class="bas__t">${esc(title)}</span>`;
+      el.innerHTML = `<span class="bas__half">${c.before ? `<img src="${esc(c.before)}" alt="">` : soon}<i>${RU ? "ДО" : "BEFORE"}</i></span><span class="bas__half">${c.after ? `<img src="${esc(c.after)}" alt="">` : soon}<i>${RU ? "ПОСЛЕ" : "AFTER"}</i></span><span class="bas__t">${esc(title)}</span>`;
       el.addEventListener("click", () => { if (!moved && window.NXT_OPEN_CASE) window.NXT_OPEN_CASE(c); });
       grid.appendChild(el);
       return { el, c };
@@ -67,5 +72,6 @@
   let running = false;
   function init() { build(); if (!running) { running = true; requestAnimationFrame(frame); } }
   if (window.NXT_READY) window.NXT_READY.then(init); else document.addEventListener("DOMContentLoaded", init);
+  document.addEventListener("nxt-lang", () => { if (running) build(); });
   document.addEventListener("nxt-data", () => { if (items.length || window.NXT_CASES) init(); });
 })();

@@ -3,7 +3,7 @@
    Версия: при каждом изменении сайта +0.0.1
    ========================================================= */
 window.NXT = {
-  version: "0.0.34",
+  version: "0.0.35",
   since: 2024,
   rating: "4.8",
   phone: "+971 55 820 8753",
@@ -37,6 +37,7 @@ window.NXT_TEXT = {
     "works.hint": "Scroll the rollers — tap a photo to open it",
     "works.more": "Open the full gallery",
     "works.cta": "Contact a manager",
+    "works.ba": "Before & after",
     "works.before": "Before",
     "works.after": "After",
     "works.soon": "Photo coming soon",
@@ -69,6 +70,7 @@ window.NXT_TEXT = {
     "works.hint": "Листайте рулетки — нажмите на фото, чтобы открыть",
     "works.more": "Открыть всю галерею",
     "works.cta": "Связаться с менеджером",
+    "works.ba": "До и после",
     "works.before": "До",
     "works.after": "После",
     "works.soon": "Фото скоро появится",

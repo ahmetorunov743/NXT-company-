@@ -78,7 +78,15 @@
     });
   }
 
+  let heroKey = "";
   function renderHero() {
+    const small = document.getElementById("hero-small");
+    const smallTxt = (TXT[lang] && TXT[lang]["hero.small"]) || "";
+    if (small) { small.textContent = smallTxt; small.hidden = !smallTxt; }
+    // тексты не изменились — не пересобираем буквы, чтобы не сбить их появление
+    const key = [lang, t("brand.name"), t("brand.sub"), t("tagline.1"), t("tagline.2")].join("|");
+    if (key === heroKey) return;
+    heroKey = key;
     const IM = (window.NXT_CFG && window.NXT_CFG.intro_ms) || {};
     const LET = IM.letter ? IM.letter / 1000 : 0.045;
     const n = splitChars(document.getElementById("hero-name"), t("brand.name"), 0.05, LET);
@@ -493,6 +501,7 @@
     renderHero();
     renderServices();
     renderStatic();  // ссылки WhatsApp в новых панелях
+    document.dispatchEvent(new Event("nxt-lang"));   // полка и «До и после» перерисуются на новом языке
   }
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest(".lang__btn");
@@ -515,9 +524,13 @@
   bindTruck();
   bindTitleMove();
   // показать сайт: шапка и текст появляются своей обычной анимацией
-  const reveal = () => { root.classList.remove("is-loading"); root.classList.add("is-loaded", "bg-on"); };
+  const settled = Promise.race([window.NXT_SETTINGS_READY || Promise.resolve(), new Promise(r => setTimeout(r, 600))])
+    .then(() => { renderStatic(); renderHero(); }).catch(() => {});   // название и подпись из админки
+  if (window.NXT_SETTINGS_READY) window.NXT_SETTINGS_READY.then(renderHero);   // пришли позже 600 мс
+  const reveal = () => settled.then(show);
+  const show = () => { root.classList.remove("is-loading"); root.classList.add("is-loaded", "bg-on"); };
   // что бы ни случилось — показываем сайт
-  const rescue = () => { reveal(); const i = document.getElementById("intro"); if (i) i.remove(); };
+  const rescue = () => { show(); const i = document.getElementById("intro"); if (i) i.remove(); };
   try { window.NXT_START_INTRO(reveal, off => { try { runIntro(off); } catch (e) { rescue(); } }); }
   catch (e) { rescue(); }
 })();
