@@ -551,13 +551,7 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 @media (prefers-reduced-motion: reduce) { .bas__card { transition: none; } }
 
 
-/* пока идёт заставка, сайт под ней не виден (заставка непрозрачная) */
-html.is-loading .hero, html.is-loading .header { visibility: hidden; }
 
-/* экран-хромакей: чистый зелёный (#00FF00), сюда потом наложится сайт или видео */
-
-/* заставка-видео: без звука, на весь экран */
-#intro-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b1507; }
 
 /* тёмный фон блоков (включается в админке) */
 .works.theme-dark { background: linear-gradient(180deg, #2a2624 0%, #1d1a18 100%); color: var(--ivory); }
@@ -568,9 +562,7 @@ html.is-loading .hero, html.is-loading .header { visibility: hidden; }
 .ba.theme-dark .services__title { color: var(--ivory); }
 .ba.theme-dark .services__hint { color: var(--ivory-soft); }
 
-/* заставка: на компьютере — ноутбук (горизонтально), на телефоне — видео */
-html.intro-desk html.intro-desk #intro-video { display: none; }
-html.intro-desk .intro__stage /* логотип на светлом фоне — чёрный */
+/* логотип на светлом фоне — чёрный */
 .header.on-light .header__logo img { filter: brightness(0); }
 /* пустые места на компьютере: блоки на всю высоту, содержимое по центру */
 @media (min-width: 821px) {
@@ -580,9 +572,3 @@ html.intro-desk .intro__stage /* логотип на светлом фоне —
   .wsh { height: calc(var(--wH, 300px) + 260px); }
 }
 
-/* заставка: видео с хромакеем, сайт виден через зелёный экран */
-#intro-key { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-html.intro-key .hero { visibility: visible !important; }
-html.intro-key .header { visibility: visible !important; }
-html.intro-key .intro { background: transparent; }
-#intro-video { display: none; }

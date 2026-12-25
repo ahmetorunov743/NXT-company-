@@ -446,55 +446,6 @@
       setTimeout(() => intro.remove(), 600);
     }
     // заставка: светящаяся панель поднимается из темноты, логотип проявляется, дальше сайт
-    const stage = document.getElementById("istage");
-    if (stage) {
-      document.body.appendChild(intro);   // заставка всегда поверх сайта
-      const go = () => {
-        const cfg = window.NXT_CFG || {};
-        if (reduce || (cfg.intro && cfg.intro.enabled === false)) { finish(); return; }
-        root.classList.add("intro-card", "intro-key");
-        intro.addEventListener("click", finish);
-        const vid = document.getElementById("intro-video");
-        const cv = document.getElementById("intro-key");
-        if (!vid || !cv) { setTimeout(finish, 3000); return; }
-        if (cfg.intro && cfg.intro.video_url) { vid.src = cfg.intro.video_url; vid.load(); }
-        vid.muted = true;
-        vid.addEventListener("ended", finish);
-        vid.addEventListener("error", finish);
-        // хромакей: зелёный экран ноутбука становится прозрачным, за ним виден сайт
-        const kw = 512, kh = 288;
-        const src = document.createElement("canvas"); src.width = kw; src.height = kh;
-        const sctx = src.getContext("2d", { willReadFrequently: true });
-        const ctx = cv.getContext("2d");
-        const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
-        fit(); addEventListener("resize", fit);
-        const draw = () => {
-          if (!vid.paused && !vid.ended && vid.videoWidth) {
-            sctx.drawImage(vid, 0, 0, kw, kh);
-            const im = sctx.getImageData(0, 0, kw, kh), d = im.data;
-            for (let i = 0; i < d.length; i += 4) {
-              const r = d[i], g = d[i + 1], b = d[i + 2];
-              if (g > 110 && g > r * 1.35 && g > b * 1.35) d[i + 3] = 0;   // зелёный → прозрачный
-            }
-            sctx.putImageData(im, 0, 0);
-            // кадр растягиваем на весь экран (cover), как видео
-            const vw = kw, vh = kh, sc = Math.max(cv.width / vw, cv.height / vh);
-            const dw = vw * sc, dh = vh * sc;
-            ctx.clearRect(0, 0, cv.width, cv.height);
-            ctx.drawImage(src, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
-          }
-          requestAnimationFrame(draw);
-        };
-        requestAnimationFrame(draw);
-        const p = vid.play(); if (p && p.catch) p.catch(finish);
-        setTimeout(finish, 6000);   // запасной выход
-        return;
-      };
-      // запасной выход сразу: если база молчит, сайт всё равно открывается
-      setTimeout(finish, 6000);
-      if (window.NXT_READY) window.NXT_READY.then(go); else go();
-      return;
-    }
     if (!intro || !box || reduce || !box.animate) { setTimeout(finish, 200); return; }
 
     const shot = window.NXT_BG && window.NXT_BG.snapshot();
