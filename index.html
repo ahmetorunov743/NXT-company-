@@ -11,16 +11,17 @@
   <link rel="icon" type="image/png" href="assets/img/logo-loader.png">
   <link rel="preload" href="assets/fonts/cg-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cg-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/holiday.css?v=0.0.31">
-  <link rel="stylesheet" href="css/style.css?v=0.0.31">
+  <link rel="stylesheet" href="css/holiday.css?v=0.0.32">
+  <link rel="stylesheet" href="css/style.css?v=0.0.32">
 </head>
 <body>
   <noscript><div class="noscript">NXT Fitout Technical Services LLC · +971 55 820 8753 · instagram.com/nxt_company_uae</div></noscript>
 
-  <!-- ИНТРО: красный мрамор собирается из 6 осколков и «реставрируется» -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro__shards" id="shards"></div>
-    <svg class="intro__seams" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <!-- ИНТРО: новое видео (js/hero-video.js) или, если выбрано в админке, старый вариант с осколками -->
+  <div class="intro" id="intro">
+    <button class="intro__skip" id="intro-skip" type="button" data-t="intro.skip" hidden></button>
+    <div class="intro__shards" id="shards" aria-hidden="true"></div>
+    <svg class="intro__seams" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
       <path d="M38 0 L30 52"/>
       <path d="M70 0 L62 40"/>
       <path d="M0 45 L30 52 L62 40 L100 55"/>
@@ -49,6 +50,11 @@
     <!-- 1. ГЛАВНЫЙ ЭКРАН: живой фон, название и слоган -->
     <section class="hero snap" id="top">
       <canvas id="bg" class="hero__bg" aria-hidden="true"></canvas>
+      <picture class="hero__poster" aria-hidden="true">
+        <source media="(orientation: portrait)" srcset="assets/img/nxt-marble-phone.jpg">
+        <img src="assets/img/nxt-marble-desktop.jpg" alt="" fetchpriority="high">
+      </picture>
+      <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__in">
         <h1 class="hero__title">
           <span class="hero__name" id="hero-name">NXT Fitout</span>
@@ -133,7 +139,7 @@
           <a href="page.html?slug=terms" data-t="footer.terms"></a>
           
         </nav>
-        <span class="footer__version js-version">v0.0.31</span>
+        <span class="footer__version js-version">v0.0.32</span>
         <span>© <span class="js-year">2026</span> NXT Fitout Technical Services LLC. <span data-t="footer.rights"></span></span>
     </footer>
 
@@ -152,12 +158,13 @@
     </div>
   </main>
 
-  <script src="js/i18n.js?v=0.0.31"></script>
-  <script src="js/cases.js?v=0.0.31"></script>
-  <script src="js/db.js?v=0.0.31"></script>
-  <script src="js/holiday.js?v=0.0.31"></script>
-  <script src="js/bg.js?v=0.0.31"></script>
-  <script src="js/main.js?v=0.0.31"></script>
+  <script src="js/i18n.js?v=0.0.32"></script>
+  <script src="js/cases.js?v=0.0.32"></script>
+  <script src="js/db.js?v=0.0.32"></script>
+  <script src="js/holiday.js?v=0.0.32"></script>
+  <script src="js/bg.js?v=0.0.32"></script>
+  <script src="js/hero-video.js?v=0.0.32"></script>
+  <script src="js/main.js?v=0.0.32"></script>
   <script src="js/shelf.js?v=2"></script>
   <script src="js/ba-strip.js?v=3"></script>
 </body>

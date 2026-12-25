@@ -5,7 +5,8 @@
    window.NXT_BG.snapshot() — кадр для осколков интро
    window.NXT_BG.start()    — запустить движение
    ========================================================= */
-(function () {
+// Включается только в старом варианте заставки (админка → «Заставка и фон»)
+window.NXT_BG_INIT = function () {
   "use strict";
   const canvas = document.getElementById("bg");
   const api = { snapshot: () => null, start: () => {} };
@@ -191,4 +192,4 @@
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(canvas);
   }
   document.addEventListener("visibilitychange", kick);
-})();
+};

@@ -427,7 +427,8 @@
   ];
   const ORDER = [4, 1, 3, 5, 0, 2];   // в каком порядке прилетают
 
-  function runIntro() {
+  function runIntro(off) {
+    if (window.NXT_BG_INIT) window.NXT_BG_INIT();   // живой мрамор
     const intro = document.getElementById("intro");
     const box = document.getElementById("shards");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -446,7 +447,7 @@
       setTimeout(() => intro.remove(), 600);
     }
     // заставка: светящаяся панель поднимается из темноты, логотип проявляется, дальше сайт
-    if (!intro || !box || reduce || !box.animate) { setTimeout(finish, 200); return; }
+    if (!intro || !box || reduce || off || !box.animate) { setTimeout(finish, 200); return; }
 
     const shot = window.NXT_BG && window.NXT_BG.snapshot();
     if (shot) box.style.setProperty("--shot", `url("${shot}")`);
@@ -513,10 +514,11 @@
   bindLightbox();
   bindTruck();
   bindTitleMove();
-  try { runIntro(); }
-  catch (e) {  // что бы ни случилось — показываем сайт
-    root.classList.remove("is-loading"); root.classList.add("is-loaded", "bg-on");
-    const i = document.getElementById("intro"); if (i) i.remove();
-  }
+  // показать сайт: шапка и текст появляются своей обычной анимацией
+  const reveal = () => { root.classList.remove("is-loading"); root.classList.add("is-loaded", "bg-on"); };
+  // что бы ни случилось — показываем сайт
+  const rescue = () => { reveal(); const i = document.getElementById("intro"); if (i) i.remove(); };
+  try { window.NXT_START_INTRO(reveal, off => { try { runIntro(off); } catch (e) { rescue(); } }); }
+  catch (e) { rescue(); }
 })();
 

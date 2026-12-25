@@ -86,6 +86,35 @@ h1, h2, h3, p { margin: 0; }
   100% { opacity: 0; stroke-width: .2; }
 }
 .intro.is-out { opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+/* новое видео: заставка и фон в одной и той же рамке (100vw × 100svh), чтобы кадры совпали точь-в-точь;
+   100vw — чтобы появление полосы прокрутки после заставки ничего не сдвинуло */
+.intro__video, .hero__poster img, .hero__loop {
+  position: absolute; left: 0; top: 0; width: 100vw; max-width: none; height: 100vh; height: 100svh;
+  object-fit: cover; object-position: center; display: block;
+}
+.hero__loop { visibility: hidden; }
+.hero__loop.is-ready { visibility: visible; }
+.mode-video .hero__bg, .mode-classic .hero__poster, .mode-classic .hero__shade { display: none; }
+.mode-video .hero__title, .mode-video .hero__tag { text-shadow: none; }   /* читаемость даёт .hero__shade; тень обрезалась по словам */
+.mode-video .intro.is-out { transition-duration: .3s; }
+.intro__skip {
+  position: absolute; z-index: 2; right: max(var(--pad), env(safe-area-inset-right)); bottom: calc(22px + env(safe-area-inset-bottom));
+  min-height: 44px; padding: 0 20px; border: 1px solid rgba(246, 239, 228, .45); border-radius: 999px;
+  background: rgba(13, 6, 4, .55); color: var(--ivory); font-size: 16px; font-weight: 500; letter-spacing: .06em; cursor: pointer;
+}
+.intro__skip:hover, .intro__skip:focus-visible { background: rgba(13, 6, 4, .85); border-color: var(--ivory); }
+.intro__skip[hidden] { display: none; }
+/* мягкое затемнение под текстом; проявляется вместе с текстом, а не в момент перехода */
+.hero__shade {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse 62% 46% at 50% 50%, rgba(16, 4, 3, .8) 0%, rgba(16, 4, 3, .66) 45%, rgba(16, 4, 3, .28) 78%, transparent 100%),
+    linear-gradient(180deg, rgba(16, 4, 3, .6), transparent 130px);
+}
+html.is-loaded .hero__shade { opacity: 1; transition: opacity 1.2s ease; }
+@media (orientation: portrait) {
+  .hero__shade { background: radial-gradient(ellipse 100% 34% at 50% 50%, rgba(16, 4, 3, .78) 0%, rgba(16, 4, 3, .62) 50%, rgba(16, 4, 3, .25) 80%, transparent 100%),
+    linear-gradient(180deg, rgba(16, 4, 3, .6), transparent 110px); }
+}
 .hero__bg { opacity: 0; }
 html.bg-on .hero__bg, html:not(.is-loading) .hero__bg { opacity: 1; }
 
@@ -311,6 +340,8 @@ html.is-loaded .ch > span, html.is-loaded .wd > span { transform: none; transiti
 @keyframes nxt-show-head { to { opacity: 1; transform: none; } }
 html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 @keyframes nxt-unlock { to { overflow: auto; } }
+/* видео-заставка длится дольше 5 с: пока за ней следит скрипт, страховка по времени не нужна */
+.js-intro .intro, .js-intro .ch > span, .js-intro .wd > span, .js-intro .header__in, html.js-intro.is-loading body { animation: none; }
 
 /* =========================================================
    РАБОТЫ: дорога, фура, рулетки с мастерами

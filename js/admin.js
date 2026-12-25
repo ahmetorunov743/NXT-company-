@@ -293,19 +293,22 @@
   function loadIntroForm() {
     const i = D.intro || {}, sec = D.sections || {};
     $("#intro-on").checked = i.enabled !== false;
+    $("#intro-mode").value = i.mode === "classic" ? "classic" : "video";
     $("#th-works").value = sec.works || "light";
     $("#th-ba").value = sec.ba || "light";
     $("#intro-now").textContent = i.video_url ? "Сейчас: своё видео заставки" : "Сейчас: стандартное видео сайта";
   }
   $("#f-intro").addEventListener("submit", async e => {
     e.preventDefault();
-    const intro = Object.assign({}, D.intro || {}, { enabled: $("#intro-on").checked });
+    const intro = Object.assign({}, D.intro || {}, { enabled: $("#intro-on").checked, mode: $("#intro-mode").value });
     const f = $("#intro-file").files[0];
     if (f) {
       if (!/^video\/(webm|mp4)$/.test(f.type)) { $("#intro-msg").textContent = "Нужен файл webm или mp4"; return; }
       intro.video_url = await upload(f, "site", "intro");
     }
     await saveData({ intro, sections: { works: $("#th-works").value, ba: $("#th-ba").value } });
+    // чтобы в этом браузере выбор был виден сразу, а не со второго захода (см. js/hero-video.js)
+    try { localStorage.setItem("nxt-intro-mode", intro.mode + (intro.enabled ? "" : "-off")); } catch (e) {}
     $("#intro-file").value = "";
     $("#intro-msg").textContent = "Сохранено";
     loadIntroForm();

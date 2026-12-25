@@ -3,7 +3,7 @@
    Версия: при каждом изменении сайта +0.0.1
    ========================================================= */
 window.NXT = {
-  version: "0.0.31",
+  version: "0.0.32",
   since: 2024,
   rating: "4.8",
   phone: "+971 55 820 8753",
@@ -13,6 +13,7 @@ window.NXT = {
 
 window.NXT_TEXT = {
   en: {
+    "intro.skip": "Skip",
     "nav.services": "Services",
     "nav.contact": "Contact",
     "brand.name": "NXT Fitout",
@@ -44,6 +45,7 @@ window.NXT_TEXT = {
     "footer.cta": "Contact a manager",
   },
   ru: {
+    "intro.skip": "Пропустить",
     "nav.services": "Услуги",
     "nav.contact": "Контакты",
     "brand.name": "NXT Fitout",

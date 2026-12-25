@@ -192,7 +192,7 @@ window.NXT_DB = {
     } catch (e) {}
   }
 
-  window.NXT_READY = Promise.all([loadCases(), loadHoliday(), loadSettings(), loadPages()]).then(() => {
+  window.NXT_READY = Promise.all([loadCases(), loadHoliday(), (window.NXT_SETTINGS_READY = loadSettings()), loadPages()]).then(() => {
     document.dispatchEvent(new Event("nxt-data"));
   });
   window.NXT_DB_HDR = hdr;
