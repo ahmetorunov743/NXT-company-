@@ -145,7 +145,7 @@
       const play = $("wsh-play");
       play.style.transform = `translate(-50%,-50%) scale(${isOpen ? 0 : settle})`;
     }
-    requestAnimationFrame(frame);
+    if (shelfInView && !document.hidden) requestAnimationFrame(frame); else shelfLooping = false;
   }
 
   /* ---------- лист деталей: бумага вырастает из кейса, фото проявляется как чернила ---------- */
@@ -212,7 +212,10 @@
   $("wsh-close").onclick = closeDetail;
 
   /* ---------- старт ---------- */
-  function init() { measure(); build(); requestAnimationFrame(frame); }
+  let shelfInView = true, shelfLooping = false;
+  new IntersectionObserver(es => { shelfInView = es[0].isIntersecting; if (shelfInView && !shelfLooping && !document.hidden) { shelfLooping = true; requestAnimationFrame(frame); } }).observe(wrap);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && shelfInView && !shelfLooping) { shelfLooping = true; requestAnimationFrame(frame); } });
+  function init() { measure(); build(); if (!shelfLooping) { shelfLooping = true; requestAnimationFrame(frame); } }
   addEventListener("resize", () => { measure(); });
   if (window.NXT_READY) window.NXT_READY.then(init); else document.addEventListener("DOMContentLoaded", init);
 })();
