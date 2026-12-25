@@ -427,6 +427,24 @@
   ];
   const ORDER = [4, 1, 3, 5, 0, 2];   // в каком порядке прилетают
 
+  // заставка «ноутбук»: ноутбук на камне открывается, экран светится, камера входит в экран
+  function runLaptopIntro(finish) {
+    const lapi = document.getElementById("lapi"), stage = document.getElementById("lapi-stage");
+    const lid = document.getElementById("lapi-lid"), glow = document.getElementById("lapi-glow");
+    const laptop = document.getElementById("lapi-laptop");
+    lapi.hidden = false;
+    const ms = (a, b) => ({ duration: b - a, delay: a, fill: "both" });
+    const E = "cubic-bezier(.45,0,.2,1)";
+    // 0.0–0.8: закрыт, плывёт туман (через фон)
+    // 0.8–1.6: крышка открывается на ~100°
+    lid.animate([{ transform: "rotateX(0deg)" }, { transform: "rotateX(-100deg)" }], { duration: 800, delay: 800, easing: E, fill: "both" });
+    // 1.6–2.2: экран светится
+    glow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 1600, fill: "both" });
+    // 2.9–4.2: камера входит в экран: сцена растёт к экрану и гаснет
+    stage.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(2.2)", opacity: 1, offset: 0.6 }, { transform: "scale(6)", opacity: 0 }], { duration: 1300, delay: 2900, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" });
+    setTimeout(finish, 4300);
+  }
+
   function runIntro() {
     const intro = document.getElementById("intro");
     const box = document.getElementById("shards");
@@ -446,6 +464,13 @@
       setTimeout(() => intro.remove(), 600);
     }
     // заставка: светящаяся панель поднимается из темноты, логотип проявляется, дальше сайт
+    const style = (window.NXT_CFG && window.NXT_CFG.intro && window.NXT_CFG.intro.style) || "laptop";
+    if (style === "laptop" && intro && !reduce) {
+      root.classList.add("is-loading");
+      runLaptopIntro(finish);
+      intro.addEventListener("click", finish);
+      return;
+    }
     if (!intro || !box || reduce || !box.animate) { setTimeout(finish, 200); return; }
 
     const shot = window.NXT_BG && window.NXT_BG.snapshot();
