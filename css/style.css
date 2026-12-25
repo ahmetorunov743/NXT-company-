@@ -94,6 +94,8 @@ h1, h2, h3, p { margin: 0; }
 }
 .hero__loop { visibility: hidden; }
 .hero__loop.is-ready { visibility: visible; }
+.hero__loop { transition: opacity .9s linear; }
+.hero__loop.is-hidden { opacity: 0; transition: none; }
 .mode-video .hero__bg, .mode-classic .hero__poster, .mode-classic .hero__shade { display: none; }
 .mode-video .hero__title, .mode-video .hero__tag { text-shadow: none; }   /* читаемость даёт .hero__shade; тень обрезалась по словам */
 .mode-video .intro.is-out { transition-duration: .3s; }

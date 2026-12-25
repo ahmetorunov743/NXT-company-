@@ -44,28 +44,59 @@
     return v;
   }
 
-  /* ---------- Фон: стоит на первом кадре, пока не вызван start() ---------- */
+  /* ---------- Фон: стоит на первом кадре, пока не вызван start() ----------
+     В ролике блик проходит в середине, а начало и конец почти неподвижны. Чтобы между повторами
+     не было паузы, играют два одинаковых видео по очереди: за TAIL секунд до конца одного
+     поверх него плавно проявляется второе, уже с секунды HEAD. Второе не готово — первое
+     просто повторяется само (loop). */
+  const HEAD = 0.8, TAIL = 2, FADE = 900;
   function setupLoop() {
     const hero = document.getElementById("top");
-    const v = makeVideo("nxt-loop", true);
-    v.className = "hero__loop";
-    let started = false, visible = true;
+    const shade = hero.querySelector(".hero__shade");
+    let started = false, visible = true, cur = null, next = null, fading = 0;
+    const active = () => started && visible && !document.hidden;
+    const run = v => { const p = v.play(); if (p) p.catch(() => {}); };
     const sync = () => {
-      if (started && visible && !document.hidden) { const p = v.play(); if (p) p.catch(() => {}); }
-      else v.pause();
+      [cur, fading && next].forEach(v => { if (v) { if (active()) run(v); else v.pause(); } });
     };
-    // до первого кадра под видео лежит картинка мрамора — она совпадает с этим кадром
-    v.addEventListener("loadeddata", () => v.classList.add("is-ready"));
-    v.addEventListener("error", () => v.classList.remove("is-ready"));
-    hero.insertBefore(v, hero.querySelector(".hero__shade"));
+    const add = () => {
+      const v = makeVideo("nxt-loop", true);
+      v.className = "hero__loop";
+      // до первого кадра под видео лежит картинка мрамора — она совпадает с этим кадром
+      v.addEventListener("loadeddata", () => v.classList.add("is-ready"));
+      v.addEventListener("error", () => v.classList.remove("is-ready"));
+      v.addEventListener("timeupdate", () => { if (v === cur && v.duration && v.currentTime >= v.duration - TAIL) swap(); });
+      hero.insertBefore(v, shade);
+      return v;
+    };
+    const addNext = () => {
+      next = add();
+      next.classList.add("is-hidden");
+      next.addEventListener("loadedmetadata", e => { e.target.currentTime = HEAD; }, { once: true });
+    };
+    function swap() {
+      if (fading || !next || next.readyState < 3 || next.seeking || !active()) return;
+      const old = cur, fresh = next;
+      hero.insertBefore(fresh, shade);           // новый повтор — поверх старого
+      run(fresh);
+      void fresh.offsetWidth;
+      fresh.classList.remove("is-hidden");
+      fading = setTimeout(() => {
+        fading = 0; cur = fresh; next = old;
+        old.pause(); old.classList.add("is-hidden"); old.currentTime = HEAD;
+        sync();
+      }, FADE);
+    }
+    cur = add();
     if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; sync(); }).observe(hero);
     document.addEventListener("visibilitychange", sync);
-    portrait.addEventListener("change", () => {      // экран повернули
-      v.classList.remove("is-ready");
-      v.src = DIR + "nxt-loop-" + kind() + ".mp4";
-      sync();
+    portrait.addEventListener("change", () => {      // экран повернули — файлы другой ориентации
+      clearTimeout(fading); fading = 0;
+      [cur, next].forEach(v => { if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); } });
+      next = null; cur = add();
+      if (started) { addNext(); sync(); }
     });
-    return { start() { started = true; sync(); } };
+    return { start() { if (started) return; started = true; sync(); addNext(); } };
   }
 
   /* ---------- Заставка ---------- */
