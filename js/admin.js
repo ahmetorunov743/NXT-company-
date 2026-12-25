@@ -278,10 +278,13 @@
     $("#ft-wa").value = (f.whatsapp || []).join(", ");
     $("#ft-ig").value = (f.instagram || []).join(", ");
     $("#ft-mail").value = (f.emails || []).join(", ");
+    $("#ft-gmail").value = f.gmail || "";
+    $("#ft-links").value = (f.links || []).map(l => l.label + " | " + l.url).join("\n");
   }
   $("#f-footer").addEventListener("submit", async e => {
     e.preventDefault();
-    await saveData({ footer: { phones: splitList($("#ft-phones").value), whatsapp: splitList($("#ft-wa").value).map(s => s.replace(/\D/g, "")), instagram: splitList($("#ft-ig").value), emails: splitList($("#ft-mail").value) } });
+    const links = $("#ft-links").value.split("\n").map(l => l.split("|")).filter(p => p.length === 2 && p[0].trim() && /^https?:\/\//.test(p[1].trim())).map(p => ({ label: p[0].trim(), url: p[1].trim() }));
+    await saveData({ footer: { phones: splitList($("#ft-phones").value), whatsapp: splitList($("#ft-wa").value).map(s => s.replace(/\D/g, "")), instagram: splitList($("#ft-ig").value), emails: splitList($("#ft-mail").value), gmail: $("#ft-gmail").value.trim(), links } });
     $("#ft-msg").textContent = "Сохранено";
   });
   $("#st-period").addEventListener("change", () => loadStats());

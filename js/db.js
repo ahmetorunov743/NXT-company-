@@ -97,10 +97,15 @@ window.NXT_DB = {
       const nav = document.querySelector(".footer__contacts");
       if (!nav) return;
       const items = [];
+      // если в админке WhatsApp / Instagram пусты — берём значения по умолчанию, кнопки не пропадают
+      const wa = (ft.whatsapp && ft.whatsapp.length) ? ft.whatsapp : [String(window.NXT.whatsapp || "")];
+      const ig = (ft.instagram && ft.instagram.length) ? ft.instagram : [String(window.NXT.instagram || "")];
       (ft.phones || []).forEach(p => items.push(`<a class="js-track" data-custom="1" data-kind="call" href="tel:+${esc(p.replace(/\D/g, ""))}">${esc(p)}</a>`));
-      (ft.whatsapp || []).forEach(n => items.push(`<a class="js-track" data-custom="1" data-kind="whatsapp" href="https://wa.me/${esc(n.replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp ${esc(n)}</a>`));
-      (ft.instagram || []).forEach(h => { const u = h.replace(/^@/, ""); items.push(`<a class="js-track" data-custom="1" data-kind="instagram" href="https://instagram.com/${encodeURIComponent(u)}" target="_blank" rel="noopener">Instagram @${esc(u)}</a>`); });
+      wa.filter(Boolean).forEach(n => items.push(`<a class="js-track" data-custom="1" data-kind="whatsapp" href="https://wa.me/${esc(n.replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp</a>`));
+      ig.filter(Boolean).forEach(h => { const u = h.replace(/^@/, ""); items.push(`<a class="js-track" data-custom="1" data-kind="instagram" href="https://instagram.com/${encodeURIComponent(u)}" target="_blank" rel="noopener">Instagram</a>`); });
       (ft.emails || []).forEach(m => items.push(`<a class="js-track" data-custom="1" data-kind="email" href="mailto:${encodeURI(m)}">${esc(m)}</a>`));
+      if (ft.gmail) items.push(`<a class="js-track" data-custom="1" data-kind="gmail" href="https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(ft.gmail)}" target="_blank" rel="noopener">Gmail</a>`);
+      (ft.links || []).forEach(l => { if (/^https?:\/\//.test(l.url)) items.push(`<a class="js-track" data-custom="1" data-kind="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`); });
       if (items.length) nav.innerHTML = items.join("");
     };
     if (ft) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderFooter); else renderFooter(); }
