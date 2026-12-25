@@ -144,7 +144,7 @@ html.is-loaded .header__in { opacity: 1; transform: none; }
 .hero__title { font-weight: 300; }
 .hero__name {
   display: block;
-  font-size: clamp(56px, var(--hero-size, 14vw), 190px); line-height: .95; letter-spacing: .04em; text-transform: uppercase;
+  font-size: clamp(48px, var(--hero-size, 9vw), 130px); line-height: .95; letter-spacing: .04em; text-transform: uppercase;
 }
 .hero__sub {
   display: block; margin-top: clamp(10px, 2vw, 22px);
@@ -254,10 +254,11 @@ html.is-loaded .ch > span, html.is-loaded .wd > span { transform: none; transiti
 
 .footer {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
-  border-top: 1px solid rgba(28,18,10,.12);
-  font-size: 13px; color: var(--ink-soft);
+  padding: 18px var(--pad) calc(18px + env(safe-area-inset-bottom));
+  background: #F6F2EA; border-top: 1px solid rgba(28,18,10,.12);
+  font-size: 13px; color: #5b4a3a;
 }
+.footer a { color: #3a2a1c; }
 .footer__version { font-weight: 600; letter-spacing: .14em; color: var(--saddle); }
 
 /* ---------- Планшет / телефон ---------- */
@@ -376,7 +377,7 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
   overflow: hidden;
 }
 .ba .eyebrow { color: #8a5a2b; }
-.ba .services__title { color: #1c120a; font-size: clamp(30px, 4vw, 52px); }
+.ba .services__title { color: #1c120a; font-size: clamp(26px, 3vw, 40px); }
 .ba__head { display: grid; gap: 6px; }
 .ba .services__hint { color: #6b5a4a; text-align: left; padding: 0; }
 .ba__grid {
@@ -540,7 +541,7 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 @media (prefers-reduced-motion: reduce) { .wsh__tape { transition: none; } }
 
 /* «До и после»: дуга карточек, дрейф справа налево, как в Reelmark */
-.ba__grid.bas { position: relative; height: clamp(340px, 62vh, 560px); perspective: 1100px; overflow: hidden; touch-action: pan-y; cursor: grab; }
+.ba__grid.bas { position: relative; height: clamp(300px, 48vh, 440px); perspective: 1100px; overflow: hidden; touch-action: pan-y; cursor: grab; }
 .ba__grid.bas:active { cursor: grabbing; }
 .bas__card { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: #FFFDF9; border: 1px solid rgba(28,18,10,.14); border-radius: 14px; color: #1c120a; box-shadow: 0 18px 30px -22px rgba(28,18,10,.35); font: inherit; text-align: left; transform-style: preserve-3d; will-change: transform; }
 .bas__card:hover { border-color: #CD853F; }
@@ -568,7 +569,7 @@ html.is-loading body { animation: nxt-unlock 0s 5s forwards; }
 @media (min-width: 821px) {
   .works, .ba { min-height: 100vh; min-height: 100svh; }
   .works { display: flex; flex-direction: column; justify-content: center; }
-  .ba__grid.bas { height: 74vh; }
+  .ba__grid.bas { height: 52vh; }
   .wsh { height: calc(var(--wH, 300px) + 260px); }
 }
 
