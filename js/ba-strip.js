@@ -49,7 +49,7 @@
       it.el.style.transform = `translate3d(${W / 2 + t - cw / 2}px, ${y}px, ${-d * 120}px) rotateY(${-rot}deg)`;
       it.el.style.zIndex = Math.round(1000 - d * 500);
     });
-    if (inView && !document.hidden) requestAnimationFrame(frame); else looping = false;
+    requestAnimationFrame(frame);
   }
   grid.addEventListener("pointerdown", e => {
     dragging = true; moved = false; x0 = lastX = e.clientX; o0 = offset; lastT = performance.now(); vel = 0;
@@ -64,11 +64,8 @@
   addEventListener("pointerup", () => { if (dragging) { dragging = false; setTimeout(() => (moved = false)); } });
   addEventListener("resize", measure);
   // ждём данные и отрисовываем
-  let running = false, looping = false, inView = true;
-  // пауза вне экрана: не крутим кадры, пока блок не виден
-  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && running && !looping && !document.hidden) { looping = true; requestAnimationFrame(frame); } }).observe(grid);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && inView && running && !looping) { looping = true; requestAnimationFrame(frame); } });
-  function init() { build(); if (!running) { running = true; looping = true; requestAnimationFrame(frame); } }
+  let running = false;
+  function init() { build(); if (!running) { running = true; requestAnimationFrame(frame); } }
   if (window.NXT_READY) window.NXT_READY.then(init); else document.addEventListener("DOMContentLoaded", init);
   document.addEventListener("nxt-data", () => { if (items.length || window.NXT_CASES) init(); });
 })();
